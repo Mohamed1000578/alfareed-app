@@ -4,18 +4,45 @@ $ErrorActionPreference = 'Stop'
 $url = 'https://github.com/Mohamed1000578/alfareed-app/releases/download/v1.9.44-code/alfareed-1.9.44.ps1'
 $sz  = 934672
 $sha = '3d3543eca9080cf7d303070a51e655e0c0dd4de5583c6c595aa69fe3593c915b'
+$bad = '\\Packages\\|\\Temp\\|\\Downloads\\|\\WindowsApps\\|Unigram|\\OneDrive\\'
 function Say([string]$m) { Write-Host $m }
+
+function FindApp {
+  # 1) strongest evidence: the program's own log. The app folder is the "app"
+  #    folder next to the folder that holds gui-start.log.
+  $logs = @(Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter gui-start.log -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -notmatch $bad } | Sort-Object LastWriteTime -Descending)
+  foreach ($l in $logs) {
+    $cand = Join-Path $l.DirectoryName 'app'
+    if (Test-Path -LiteralPath $cand) {
+      Say ('Evidence: log ' + $l.FullName)
+      return $cand
+    }
+  }
+  # 2) a gui.ps1 that sits in a real program folder: it has version.txt or name.ps1
+  $hits = @(Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter gui.ps1 -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -notmatch $bad })
+  foreach ($h in $hits) {
+    $d = $h.DirectoryName
+    if ((Test-Path -LiteralPath (Join-Path $d 'version.txt')) -or (Test-Path -LiteralPath (Join-Path $d 'name.ps1'))) {
+      Say ('Evidence: program file ' + $h.FullName)
+      return $d
+    }
+  }
+  return $null
+}
 
 function DoFix {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-  $app = (Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter gui.ps1 -ErrorAction SilentlyContinue | Select-Object -First 1).DirectoryName
-  if (-not $app) {
-    $lg = Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter gui-start.log -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($lg) { $app = Join-Path $lg.DirectoryName 'app' }
-  }
-  if (-not $app) { Say 'FAIL: app folder not found'; return }
-  if (-not (Test-Path -LiteralPath $app)) { New-Item -ItemType Directory -Path $app -Force | Out-Null }
+  $app = FindApp
+  if (-not $app) { Say 'FAIL: no AlFareed program folder found. Nothing was changed.'; return }
+  if (-not (Test-Path -LiteralPath $app)) { Say ('FAIL: folder missing: ' + $app); return }
   Say ('Target folder: ' + $app)
+  $mark = @('gui-start.log', 'version.txt', 'gui.ps1', 'name.ps1', 'gui.ps1.prev')
+  $seen = @()
+  foreach ($f in $mark) { if (Test-Path -LiteralPath (Join-Path $app $f)) { $seen += $f } }
+  if ($seen.Count -eq 0) { Say 'FAIL: that folder has no AlFareed files. Nothing was changed.'; return }
+  Say ('Files found there: ' + ($seen -join ', '))
   $tmp = Join-Path $env:TEMP 'alfareed-new.ps1'
   if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
   Say 'Downloading 1.9.44 ...'
@@ -34,7 +61,9 @@ function DoFix {
     try { Copy-Item -LiteralPath $cur -Destination $bak -Force } catch { }
   }
   Copy-Item -LiteralPath $tmp -Destination $cur -Force
-  Say ('Installed 1.9.44 in ' + $app)
+  $after = (Get-Item -LiteralPath $cur).Length
+  if ($after -ne $sz) { Say ('FAIL: installed file size=' + $after); return }
+  Say ('Installed 1.9.44 in ' + $cur)
   $vb = $null
   foreach ($root in @('C:\Program Files', 'C:\Program Files (x86)')) {
     if (-not (Test-Path -LiteralPath $root)) { continue }
