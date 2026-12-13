@@ -32,6 +32,52 @@ function FindApp {
   return $null
 }
 
+function FindLauncher([string]$app) {
+  # a) right next to the program file, or in the data folder above it
+  if ($app) {
+    foreach ($c in @((Join-Path $app 'alfareed.vbs'), (Join-Path (Split-Path -Parent $app) 'alfareed.vbs'))) {
+      if (Test-Path -LiteralPath $c) { return @{ kind = 'vbs'; path = $c } }
+    }
+  }
+  # b) Program Files, both of them
+  foreach ($root in @('C:\Program Files', 'C:\Program Files (x86)')) {
+    if (-not (Test-Path -LiteralPath $root)) { continue }
+    $v = Get-ChildItem -Path $root -Recurse -Filter alfareed.vbs -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($v) { return @{ kind = 'vbs'; path = $v.FullName } }
+  }
+  # c) the user profile, skipping download and app-package folders
+  if ($env:LOCALAPPDATA) {
+    $v = Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter alfareed.vbs -ErrorAction SilentlyContinue |
+         Where-Object { $_.FullName -notmatch $bad } | Select-Object -First 1
+    if ($v) { return @{ kind = 'vbs'; path = $v.FullName } }
+  }
+  # d) a run.ps1 sitting next to the program file
+  if ($app) {
+    $r = Join-Path $app 'run.ps1'
+    if (Test-Path -LiteralPath $r) { return @{ kind = 'run'; path = $r } }
+  }
+  return $null
+}
+
+function FindShortcut {
+  $shell = $null
+  try { $shell = New-Object -ComObject WScript.Shell } catch { return $null }
+  $places = @()
+  if ($env:USERPROFILE) { $places += (Join-Path $env:USERPROFILE 'Desktop') }
+  if ($env:APPDATA) { $places += (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs') }
+  if ($env:PUBLIC) { $places += (Join-Path $env:PUBLIC 'Desktop') }
+  foreach ($p in $places) {
+    if (-not (Test-Path -LiteralPath $p)) { continue }
+    foreach ($lnk in (Get-ChildItem -Path $p -Recurse -Filter *.lnk -ErrorAction SilentlyContinue)) {
+      try {
+        $t = [string]$shell.CreateShortcut($lnk.FullName).TargetPath
+        if ($t -match 'alfareed|gui\.ps1') { return $lnk.FullName }
+      } catch { }
+    }
+  }
+  return $null
+}
+
 function DoFix {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   $app = FindApp
@@ -63,19 +109,28 @@ function DoFix {
   Copy-Item -LiteralPath $tmp -Destination $cur -Force
   $after = (Get-Item -LiteralPath $cur).Length
   if ($after -ne $sz) { Say ('FAIL: installed file size=' + $after); return }
-  Say ('Installed 1.9.44 in ' + $cur)
-  $vb = $null
-  foreach ($root in @('C:\Program Files', 'C:\Program Files (x86)')) {
-    if (-not (Test-Path -LiteralPath $root)) { continue }
-    $vb = Get-ChildItem -Path $root -Recurse -Filter alfareed.vbs -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($vb) { break }
-  }
-  if (-not $vb) { Say 'DONE: installed, but the launcher was not found. Open the app from its shortcut.'; return }
+  Say ('INSTALLED FILE: ' + $cur + '  size=' + $after)
+  $ln = FindLauncher $app
+  if ($ln) { Say ('Launcher: ' + $ln.path) } else { Say 'Launcher: none found' }
   $ok = 0
-  try { Start-Process -FilePath 'wscript.exe' -ArgumentList ('"' + $vb.FullName + '"'); $ok = 1 } catch {
-    try { Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-STA','-ExecutionPolicy','Bypass','-File',(Join-Path $vb.DirectoryName 'run.ps1')); $ok = 1 } catch { }
+  if ($ln -and $ln.kind -eq 'vbs') {
+    try { Start-Process -FilePath 'wscript.exe' -ArgumentList ('"' + $ln.path + '"'); $ok = 1 } catch { }
   }
-  if ($ok -eq 1) { Say 'OK: installed and started' } else { Say 'DONE: installed, but it did not start. Open the app yourself.' }
+  if (($ok -eq 0) -and $ln -and $ln.kind -eq 'run') {
+    try { Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-STA','-ExecutionPolicy','Bypass','-File',('"' + $ln.path + '"')); $ok = 1 } catch { }
+  }
+  if ($ok -eq 0) {
+    $sc = FindShortcut
+    if ($sc) {
+      Say ('Shortcut: ' + $sc)
+      try { Start-Process -FilePath $sc; $ok = 1 } catch { }
+    }
+  }
+  if ($ok -eq 1) {
+    Say 'OK: 1.9.44 installed and the program was started.'
+  } else {
+    Say 'DONE: 1.9.44 installed in the folder above. Open the program from its desktop shortcut.'
+  }
 }
 
 try { DoFix } catch { Say ('FAIL: ' + $_.Exception.Message) }
