@@ -5,7 +5,8 @@ $url = 'https://github.com/Mohamed1000578/alfareed-app/releases/download/v1.9.44
 $sz  = 934672
 $sha = '3d3543eca9080cf7d303070a51e655e0c0dd4de5583c6c595aa69fe3593c915b'
 function Say([string]$m) { Write-Host $m }
-try {
+
+function DoFix {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   $app = (Get-ChildItem -Path $env:LOCALAPPDATA -Recurse -Filter gui.ps1 -ErrorAction SilentlyContinue | Select-Object -First 1).DirectoryName
   if (-not $app) {
@@ -40,14 +41,14 @@ try {
     $vb = Get-ChildItem -Path $root -Recurse -Filter alfareed.vbs -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($vb) { break }
   }
-  if (-not $vb) { Say 'FAIL: launcher not found - open the app from its shortcut'; return }
+  if (-not $vb) { Say 'DONE: installed, but the launcher was not found. Open the app from its shortcut.'; return }
   $ok = 0
   try { Start-Process -FilePath 'wscript.exe' -ArgumentList ('"' + $vb.FullName + '"'); $ok = 1 } catch {
     try { Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-STA','-ExecutionPolicy','Bypass','-File',(Join-Path $vb.DirectoryName 'run.ps1')); $ok = 1 } catch { }
   }
-  if ($ok -eq 1) { Say 'OK: installed and started' } else { Say 'WARN: installed but not started - open the app yourself' }
-} catch {
-  Say ('FAIL: ' + $_.Exception.Message)
+  if ($ok -eq 1) { Say 'OK: installed and started' } else { Say 'DONE: installed, but it did not start. Open the app yourself.' }
 }
+
+try { DoFix } catch { Say ('FAIL: ' + $_.Exception.Message) }
 Say '---'
 Read-Host 'Press Enter to close'
