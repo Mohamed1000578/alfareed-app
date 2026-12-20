@@ -1,0 +1,27 @@
+Reference vectors for checking a DeepFilterNet front-end against the official implementation.
+
+Implementation
+  DeepFilterNet 0.5.6 (pip package "deepfilternet"), which calls the official libdf C library -
+  the same feature code the Windows build uses.
+  Calls made: df.enhance.init_df(), df.enhance.df_features(audio, df_state, nb_df),
+  df.enhance.enhance(model, df_state, audio). Script: df-reference/make_df_reference.py.
+
+Input audio
+  1.5 s excerpt (96.90 - 98.40 s) of a LibriVox reading of "3 Science Fiction Stories by
+  Lester del Rey", chapter 1.
+  Source: https://archive.org/details/3sciencefictionstoriesbylesterdelray_1603_librivox
+          file 3sciencefictionsstoriesbylesterdelray_01_delray_128kb.mp3
+  Licence: public domain (CC Public Domain Mark 1.0)
+           https://creativecommons.org/publicdomain/mark/1.0/
+  Changes: mono, resampled 44.1 kHz -> 48 kHz, peak-normalised to 0.89, trimmed to the excerpt.
+  No other processing. df-input.wav is exactly what was fed to libDF.
+
+Files
+  df-input.wav          48 kHz mono PCM_16, 72000 samples, 1.500 s
+  df-enhanced.wav       enhance() output for that input, same length
+  feat_erb.npy          float32 [1, 1, 150, 32]      ERB bands after erb_norm
+  feat_spec.npy         float32 [1, 2, 150, 96]      low 96 bins after unit_norm, re/im first
+  feat_spec_libdf.npy   float32 [1, 1, 150, 96, 2]   exactly as libDF returns it
+  spec.npy              float32 [1, 2, 150, 481]     full STFT, re/im first, unnormalised
+  constants.json        every constant used, including the ERB widths
+  dump.txt              the first frames in readable form, plus input vs enhanced level
