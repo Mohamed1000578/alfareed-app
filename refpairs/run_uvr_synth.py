@@ -63,6 +63,25 @@ try:
     X_spec = spec_utils.combine_spectrograms(x_spec, mp, is_v51_model=False)
     print("COMBINED %s" % (X_spec.shape,), flush=True)
 
+    # ---- the scalar the network divides by, and how it compares to the time-domain peak
+    X_mag = np.abs(X_spec)
+    n_frame = X_mag.shape[2]
+    pad_l, pad_r, roi = spec_utils.make_padding(n_frame, 512, 64)
+    X_mag_pad = np.pad(X_mag, ((0, 0), (0, 0), (pad_l, pad_r)), mode="constant")
+    report["mag"] = {
+        "X_mag_max": float(X_mag.max()),
+        "X_mag_pad_max": float(X_mag_pad.max()),
+        "ch0_max": float(X_mag[0].max()), "ch1_max": float(X_mag[1].max()),
+        "time_peak": float(np.abs(wave_in).max()),
+        "pad": {"left": int(pad_l), "right": int(pad_r), "roi": int(roi)},
+        "frames": int(n_frame),
+    }
+    print("NORM X_mag_max=%.8f X_mag_pad_max=%.8f ch0=%.8f ch1=%.8f time_peak=%.8f ratio_timepeak_over_magpad=%.6f"
+          % (report["mag"]["X_mag_max"], report["mag"]["X_mag_pad_max"], report["mag"]["ch0_max"],
+             report["mag"]["ch1_max"], report["mag"]["time_peak"],
+             report["mag"]["time_peak"] / report["mag"]["X_mag_pad_max"]), flush=True)
+    print("PAD left=%d right=%d roi=%d frames=%d" % (pad_l, pad_r, roi, n_frame), flush=True)
+
     # ---- three reconstructions of the same combined spectrogram
     outs = {}
     for label, res in (("sinc_fastest", "sinc_fastest"), ("polyphase", "polyphase"), ("soxr_hq", "soxr_hq")):
