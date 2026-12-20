@@ -151,7 +151,7 @@ try:
     dump["channels"] = int(xs.shape[0])
     dump["spec_frames_0_1"] = np.round(xs[:, :, :2], 8).tolist()
     if mk is not None:
-        dump["mask_frames_0_1"] = np.round(mk[:, :, :2], 8).tolist()
+        dump["mask_frames_0_1"] = np.round(mk[:, :, :, :2], 8).tolist()   # (batch, ch, bins, 2 frames)
     if stems:
         levels = {}
         for k, v in stems.items():
