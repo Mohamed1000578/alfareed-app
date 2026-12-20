@@ -110,7 +110,7 @@ try:
     dump["mask_shape"] = list(mask.shape)
     dump["mask_raw_shape"] = list(masks[0].shape)
     dump["spec_frames_0_1"] = np.round(X_mag[:, :, :2], 8).tolist()
-    dump["mask_frames_0_1"] = np.round(mask[:, :, :2], 8).tolist()
+    dump["mask_frames_0_1"] = np.round(mask[:, :, :, :2], 8).tolist()   # (batch, ch, bins, 2 frames)
     dump["input_rms"] = float(np.sqrt(np.mean(wave ** 2)))
 
     aggr = spec_utils.adjust_aggr(mask[0], False, {"value": 0.05})   # aggression 5 = 0.05
