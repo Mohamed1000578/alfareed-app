@@ -99,8 +99,10 @@ def build_onnx_forward(model):
         right = x[:, -(pad + 1):-1].flip(-1)
         xp = torch.cat([left, x, right], dim=-1).unsqueeze(1)      # (b*s, 1, t+2P)
 
-        re = torch.nn.functional.conv1d(xp, Wc, stride=hop)        # (b*s, K, nf)
-        im = -torch.nn.functional.conv1d(xp, Ws, stride=hop)
+        wc = Wc.to(xp.dtype)
+        ws = Ws.to(xp.dtype)
+        re = torch.nn.functional.conv1d(xp, wc, stride=hop)        # (b*s, K, nf)
+        im = -torch.nn.functional.conv1d(xp, ws, stride=hop)
         nf = re.shape[-1]
 
         stft_repr = torch.stack([re, im], dim=-1)                  # (b*s, K, nf, 2)
@@ -145,9 +147,12 @@ def build_onnx_forward(model):
         out_re = out_re.reshape(b * n * s, K, nf)
         out_im = out_im.reshape(b * n * s, K, nf)
 
-        sig = (torch.nn.functional.conv_transpose1d(out_re, Ic, stride=hop)
-               - torch.nn.functional.conv_transpose1d(out_im, Is, stride=hop))
-        env = torch.nn.functional.conv_transpose1d(torch.ones(1, 1, nf), W2, stride=hop)
+        ic = Ic.to(out_re.dtype)
+        is_ = Is.to(out_im.dtype)
+        sig = (torch.nn.functional.conv_transpose1d(out_re, ic, stride=hop)
+               - torch.nn.functional.conv_transpose1d(out_im, is_, stride=hop))
+        env = torch.nn.functional.conv_transpose1d(
+            torch.ones(1, 1, nf, dtype=sig.dtype), W2.to(sig.dtype), stride=hop)
         sig = sig / env.clamp(min=1e-8)
 
         out = sig[:, 0, pad:pad + t]
