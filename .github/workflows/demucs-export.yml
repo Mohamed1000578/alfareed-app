@@ -1,0 +1,71 @@
+name: demucs-6s-export
+
+# Exports htdemucs_6s to ONNX without complex tensors: the graph carries the
+# network (magnitude spectrogram -> mask), and the client does the STFT, the
+# complex masking, the Wiener iterations and the iSTFT.
+#
+# Runs on a 16 GB runner because a 7.8 s segment needs several GB.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet demucs onnx onnxruntime huggingface_hub numpy
+
+      - name: Fetch the checkpoint
+        run: |
+          curl -sSL -o /tmp/htdemucs_6s.th https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th
+          ls -l /tmp/htdemucs_6s.th
+          python -c "print('expect 54,996,327 bytes')"
+
+      - name: Export and verify
+        run: python demucs_export/htdemucs_export.py /tmp/htdemucs_6s.th /tmp/htdemucs_6s_core.onnx
+
+      - name: Report
+        if: always()
+        run: |
+          mkdir -p ci-results-demucs
+          cp /tmp/demucs_report.txt ci-results-demucs/ 2>/dev/null || true
+          ls -l /tmp/htdemucs_6s_core.onnx 2>/dev/null || true
+          sha256sum /tmp/htdemucs_6s_core.onnx 2>/dev/null || true
+          sha256sum /tmp/htdemucs_6s_core.onnx >> ci-results-demucs/report.txt 2>/dev/null || true
+          cat ci-results-demucs/report.txt 2>/dev/null || true
+
+      - name: Upload to Hugging Face
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_core.onnx
+          HF_FALLBACK_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_FALLBACK_PREFIX: demucs
+        run: python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-demucs
+          git commit -m "ci: demucs export $GITHUB_RUN_ID" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash origin main && git push) || echo "push failed"
