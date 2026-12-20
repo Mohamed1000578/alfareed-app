@@ -133,6 +133,26 @@ jobs:
           hw.keyboard=yes
           INI
           cat "$RUNNER_TEMP/avd/config.ini"
+          cat > /tmp/install.sh <<'SH'
+          #!/usr/bin/env bash
+          set -x
+          exec > >(tee /tmp/install.log) 2>&1
+          adb devices
+          adb shell getprop ro.build.version.sdk
+          adb shell df -h /data
+          ls -l /tmp/alfareed-test-arm64.apk
+          time adb install -r -g /tmp/alfareed-test-arm64.apk
+          adb shell pm list packages | grep com.alfareed.app
+          adb shell dumpsys package com.alfareed.app | grep -E "versionCode|firstInstallTime" | head -5
+          adb shell am start -W -n com.alfareed.app/.MainActivity
+          sleep 15
+          adb shell pidof com.alfareed.app
+          adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3
+          adb shell df -h /data
+          echo "INSTALL_OK"
+          adb uninstall com.alfareed.app || true
+          SH
+          chmod +x /tmp/install.sh
 
       - name: Install on the emulator and launch
         if: env.SKIP_INSTALL != 'true'
@@ -145,23 +165,7 @@ jobs:
           disable-animations: true
           avd-config: ${{ runner.temp }}/avd/config.ini
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            set -x
-            exec > >(tee /tmp/install.log) 2>&1
-            adb devices
-            adb shell getprop ro.build.version.sdk
-            adb shell df -h /data
-            ls -l /tmp/alfareed-test-arm64.apk
-            time adb install -r -g /tmp/alfareed-test-arm64.apk
-            adb shell pm list packages | grep com.alfareed.app
-            adb shell dumpsys package com.alfareed.app | grep -E "versionCode|firstInstallTime" | head -5
-            adb shell am start -W -n com.alfareed.app/.MainActivity
-            sleep 15
-            adb shell pidof com.alfareed.app
-            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3
-            adb shell df -h /data
-            echo "INSTALL_OK"
-            adb uninstall com.alfareed.app || true
+          script: bash /tmp/install.sh
 
       - name: Collect results
         if: always()
@@ -180,10 +184,14 @@ jobs:
             echo "== assets =="
             ls -l project/app/src/main/assets 2>/dev/null || true
             echo
+            echo "== install.log =="
+            cat /tmp/install.log 2>/dev/null || echo "no install.log"
+            echo
             echo "== install log =="
             cat /tmp/install.log 2>/dev/null || echo "no install log"
             cp /tmp/install.log ci-results-big/install.log 2>/dev/null || true
           } > ci-results-big/summary.txt 2>&1
+          cp /tmp/install.log ci-results-big/ 2>/dev/null || true
           cat ci-results-big/summary.txt
 
       - name: Commit results back
