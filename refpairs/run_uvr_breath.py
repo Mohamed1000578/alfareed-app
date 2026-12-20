@@ -113,7 +113,7 @@ try:
     dump["mask_frames_0_1"] = np.round(mask[:, :, :2], 8).tolist()
     dump["input_rms"] = float(np.sqrt(np.mean(wave ** 2)))
 
-    aggr = spec_utils.adjust_aggr(mask, False, 5)
+    aggr = spec_utils.adjust_aggr(mask[0], False, 5)   # drop the batch dimension
     phase = np.exp(1.j * X_phase)
     y_spec = aggr * X_mag * phase
     v_spec = (1 - aggr) * X_mag * phase
