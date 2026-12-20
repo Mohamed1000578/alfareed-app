@@ -79,7 +79,7 @@ try:
         wave = np.asfortranarray([wave[0], wave[0]])
     print("INPUT sr=%d shape=%s" % (sr, wave.shape), flush=True)
 
-    bp = mp.param["band"]["1"]
+    bp = mp.param["band"][1]
     X_spec = spec_utils.wave_to_spectrogram(wave, bp["hl"], bp["n_fft"], mp, band=1, is_v51_model=True)
     X_spec = spec_utils.combine_spectrograms({1: X_spec}, mp, is_v51_model=True)
     X_mag, X_phase = spec_utils.preprocess(X_spec)
