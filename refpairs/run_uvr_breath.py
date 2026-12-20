@@ -73,6 +73,8 @@ try:
 
     data, sr = sf.read(INPUT, dtype="float32", always_2d=True)
     wave = np.asfortranarray(data.T)
+    if wave.shape[0] == 1:            # UVR's VR front-end always works on two channels
+        wave = np.asfortranarray([wave[0], wave[0]])
     print("INPUT sr=%d shape=%s" % (sr, wave.shape), flush=True)
 
     bp = mp.param["band"]["1"]
