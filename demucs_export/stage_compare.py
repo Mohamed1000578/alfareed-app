@@ -229,3 +229,7 @@ def main():
         scale = float(np.abs(y.numpy()).mean())
         print(f"{st}: shape {tuple(y.shape)} maxdiff {d:.3e} rel {d/max(scale,1e-9):.3e} "
               f"{'OK' if d < 1e-4 else 'DIVERGES'}")
+
+
+if __name__ == "__main__":
+    main()
