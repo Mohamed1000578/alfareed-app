@@ -1,0 +1,59 @@
+name: Upload files to Hugging Face
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Target Hugging Face repo, e.g. alklaf-audio/alfareed-df-reference"
+        required: true
+      prefix:
+        description: "Folder inside the repo (may be empty)"
+        required: false
+        default: ""
+      files:
+        description: "Comma separated paths in this repository"
+        required: true
+      fallback_repo:
+        description: "Repo used when the token cannot create the target"
+        required: false
+        default: "alklaf-audio/alfareed-separation-onnx"
+      fallback_prefix:
+        description: "Folder used with the fallback repo"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install --quiet huggingface_hub
+
+      - name: List
+        run: |
+          for f in $(echo "${{ github.event.inputs.files }}" | tr ',' ' '); do
+            ls -l "$f"
+          done
+
+      - name: Upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: ${{ github.event.inputs.repo }}
+          HF_PREFIX: ${{ github.event.inputs.prefix }}
+          HF_FILES: ${{ github.event.inputs.files }}
+          HF_FALLBACK_REPO: ${{ github.event.inputs.fallback_repo }}
+          HF_FALLBACK_PREFIX: ${{ github.event.inputs.fallback_prefix }}
+        run: python tools/hf_upload_files.py
