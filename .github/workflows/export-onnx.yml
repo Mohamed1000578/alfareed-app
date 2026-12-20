@@ -19,6 +19,10 @@ on:
         description: "Use the dynamo/onnxscript exporter instead of the legacy tracer (true/false)"
         required: false
         default: "false"
+      bench_lengths:
+        description: "Space separated lengths in seconds to benchmark with onnxruntime after export, e.g. \"2 5 10\""
+        required: false
+        default: ""
       quantize:
         description: "Run the int8 quantization step (true/false)"
         required: false
@@ -137,6 +141,20 @@ jobs:
           ls -l model${SFX}.onnx model_int8${SFX}.onnx 2>/dev/null || true
           sha256sum model${SFX}.onnx model_int8${SFX}.onnx > sha256${SFX}.txt 2>/dev/null || true
           cat sha256${SFX}.txt 2>/dev/null || true
+
+      - name: ORT memory bench
+        if: ${{ always() && github.event.inputs.bench_lengths != '' }}
+        run: |
+          SFX="${{ github.event.inputs.name_suffix }}"
+          if [ ! -f model${SFX}.onnx ]; then echo "no fp32 model to bench"; exit 0; fi
+          for L in ${{ github.event.inputs.bench_lengths }}; do
+            echo "--- bench fp32 length ${L}s ---"
+            /usr/bin/time -v python onnx-export/bench_ort.py --model model${SFX}.onnx --seconds $L || true
+            if [ -f model_int8${SFX}.onnx ]; then
+              echo "--- bench int8 length ${L}s ---"
+              /usr/bin/time -v python onnx-export/bench_ort.py --model model_int8${SFX}.onnx --seconds $L || true
+            fi
+          done
 
       - name: Upload artifact
         if: always()
