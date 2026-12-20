@@ -113,7 +113,11 @@ try:
     dump["mask_frames_0_1"] = np.round(mask[:, :, :, :2], 8).tolist()   # (batch, ch, bins, 2 frames)
     dump["input_rms"] = float(np.sqrt(np.mean(wave ** 2)))
 
-    aggr = spec_utils.adjust_aggr(mask[0], False, {"value": 0.05})   # aggression 5 = 0.05
+    # exactly the dict uvr6/inference/backends/base.py builds: aggression 5 = 0.05,
+    # split_bin is the first band's crop_stop, and this params file has no aggr_correction
+    aggressiveness = {"value": 0.05, "split_bin": bp["crop_stop"], "aggr_correction": mp.param.get("aggr_correction")}
+    print("AGGRESSION %s" % aggressiveness, flush=True)
+    aggr = spec_utils.adjust_aggr(mask[0], False, aggressiveness)
     phase = np.exp(1.j * X_phase)
     y_spec = aggr * X_mag * phase
     v_spec = (1 - aggr) * X_mag * phase
