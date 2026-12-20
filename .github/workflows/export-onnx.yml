@@ -7,6 +7,18 @@ on:
         description: "Fixed chunk length in seconds baked into the graph"
         required: false
         default: "5"
+      constant_folding:
+        description: "Constant folding during export (true/false)"
+        required: false
+        default: "true"
+      fp16:
+        description: "Convert the model to float16 before export (true/false)"
+        required: false
+        default: "false"
+      upload:
+        description: "Upload the result to Hugging Face (true/false)"
+        required: false
+        default: "true"
 
 permissions:
   contents: read
@@ -69,14 +81,26 @@ jobs:
 
       - name: Export ONNX
         run: |
-          python onnx-export/export_onnx.py \
-            --ckpt bs_roformer_leap_voc.ckpt \
-            --config bs_leap_voc_conf.yaml \
-            --out model.onnx \
-            --chunk-seconds "${{ github.event.inputs.chunk_seconds || '5' }}"
+          CHUNK="${{ github.event.inputs.chunk_seconds || '5' }}"
+          CF="${{ github.event.inputs.constant_folding || 'true' }}"
+          FP16="${{ github.event.inputs.fp16 || 'false' }}"
+          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model.onnx --chunk-seconds $CHUNK"
+          if [ "$CF" = "false" ]; then
+            ARGS="$ARGS --no-constant-folding"
+          fi
+          if [ "$FP16" = "true" ]; then
+            ARGS="$ARGS --fp16"
+          fi
+          echo "export args: $ARGS"
+          free -m | head -2
+          /usr/bin/time -v python onnx-export/export_onnx.py $ARGS
+          free -m | head -2
 
       - name: Quantize int8
-        run: python onnx-export/quantize_int8.py --input model.onnx --output model_int8.onnx
+        run: |
+          free -m | head -2
+          /usr/bin/time -v python onnx-export/quantize_int8.py --input model.onnx --output model_int8.onnx
+          free -m | head -2
 
       - name: Fingerprints
         run: |
@@ -95,6 +119,7 @@ jobs:
           compression-level: 0
 
       - name: Upload to Hugging Face
+        if: ${{ (github.event.inputs.upload || 'true') == 'true' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: alklaf-audio/alfareed-separation-onnx
