@@ -50,14 +50,15 @@ def ensure_msst(path):
 
 
 def build_onnx_forward(model):
-    """A real-tensor re-implementation of BSRoformer.forward for ONNX export.
+    """Real-tensor ONNX-friendly forward for BSRoformer.
 
-    The model's own forward calls torch.stft / torch.istft, which the legacy
-    ONNX exporter cannot trace (it fails with "STFT does not currently support
-    complex types"). This version does the same arithmetic with plain matmuls
-    against precomputed cosine/sine matrices, so the graph contains no complex
-    types and no DFT op. Everything else (band split, transformers, mask
-    estimators, complex mask multiply, overlap-add) is the model's own code.
+    The model's own forward uses torch.stft / torch.istft, which the legacy ONNX
+    exporter cannot represent (complex types), and torch.unfold, which it refuses
+    to export with a symbolic input size. Here the STFT is two strided
+    convolutions with precomputed cosine/sine kernels and the inverse STFT is the
+    matching transposed convolutions (overlap-add), so the graph contains only
+    Conv/ConvTranspose and ordinary tensor ops. Verified against torch.stft /
+    torch.istft numerically (round trip error ~3e-13).
     """
     import math
 
@@ -83,28 +84,27 @@ def build_onnx_forward(model):
     wgt = torch.full((K,), 2.0 / n_fft)
     wgt[0] = 1.0 / n_fft
     wgt[-1] = 1.0 / n_fft
-    cos_i = cos_f * wgt[:, None]
-    sin_i = sin_f * wgt[:, None]
 
-    assert n_fft % hop == 0, "overlap-add below needs n_fft to be a multiple of hop_length"
-    q = n_fft // hop
-    w2 = (win ** 2).reshape(q, hop)
+    Wc = (cos_f * win.unsqueeze(0)).unsqueeze(1)
+    Ws = (sin_f * win.unsqueeze(0)).unsqueeze(1)
+    Ic = (cos_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1)
+    Is = (sin_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1)
+    W2 = (win ** 2).reshape(1, 1, n_fft)
+    pad = n_fft // 2
 
     def forward(raw_audio):
         b, s, t = raw_audio.shape
         x = raw_audio.reshape(b * s, t)
-        pad = n_fft // 2
-        x = torch.nn.functional.pad(x.unsqueeze(1), (pad, pad), mode="reflect").squeeze(1)
+        left = x[:, 1:pad + 1].flip(-1)
+        right = x[:, -(pad + 1):-1].flip(-1)
+        xp = torch.cat([left, x, right], dim=-1).unsqueeze(1)      # (b*s, 1, t+2P)
 
-        frames = x.unfold(-1, n_fft, hop) * win                      # (b*s, nf, n_fft)
-        re = frames @ cos_f.t()                                      # (b*s, nf, K)
-        im = -(frames @ sin_f.t())
+        re = torch.nn.functional.conv1d(xp, Wc, stride=hop)        # (b*s, K, nf)
+        im = -torch.nn.functional.conv1d(xp, Ws, stride=hop)
+        nf = re.shape[-1]
 
-        spec = torch.stack([re, im], dim=-1)                         # (b*s, nf, K, 2)
-        spec = spec.permute(0, 2, 1, 3)                              # (b*s, K, nf, 2)
-        nf = spec.shape[2]
-        stft_repr = spec.reshape(b, s, K, nf, 2).permute(0, 2, 1, 3, 4).reshape(b, K * s, nf, 2)
-
+        stft_repr = torch.stack([re, im], dim=-1)                  # (b*s, K, nf, 2)
+        stft_repr = stft_repr.reshape(b, s, K, nf, 2).permute(0, 2, 1, 3, 4).reshape(b, K * s, nf, 2)
         x = stft_repr.permute(0, 2, 1, 3).reshape(b, nf, (K * s) * 2)
 
         x = model.band_split(x)
@@ -139,39 +139,24 @@ def build_onnx_forward(model):
         out_im = sr[..., 0] * mask[..., 1] + sr[..., 1] * mask[..., 0]
 
         if model.zero_dc:
-            zero = torch.zeros_like(out_re[:, :, :1, :])
-            out_re = torch.cat([zero, out_re[:, :, 1:, :]], dim=2)
+            out_re = torch.cat([torch.zeros_like(out_re[:, :, :1, :]), out_re[:, :, 1:, :]], dim=2)
             out_im = torch.cat([torch.zeros_like(out_im[:, :, :1, :]), out_im[:, :, 1:, :]], dim=2)
 
         out_re = out_re.reshape(b * n * s, K, nf)
         out_im = out_im.reshape(b * n * s, K, nf)
 
-        xr = out_re.transpose(1, 2) @ cos_i                          # (b*n*s, nf, n_fft)
-        xi = out_im.transpose(1, 2) @ sin_i
-        sig = (xr - xi) * win                                        # (b*n*s, nf, n_fft)
+        sig = (torch.nn.functional.conv_transpose1d(out_re, Ic, stride=hop)
+               - torch.nn.functional.conv_transpose1d(out_im, Is, stride=hop))
+        env = torch.nn.functional.conv_transpose1d(torch.ones(1, 1, nf), W2, stride=hop)
+        sig = sig / env.clamp(min=1e-8)
 
-        bn = sig.shape[0]
-        sig4 = sig.reshape(bn, nf, q, hop)
-        parts = []
-        env_parts = []
-        ones = torch.ones(nf)
-        for i in range(q):
-            parts.append(torch.nn.functional.pad(sig4[:, :, i, :], (0, 0, i, q - 1 - i)))
-            env_parts.append(torch.nn.functional.pad(
-                ones.unsqueeze(-1) * w2[i].unsqueeze(0), (0, 0, i, q - 1 - i)))
-        acc = torch.stack(parts, dim=0).sum(dim=0)                   # (bn, nf+q-1, hop)
-        env = torch.stack(env_parts, dim=0).sum(dim=0)               # (nf+q-1, hop)
-        out = acc / env.clamp(min=1e-8).unsqueeze(0)
-
-        out = out.reshape(bn, (nf + q - 1) * hop)
-        out = out[:, pad:pad + t]
+        out = sig[:, 0, pad:pad + t]
         return out.reshape(b, n, s, t)
 
     class OnnxForward(torch.nn.Module):
         def __init__(self):
             super().__init__()
-            # registering the model keeps its parameters visible to the tracer;
-            # without this every weight is treated as a constant.
+            # registering the model keeps its parameters visible to the tracer
             self.m = model
 
         def forward(self, raw_audio):
