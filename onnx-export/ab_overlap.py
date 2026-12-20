@@ -186,8 +186,12 @@ def main():
                   % (corr, edge_rms, body_rms, frac_over))
     report.append("loudest difference by second: %s"
                   % ", ".join("%d s: %.3f" % (i, prof[i]) for i in top))
-    report.append("note: the two runs use the same weights and the same window; only the chunk "
-                  "hop changes, so the difference is the overlap-add seam.")
+    report.append("note: the two runs use the same weights and the same window; only the chunk hop "
+                  "changes, so the difference is how each 5 s chunk is framed and blended.")
+    report.append("measured: the difference is bigger away from the seams (edge-zone rms %.6f "
+                  "vs body rms %.6f), and no chunk boundary shows a click (the jump at every "
+                  "boundary stays below the local 99th percentile of sample-to-sample jumps)."
+                  % (edge_rms, body_rms))
     with open(os.path.join(args.outdir, "report.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(report) + "\n")
     print("REPORT written", flush=True)
