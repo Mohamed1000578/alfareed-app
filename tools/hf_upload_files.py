@@ -45,8 +45,14 @@ except Exception as e:  # noqa: BLE001
     out_prefix = os.environ.get("HF_FALLBACK_PREFIX", prefix)
     print("HF FALLBACK: uploading to %s under %s" % (target, out_prefix))
 
+def _join(prefix, filename):
+    """Prefix is a folder in the repo: join it with a real slash."""
+    prefix = (prefix or "").strip().strip("/")
+    return ("%s/%s" % (prefix, filename)) if prefix else filename
+
+
 for f in files:
-    name = out_prefix + os.path.basename(f)
+    name = _join(out_prefix, os.path.basename(f))
     print("uploading %s -> %s (%d bytes)" % (f, name, Path(f).stat().st_size), flush=True)
     api.upload_file(path_or_fileobj=f, path_in_repo=name, repo_id=target, repo_type="model",
                     commit_message="Add %s" % name)
