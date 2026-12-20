@@ -25,7 +25,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet pymss==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet soundfile numpy
+          pip install --quiet soundfile numpy librosa scipy huggingface_hub
           python -c "import torch, pymss, soxr; print('torch', torch.__version__)"
           (command -v ffmpeg && ffmpeg -version | head -1) || echo "no ffmpeg; soundfile+soxr will decode"
 
@@ -73,12 +73,19 @@ jobs:
             "https://github.com/Mohamed1000578/alfareed-app/releases/download/models-1/UVR-DeEcho-DeReverb.pth" \
             /tmp/refpairs/echo /tmp/refpairs/in/speech-3s-44k1-mono.wav
 
+      - name: Breath reference from the UVR source
+        id: uvrbreath
+        continue-on-error: true
+        run: |
+          python refpairs/run_uvr_breath.py /tmp/refpairs/breath-uvr /tmp/refpairs/in/speech-3s-44k1-mono.wav
+
       - name: Collect the report
         if: always()
         run: |
           mkdir -p ci-results-refpairs
           for m in breath echo; do
             cp /tmp/refpairs/$m/dump.json ci-results-refpairs/$m-dump.json 2>/dev/null || true
+            cp /tmp/refpairs/$m/dump_uvr_breath.json ci-results-refpairs/$m-uvr-dump.json 2>/dev/null || true
             cp /tmp/refpairs/in/speech-3s-44k1-mono.wav ci-results-refpairs/ 2>/dev/null || true
           done
           python - <<'PY'
@@ -118,6 +125,16 @@ jobs:
           HF_PREFIX: refpairs/echo
         run: |
           export HF_FILES="/tmp/refpairs/in/speech-3s-44k1-mono.wav,$(ls /tmp/refpairs/echo/stems/*.wav 2>/dev/null | tr '\n' ',')/tmp/refpairs/echo/dump.json"
+          python tools/hf_upload_files.py
+
+      - name: Upload the UVR breath pair
+        if: steps.uvrbreath.outcome == 'success'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: refpairs/breath-uvr
+        run: |
+          export HF_FILES="/tmp/refpairs/in/speech-3s-44k1-mono.wav,$(ls /tmp/refpairs/breath-uvr/*.wav 2>/dev/null | tr '\n' ',')/tmp/refpairs/breath-uvr/dump_uvr_breath.json"
           python tools/hf_upload_files.py
 
       - name: Commit the report
