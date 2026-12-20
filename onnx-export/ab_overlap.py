@@ -45,7 +45,7 @@ def load_window(path, offset_s, seconds, sr_target=44100):
 
 def vocal_fraction(sess, inp, mix, offset, chunk):
     seg = mix[:, offset:offset + chunk][None, :, :].astype(np.float32)
-    y = sess.run(None, {inp: seg})[0][0, 0]
+    y = sess.run(None, {inp.name: seg})[0][0, 0]
     m = float(np.sqrt(np.mean(seg[0] ** 2)) + 1e-12)
     v = float(np.sqrt(np.mean(y[0] ** 2)) + 1e-12)
     return v / m, v
@@ -66,7 +66,7 @@ def separate(sess, inp, mix, chunk, hop):
     for s in starts:
         seg = xp[:, s:s + C][None, :, :].astype(np.float32)
         t0 = time.time()
-        y = sess.run(None, {inp: seg})[0][0, 0]
+        y = sess.run(None, {inp.name: seg})[0][0, 0]
         times.append(time.time() - t0)
         acc[:, s:s + C] += y * win
         wsum[s:s + C] += win
