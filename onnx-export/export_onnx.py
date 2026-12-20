@@ -49,16 +49,6 @@ def ensure_msst(path):
 
 
 
-class OnnxForward(torch.nn.Module):
-    def __init__(self, m):
-        super().__init__()
-        self.m = m
-        self._fn = build_onnx_forward(m)
-
-    def forward(self, x):
-        return self._fn(x)
-
-
 def build_onnx_forward(model):
     """A real-tensor re-implementation of BSRoformer.forward for ONNX export.
 
@@ -71,6 +61,7 @@ def build_onnx_forward(model):
     """
     import math
 
+    import torch
     from einops import pack, rearrange, unpack
 
     n_fft = model.stft_kwargs["n_fft"]
@@ -176,7 +167,11 @@ def build_onnx_forward(model):
         out = out[:, pad:pad + t]
         return out.reshape(b, n, s, t)
 
-    return forward
+    class OnnxForward(torch.nn.Module):
+        def forward(self, raw_audio):
+            return forward(raw_audio)
+
+    return OnnxForward().eval()
 
 
 def main():
@@ -249,7 +244,7 @@ def main():
     if args.legacy_forward:
         wrapper = Wrap(model).eval()
     else:
-        wrapper = OnnxForward(model).eval()
+        wrapper = build_onnx_forward(model)
     dtype = torch.float16 if args.fp16 else torch.float32
     dummy = torch.zeros(1, 2, length, dtype=dtype)
     print("EXPORT_MODE chunk_seconds=%.2f constant_folding=%s fp16=%s dtype=%s"
