@@ -1,0 +1,201 @@
+"""Export htdemucs_6s as ONNX with no complex tensors in the graph.
+
+The network's own forward runs a complex STFT, keeps the complex spectrogram
+through the Wiener masking and inverts it. ONNX has no complex tensors, so the
+graph carries the part that is real arithmetic only:
+
+    mag [1, 2C, Fr, T]  (the complex spectrogram seen as re/im channels)
+    mix [1, 2, L]       (the waveform, for the time branch)
+ -> mask [1, S, 2C, Fr, T]
+
+The client does the STFT, the complex masking, the Wiener iterations and the
+iSTFT, which is what this script verifies against demucs' own output.
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+import torch
+
+CKPT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/htdemucs_6s.th"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/htdemucs_6s_core.onnx"
+
+from demucs.htdemucs import HTDemucs
+from demucs.spec import spectro, ispectro
+
+
+class Core(torch.nn.Module):
+    """HTDemucs.forward from `x = mag` to the denormalised mask estimate."""
+
+    def __init__(self, m):
+        super().__init__()
+        self.m = m
+
+    def forward(self, mix, mag):
+        m = self.m
+        x = mag
+        B, C, Fq, T = x.shape
+        mean = x.mean(dim=(1, 2, 3), keepdim=True)
+        std = x.std(dim=(1, 2, 3), keepdim=True)
+        x = (x - mean) / (1e-5 + std)
+
+        xt = mix
+        meant = xt.mean(dim=(1, 2), keepdim=True)
+        stdt = xt.std(dim=(1, 2), keepdim=True)
+        xt = (xt - meant) / (1e-5 + stdt)
+
+        saved, saved_t, lengths, lengths_t = [], [], [], []
+        for idx, encode in enumerate(m.encoder):
+            lengths.append(x.shape[-1])
+            inject = None
+            if idx < len(m.tencoder):
+                lengths_t.append(xt.shape[-1])
+                tenc = m.tencoder[idx]
+                xt = tenc(xt)
+                if not tenc.empty:
+                    saved_t.append(xt)
+                else:
+                    inject = xt
+            x = encode(x, inject)
+            if idx == 0 and m.freq_emb is not None:
+                frs = torch.arange(x.shape[-2], device=x.device)
+                emb = m.freq_emb(frs).t()[None, :, :, None].expand_as(x)
+                x = x + m.freq_emb_scale * emb
+            saved.append(x)
+
+        if m.crosstransformer:
+            if m.bottom_channels:
+                b, c, f, t = x.shape
+                x = torch.reshape(x, (b, c, f * t))
+                x = m.channel_upsampler(x)
+                x = torch.reshape(x, (b, c, f, t))
+                xt = m.channel_upsampler_t(xt)
+            x, xt = m.crosstransformer(x, xt)
+            if m.bottom_channels:
+                b, c, f, t = x.shape
+                x = torch.reshape(x, (b, c, f * t))
+                x = m.channel_downsampler(x)
+                x = torch.reshape(x, (b, c, f, t))
+                xt = m.channel_downsampler_t(xt)
+
+        for idx, decode in enumerate(m.decoder):
+            skip = saved.pop(-1)
+            x, pre = decode(x, skip, lengths.pop(-1))
+            offset = m.depth - len(m.tdecoder)
+            if idx >= offset:
+                tdec = m.tdecoder[idx - offset]
+                length_t = lengths_t.pop(-1)
+                if tdec.empty:
+                    pre = pre[:, :, 0]
+                    xt, _ = tdec(pre, None, length_t)
+                else:
+                    skip = saved_t.pop(-1)
+                    xt, _ = tdec(xt, skip, length_t)
+
+        S = len(m.sources)
+        x = x.view(B, S, -1, Fq, T)
+        x = x * std[:, None] + mean[:, None]
+        return x
+
+
+def load(ckpt=CKPT):
+    ck = torch.load(ckpt, map_location="cpu", weights_only=False)
+    m = HTDemucs(**ck["kwargs"])
+    m.load_state_dict({k: v.float() for k, v in ck["state"].items()})
+    m.eval()
+    return m, ck["kwargs"]
+
+
+def reference_clip(sr=44100, seconds=1.5):
+    """A real stereo clip: two detuned sines plus shaped noise, deterministic."""
+    n = int(sr * seconds)
+    t = np.arange(n) / sr
+    rng = np.random.default_rng(0)
+    left = 0.3 * np.sin(2 * np.pi * 220 * t) + 0.1 * np.sin(2 * np.pi * 660 * t)
+    right = 0.3 * np.sin(2 * np.pi * 221 * t) + 0.1 * np.sin(2 * np.pi * 663 * t)
+    noise = rng.standard_normal((2, n)).astype(np.float32) * 0.01
+    x = np.stack([left, right]).astype(np.float32) + noise
+    x /= np.abs(x).max() + 1e-9
+    x *= 0.8
+    return torch.from_numpy(x)[None]
+
+
+def main():
+    m, kw = load()
+    core = Core(m).eval()
+    seg = float(kw["segment"])
+    sr = int(kw["samplerate"])
+    L = int(round(seg * sr))
+    print(f"segment {seg} s = {L} samples at {sr} Hz, sources {kw['sources']}")
+
+    # a full segment is what Windows runs; 1.5 s is enough to compare the maths
+    # and keeps the CPU run inside the runner's time budget
+    mix = reference_clip(sr, 1.5)
+    with torch.no_grad():
+        y_ref = m(mix)
+        z = m._spec(mix)
+        mag = m._magnitude(z)
+        x_core = core(mix, mag)
+        zout = m._mask(z, x_core)
+        y_mine = m._ispec(zout, mix.shape[-1])
+
+    a = y_ref.numpy().ravel().astype(np.float64)
+    b = y_mine.numpy().ravel().astype(np.float64)
+    corr = float(np.corrcoef(a, b)[0, 1])
+    maxdiff = float(np.abs(a - b).max())
+    ratio = float(np.sqrt((b ** 2).mean() / (a ** 2).mean()))
+    print(f"core reconstruction vs demucs: maxdiff {maxdiff:.3e} corr {corr:.9f} ratio {ratio:.9f}")
+    assert corr > 0.999999, corr
+
+    # ONNX export of the core
+    class Export(torch.nn.Module):
+        def __init__(self, c):
+            super().__init__()
+            self.c = c
+
+        def forward(self, mix, mag):
+            return self.c(mix, mag)
+
+    e = Export(core).eval()
+    torch.onnx.export(
+        e, (mix, mag), OUT,
+        input_names=["mix", "mag"], output_names=["mask"],
+        dynamic_axes={"mix": {2: "samples"}, "mag": {3: "frames"}, "mask": {4: "frames"}},
+        opset_version=17, do_constant_folding=True, dynamo=False,
+    )
+    size = os.path.getsize(OUT)
+    print(f"onnx {OUT} {size:,} bytes")
+
+    import onnxruntime as ort
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 1
+    sess = ort.InferenceSession(OUT, so, providers=["CPUExecutionProvider"])
+    mask_onnx = sess.run(None, {"mix": mix.numpy(), "mag": mag.numpy()})[0]
+    md = float(np.abs(mask_onnx - x_core.numpy()).max())
+    print(f"onnx vs torch mask maxdiff {md:.3e}")
+    assert md < 1e-4, md
+
+    # the whole pipeline through the ONNX mask
+    zout2 = m._mask(z, torch.from_numpy(mask_onnx))
+    y_onnx = m._ispec(zout2, mix.shape[-1]).numpy().ravel().astype(np.float64)
+    corr2 = float(np.corrcoef(a, y_onnx)[0, 1])
+    print(f"onnx pipeline vs demucs: maxdiff {float(np.abs(a - y_onnx).max()):.3e} corr {corr2:.9f}")
+    assert corr2 > 0.999999, corr2
+
+    with open("/tmp/demucs_report.txt", "w") as f:
+        f.write(json.dumps({
+            "segment_seconds": seg, "segment_samples": L, "samplerate": sr,
+            "sources": kw["sources"], "shift": 1,
+            "params": sum(p.numel() for p in m.parameters()),
+            "onnx_bytes": size,
+            "reconstruction_maxdiff": maxdiff, "reconstruction_corr": corr, "reconstruction_ratio": ratio,
+            "onnx_mask_maxdiff": md, "onnx_pipeline_corr": corr2,
+            "inputs": {"mix": list(mix.shape), "mag": list(mag.shape)},
+            "output": {"mask": list(x_core.shape)},
+        }, indent=2))
+    print("wrote /tmp/demucs_report.txt")
+
+
+main()
