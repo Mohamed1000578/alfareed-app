@@ -100,7 +100,7 @@ try:
     with torch.no_grad():
         for i in range(patches):
             x = X_mag_pad[:, :, i * roi:i * roi + WINDOW]
-            pred = model.predict_mask(torch.from_numpy(np.ascontiguousarray(x)).float()).numpy()
+            pred = model.predict_mask(torch.from_numpy(np.ascontiguousarray(x))[None].float()).numpy()
             masks.append(pred)
     mask = np.concatenate(masks, axis=3) if len(masks) > 1 else masks[0]
     mask = mask[:, :, :, :n_frame]
