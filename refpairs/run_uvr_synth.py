@@ -35,6 +35,9 @@ try:
     mp = type("MP", (), {})()
     mp.param = json.load(open(params_path))
     mp.param["band"] = {int(k): v for k, v in mp.param["band"].items()}
+    # the defaults UVR's ModelParameters fills in; wave_to_spectrogram indexes them directly
+    for key in ("reverse", "mid_side", "mid_side_b2"):
+        mp.param.setdefault(key, False)
     print("PARAMS %s bins=%s pre_filter=%s..%s" % (PARAMS, mp.param["bins"],
           mp.param["pre_filter_start"], mp.param["pre_filter_stop"]), flush=True)
     print("MODULE wav_resolution=%r float_resampling=%r"
