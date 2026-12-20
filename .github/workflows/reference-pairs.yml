@@ -1,0 +1,130 @@
+name: Reference pairs for the UVR breath and echo tools
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet pymss==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet soundfile numpy
+          python -c "import torch, pymss; print('torch', torch.__version__, 'pymss', getattr(pymss, '__version__', '?'))"
+          which ffmpeg
+
+      - name: Catalogue lookups
+        run: |
+          python -m pymss.cli list --json > /tmp/catalog.json 2>/tmp/list.err || true
+          head -c 400 /tmp/list.err || true
+          python - <<'PY'
+          import json, re
+          try:
+              d = json.load(open('/tmp/catalog.json'))
+          except Exception as e:
+              print('catalog unreadable', e); raise SystemExit(0)
+          rows = d if isinstance(d, list) else d.get('models', [])
+          print('catalog entries', len(rows))
+          for r in rows:
+              s = json.dumps(r).lower()
+              if 'breath' in s or 'echo' in s or 'reverb' in s:
+                  print('CAT', r.get('name') if isinstance(r, dict) else r)
+          PY
+
+      - name: Build the 3 s input clip
+        run: |
+          mkdir -p /tmp/refpairs/in
+          curl -sL --retry 3 -o /tmp/refpairs/src.mp3 \
+            "https://archive.org/download/3sciencefictionstoriesbylesterdelray_1603_librivox/3sciencefictionsstoriesbylesterdelray_01_delray_128kb.mp3"
+          ls -l /tmp/refpairs/src.mp3
+          python refpairs/make_input.py /tmp/refpairs/src.mp3 /tmp/refpairs/in/speech-3s-44k1-mono.wav
+
+      - name: Breath reference
+        id: breath
+        continue-on-error: true
+        run: |
+          python refpairs/run_ref.py breath_db \
+            "UVR_De-Breathe_1band_sr44100_hl1024_Sucial_v1,UVR_De-Breathe_1band_sr44100_hl1024_Sucial_v1.pth,de_breathe" \
+            "https://github.com/Mohamed1000578/alfareed-app/releases/download/models-1/UVR_De-Breathe_1band_sr44100_hl1024_Sucial_v1.pth" \
+            /tmp/refpairs/breath /tmp/refpairs/in/speech-3s-44k1-mono.wav
+
+      - name: Echo reference
+        id: echo
+        continue-on-error: true
+        run: |
+          python refpairs/run_ref.py dereverb_echo \
+            "UVR-DeEcho-DeReverb,UVR-DeEcho-DeReverb.pth,dereverb_echo.pth" \
+            "https://github.com/Mohamed1000578/alfareed-app/releases/download/models-1/UVR-DeEcho-DeReverb.pth" \
+            /tmp/refpairs/echo /tmp/refpairs/in/speech-3s-44k1-mono.wav
+
+      - name: Collect the report
+        if: always()
+        run: |
+          mkdir -p ci-results-refpairs
+          for m in breath echo; do
+            cp /tmp/refpairs/$m/dump.json ci-results-refpairs/$m-dump.json 2>/dev/null || true
+            cp /tmp/refpairs/in/speech-3s-44k1-mono.wav ci-results-refpairs/ 2>/dev/null || true
+          done
+          python - <<'PY'
+          import json, os
+          lines = []
+          for m in ('breath', 'echo'):
+              p = '/tmp/refpairs/%s/dump.json' % m
+              if not os.path.exists(p):
+                  lines.append('%s: no dump' % m); continue
+              d = json.load(open(p))
+              lines.append('%s: model=%s frames=%s spec=%s mask=%s error=%s' % (
+                  m, d.get('model_resolved'), d.get('frame_count'), d.get('spectrogram_shape'),
+                  d.get('mask_shape'), 'yes' if d.get('error') else 'no'))
+              if d.get('stems'):
+                  lines.append('  stems %s input_rms=%s' % (d['stems'], d.get('input_rms')))
+              lines.append('  settings %s' % d.get('separator_settings'))
+          open('ci-results-refpairs/report.txt', 'w').write('\n'.join(lines) + '\n')
+          print('\n'.join(lines))
+          PY
+          ls -l ci-results-refpairs
+
+      - name: Upload breath pair
+        if: steps.breath.outcome == 'success'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: refpairs/breath
+        run: |
+          export HF_FILES="/tmp/refpairs/in/speech-3s-44k1-mono.wav,$(ls /tmp/refpairs/breath/stems/*.wav 2>/dev/null | tr '\n' ',')/tmp/refpairs/breath/dump.json"
+          python tools/hf_upload_files.py
+
+      - name: Upload echo pair
+        if: steps.echo.outcome == 'success'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: refpairs/echo
+        run: |
+          export HF_FILES="/tmp/refpairs/in/speech-3s-44k1-mono.wav,$(ls /tmp/refpairs/echo/stems/*.wav 2>/dev/null | tr '\n' ',')/tmp/refpairs/echo/dump.json"
+          python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-refpairs
+          git commit -m "ci: reference pairs $GITHUB_RUN_ID" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash origin main && git push) || echo "push failed"
