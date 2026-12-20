@@ -58,6 +58,8 @@ try:
 
     mp = type("MP", (), {})()
     mp.param = json.load(open(params_path))
+    # UVR's ModelParameters keeps the bands under integer keys; json.load leaves them strings
+    mp.param["band"] = {int(k): v for k, v in mp.param["band"].items()}
 
     pth = os.path.join(OUT, os.path.basename(PTH))
     if not os.path.exists(pth) or os.path.getsize(pth) != PTH_SIZE:
