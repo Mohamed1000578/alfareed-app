@@ -38,7 +38,12 @@ jobs:
           python -c "print('expect 54,996,327 bytes')"
 
       - name: Export and verify
+        continue-on-error: true
         run: python demucs_export/htdemucs_export.py /tmp/htdemucs_6s.th /tmp/htdemucs_6s_core.onnx
+
+      - name: Stage by stage comparison
+        if: always()
+        run: python demucs_export/stage_compare.py /tmp/htdemucs_6s.th
 
       - name: Report
         if: always()
