@@ -57,7 +57,8 @@ def main():
     inp = sess.get_inputs()[0]
     out = sess.get_outputs()[0]
     shape = [d if isinstance(d, int) else 1 for d in inp.shape]
-    x = np.zeros(shape, dtype=np.float32)
+    np_dtype = np.float16 if "float16" in inp.type else np.float32
+    x = np.zeros(shape, dtype=np_dtype)
     t1 = time.time()
     y = sess.run(None, {inp.name: x})[0]
     infer = time.time() - t1
