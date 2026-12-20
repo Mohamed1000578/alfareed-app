@@ -35,6 +35,10 @@ on:
         description: "Upload the result to Hugging Face (true/false)"
         required: false
         default: "false"
+      hf_files:
+        description: "Optional comma separated local[:remote] names for the Hugging Face upload; empty means derive from name_suffix"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -174,5 +178,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: alklaf-audio/alfareed-separation-onnx
-          HF_FILES: model${{ github.event.inputs.name_suffix }}.onnx,model_int8${{ github.event.inputs.name_suffix }}.onnx,sha256${{ github.event.inputs.name_suffix }}.txt
+          HF_FILES: ${{ github.event.inputs.hf_files != '' && github.event.inputs.hf_files || format('model{0}.onnx,model_int8{0}.onnx,sha256{0}.txt', github.event.inputs.name_suffix) }}
         run: python onnx-export/upload_hf.py
