@@ -61,11 +61,46 @@ jobs:
           mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
           rm -f ../src.zip
 
+      - name: Ensure the asset encryptor exists
+        working-directory: project
+        run: |
+          set -eux
+          mkdir -p tools
+          if [ ! -f tools/encrypt_asset.py ]; then
+            cat > tools/encrypt_asset.py <<'PYEOF'
+          import argparse, hashlib, hmac, os
+          from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+          OBF = [-83, -44, 61, -54, -81, -39, -88, 45, 61, 76, -25, -108, 14, 100, -97, -108,
+                 108, 91, 52, 114, -50, -84, 69, -29, 111, 13, -39, 22, 74, 27, -44, -66]
+          MASK = [-97, 82, 94, -57, 67, 71, 43, 1, 94, 91, 9, 76, -92, -121, -66, -48,
+                  -54, -10, 69, -64, -50, 58, -94, 59, -3, -41, -86, -88, -97, -67, 30, 65]
+          KEY = bytes(((a & 0xFF) ^ (b & 0xFF)) for a, b in zip(OBF, MASK))
+          MAC_KEY = hashlib.sha256(KEY + b"alfareed-model-mac").digest()
+
+          def main():
+              ap = argparse.ArgumentParser()
+              ap.add_argument("--input", required=True)
+              ap.add_argument("--output", required=True)
+              a = ap.parse_args()
+              plain = open(a.input, "rb").read()
+              iv = os.urandom(16)
+              enc = Cipher(algorithms.AES(KEY), modes.CTR(iv)).encryptor()
+              ct = enc.update(plain) + enc.finalize()
+              tag = hmac.new(MAC_KEY, ct, hashlib.sha256).digest()
+              open(a.output, "wb").write(b"ALFM" + bytes([1]) + iv + ct + tag)
+              print("wrote %s: %d bytes (plaintext %d, sha256 %s)" % (a.output, len(ct) + 53, len(plain), hashlib.sha256(plain).hexdigest()))
+
+          main()
+          PYEOF
+          fi
+          python tools/encrypt_asset.py --help >/dev/null
+
       - name: Fetch the real models and encrypt them into assets
         working-directory: project
         run: |
           set -eux
-          pip install --quiet pycryptodome
+          pip install --quiet cryptography
           mkdir -p app/src/main/assets
           # The separation model and the noise model already ship in the bundle
           # (roformer_vocals.alfm, dfn.alfm). These are the remaining real ones.
