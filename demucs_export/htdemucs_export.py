@@ -177,7 +177,8 @@ def main():
     torch.onnx.export(
         e, (mix_p, mag), OUT,
         input_names=["mix", "mag"], output_names=["mask"],
-        dynamic_axes={"mix": {2: "samples"}, "mag": {3: "frames"}, "mask": {4: "frames"}},
+        # static shapes on purpose: the segment is fixed at 7.8 s, and a dynamic
+        # axis here made onnxruntime disagree with torch by 3.3e-2 on the mask
         opset_version=17, do_constant_folding=True, dynamo=False,
     )
     size = os.path.getsize(OUT)
