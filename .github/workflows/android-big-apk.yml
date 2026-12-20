@@ -146,9 +146,8 @@ jobs:
             adb devices
             adb shell getprop ro.build.version.sdk
             adb shell df -h /data
-            APK=/tmp/alfareed-test-arm64.apk
-            ls -l $APK
-            time adb install -r -g "$APK"
+            ls -l /tmp/alfareed-test-arm64.apk
+            time adb install -r -g /tmp/alfareed-test-arm64.apk
             adb shell pm list packages | grep com.alfareed.app
             adb shell dumpsys package com.alfareed.app | grep -E "versionCode|firstInstallTime" | head -5
             adb shell am start -W -n com.alfareed.app/.MainActivity
