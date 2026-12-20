@@ -61,6 +61,9 @@ def main():
     ap.add_argument("--msst-dir", default="", help="existing MSST checkout (optional)")
     ap.add_argument("--load-only", action="store_true", help="load the weights and stop before export")
     ap.add_argument("--no-verify", action="store_true", help="skip the onnxruntime check")
+    ap.add_argument("--no-constant-folding", dest="constant_folding", action="store_false",
+                    default=True, help="export without constant folding (lowers peak memory)")
+    ap.add_argument("--fp16", action="store_true", help="convert the model to float16 before export")
     args = ap.parse_args()
 
     msst = ensure_msst(args.msst_dir)
@@ -80,6 +83,8 @@ def main():
 
     model = BSRoformer(**mc).eval()
     n_params = sum(p.numel() for p in model.parameters())
+    if args.fp16:
+        model = model.half()
 
     state = torch.load(args.ckpt, map_location="cpu", weights_only=True)
     missing, unexpected = model.load_state_dict(state, strict=False)
@@ -109,7 +114,10 @@ def main():
             return out if isinstance(out, torch.Tensor) else out["vocals"]
 
     wrapper = Wrap(model).eval()
-    dummy = torch.zeros(1, 2, length)
+    dtype = torch.float16 if args.fp16 else torch.float32
+    dummy = torch.zeros(1, 2, length, dtype=dtype)
+    print("EXPORT_MODE chunk_seconds=%.2f constant_folding=%s fp16=%s dtype=%s"
+          % (args.chunk_seconds, args.constant_folding, args.fp16, dtype), flush=True)
 
     t0 = time.time()
     torch.onnx.export(
@@ -119,7 +127,7 @@ def main():
         input_names=["mix"],
         output_names=["vocals"],
         opset_version=args.opset,
-        do_constant_folding=True,
+        do_constant_folding=args.constant_folding,
         dynamo=False,
     )
     export_secs = time.time() - t0
@@ -137,7 +145,7 @@ def main():
             sess = ort.InferenceSession(args.out, providers=["CPUExecutionProvider"])
             inp = sess.get_inputs()[0]
             out = sess.get_outputs()[0]
-            x = np.zeros((1, 2, length), dtype=np.float32)
+            x = np.zeros((1, 2, length), dtype=np.float16 if args.fp16 else np.float32)
             t1 = time.time()
             y = sess.run(None, {inp.name: x})[0]
             infer = time.time() - t1
