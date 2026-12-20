@@ -1,0 +1,113 @@
++ adb devices
+List of devices attached
+emulator-5554	device
+
++ adb shell getprop ro.build.version.sdk
+30
++ adb shell df -h /data
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/block/dm-5 5.8G   75M  5.5G   2% /storage/emulated/0/Android/obb
++ ls -l /tmp/alfareed-test-arm64.apk
+-rw-r--r-- 1 runner runner 303770314 Dec 20 20:36 /tmp/alfareed-test-arm64.apk
++ adb install -r -g /tmp/alfareed-test-arm64.apk
+Serving...
+Performing Incremental Install
+Success
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+ess
+Install command complete in 2143 ms
+
+real	0m2.251s
+user	0m0.000s
+sys	0m0.004s
++ adb shell pm list packages
++ grep com.alfareed.app
+package:com.alfareed.app
++ adb shell dumpsys package com.alfareed.app
++ grep -E 'versionCode|firstInstallTime'
++ head -5
+    versionCode=11 minSdk=26 targetSdk=34
+    firstInstallTime=2026-12-20 20:38:35
++ adb shell am start -W -n com.alfareed.app/.MainActivity
+Starting: Intent { cmp=com.alfareed.app/.MainActivity }
+All files should be loaded. Notifying the device.
+Status: ok
+LaunchState: COLD
+Activity: com.alfareed.app/.MainActivity
+TotalTime: 2055
+WaitTime: 2058
+Complete
++ sleep 15
++ adb shell pidof com.alfareed.app
+2915
++ adb shell dumpsys activity activities
++ grep -E 'mResumedActivity|topResumedActivity'
++ head -3
+    mResumedActivity: ActivityRecord{2801797 u0 com.alfareed.app/.MainActivity t9}
++ adb shell df -h /data
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/block/dm-5 5.8G  431M  5.2G   8% /storage/emulated/0/Android/obb
++ echo INSTALL_OK
+INSTALL_OK
++ adb uninstall com.alfareed.app
+Success
