@@ -52,10 +52,13 @@ jobs:
         run: ./gradlew --no-daemon -PalfareedX86 assembleDebug assembleDebugAndroidTest
 
       - name: Run the JVM unit tests
-        # A failing unit test must not hide the emulator result; the report names what failed.
+        # A failing unit test must not hide the emulator result, so this step is allowed to
+        # fail and the job is failed at the end instead. The `|| echo` that used to be here
+        # swallowed the exit code, so a real regression reported success.
+        id: jvm
         continue-on-error: true
         working-directory: project
-        run: ./gradlew --no-daemon test --console=plain || echo "JVM tests failed (see ci-results/jvm)"
+        run: ./gradlew --no-daemon test --console=plain
 
       - name: Run the instrumented test on the emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -94,6 +97,18 @@ jobs:
             echo "== logcat =="
             ls ci-results || true
           } > ci-results/summary.txt
+
+      - name: Fail the job if the JVM tests failed
+        if: always()
+        run: |
+          failed=$(grep -ho 'failures="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
+          errors=$(grep -ho 'errors="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
+          echo "JVM step outcome: ${{ steps.jvm.outcome }}"
+          echo "JVM results: failures=${failed:-0} errors=${errors:-0}"
+          if [ "${{ steps.jvm.outcome }}" != "success" ] || [ "${failed:-0}" != "0" ] || [ "${errors:-0}" != "0" ]; then
+            echo "::error::the JVM unit tests failed; the emulator result alone is not a pass"
+            exit 1
+          fi
 
       - name: Commit results back to the repository
         if: always()
