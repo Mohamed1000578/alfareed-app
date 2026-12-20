@@ -151,6 +151,20 @@ def main():
     print("DIFF max_abs=%.6f rms=%.6f snr_db=%.1f edge_zone_max=%.6f body_max=%.6f"
           % (max_abs, rms_d, snr, edge_max, body_max), flush=True)
 
+    num = float(np.sum(a * b))
+    den = float(np.sqrt(np.sum(a ** 2) * np.sum(b ** 2)) + 1e-12)
+    corr = num / den
+    edge_rms = float(np.sqrt(np.mean(d[:, mask] ** 2))) if mask.any() else 0.0
+    body_rms = float(np.sqrt(np.mean(d[:, ~mask] ** 2))) if (~mask).any() else 0.0
+    frac_over = float(np.mean(np.abs(d) > 0.05))
+    n_sec = int(np.ceil(mix.shape[1] / sr))
+    prof = [float(np.max(np.abs(d[:, i * sr:(i + 1) * sr]))) for i in range(n_sec)]
+    top = sorted(range(n_sec), key=lambda i: -prof[i])[:5]
+    print("DIFF2 corr=%.4f edge_zone_rms=%.6f body_rms=%.6f frac_samples_over_0.05=%.4f "
+          "top_seconds=%s"
+          % (corr, edge_rms, body_rms, frac_over,
+             ",".join("%ds:%.3f" % (i, prof[i]) for i in top)), flush=True)
+
     report = []
     report.append("A/B overlap test on the Alfareed 5 s int8 separation model")
     report.append("")
@@ -164,9 +178,14 @@ def main():
         report.append("overlap %d%%: %d chunks, wall %.1f s, avg %.2f s/chunk, vocals rms %.5f, file %s"
                       % (pct, r["nchunks"], r["wall"], sum(r["times"]) / len(r["times"]), r["rms"], r["file"]))
     report.append("")
-    report.append("difference (50% minus 25%): max_abs=%.6f rms=%.6f snr_db=%.1f "
+    report.append("difference (50 pct minus 25 pct): max_abs=%.6f rms=%.6f snr_db=%.1f "
                   "edge_zone_max=%.6f body_max=%.6f"
                   % (max_abs, rms_d, snr, edge_max, body_max))
+    report.append("correlation=%.4f edge_zone_rms=%.6f body_rms=%.6f "
+                  "fraction_of_samples_over_0.05=%.4f"
+                  % (corr, edge_rms, body_rms, frac_over))
+    report.append("loudest difference by second: %s"
+                  % ", ".join("%d s: %.3f" % (i, prof[i]) for i in top))
     report.append("note: the two runs use the same weights and the same window; only the chunk "
                   "hop changes, so the difference is the overlap-add seam.")
     with open(os.path.join(args.outdir, "report.txt"), "w", encoding="utf-8") as f:
