@@ -133,13 +133,23 @@ def main():
     # a full segment is what Windows runs; 1.5 s is enough to compare the maths
     # and keeps the CPU run inside the runner's time budget
     mix = reference_clip(sr, 1.5)
+    length = mix.shape[-1]
+    training_length = int(round(seg * sr))
+    # HTDemucs.forward pads a short input up to the training segment before it
+    # builds the spectrogram, so the reference run has to do the same or the
+    # transformer sees a different length and the outputs differ.
+    if length < training_length:
+        mix_p = torch.nn.functional.pad(mix, (0, training_length - length))
+    else:
+        mix_p = mix
+        training_length = length
     with torch.no_grad():
-        y_ref = m(mix)
-        z = m._spec(mix)
+        y_ref = m(mix)[..., :length]
+        z = m._spec(mix_p)
         mag = m._magnitude(z)
-        x_core = core(mix, mag)
+        x_core = core(mix_p, mag)
         zout = m._mask(z, x_core)
-        y_mine = m._ispec(zout, mix.shape[-1])
+        y_mine = m._ispec(zout, training_length)[..., :length]
 
     a = y_ref.numpy().ravel().astype(np.float64)
     b = y_mine.numpy().ravel().astype(np.float64)
@@ -160,7 +170,7 @@ def main():
 
     e = Export(core).eval()
     torch.onnx.export(
-        e, (mix, mag), OUT,
+        e, (mix_p, mag), OUT,
         input_names=["mix", "mag"], output_names=["mask"],
         dynamic_axes={"mix": {2: "samples"}, "mag": {3: "frames"}, "mask": {4: "frames"}},
         opset_version=17, do_constant_folding=True, dynamo=False,
@@ -172,14 +182,14 @@ def main():
     so = ort.SessionOptions()
     so.intra_op_num_threads = 1
     sess = ort.InferenceSession(OUT, so, providers=["CPUExecutionProvider"])
-    mask_onnx = sess.run(None, {"mix": mix.numpy(), "mag": mag.numpy()})[0]
+    mask_onnx = sess.run(None, {"mix": mix_p.numpy(), "mag": mag.numpy()})[0]
     md = float(np.abs(mask_onnx - x_core.numpy()).max())
     print(f"onnx vs torch mask maxdiff {md:.3e}")
     assert md < 1e-4, md
 
     # the whole pipeline through the ONNX mask
     zout2 = m._mask(z, torch.from_numpy(mask_onnx))
-    y_onnx = m._ispec(zout2, mix.shape[-1]).numpy().ravel().astype(np.float64)
+    y_onnx = m._ispec(zout2, training_length)[..., :length].numpy().ravel().astype(np.float64)
     corr2 = float(np.corrcoef(a, y_onnx)[0, 1])
     print(f"onnx pipeline vs demucs: maxdiff {float(np.abs(a - y_onnx).max()):.3e} corr {corr2:.9f}")
     assert corr2 > 0.999999, corr2
@@ -192,7 +202,7 @@ def main():
             "onnx_bytes": size,
             "reconstruction_maxdiff": maxdiff, "reconstruction_corr": corr, "reconstruction_ratio": ratio,
             "onnx_mask_maxdiff": md, "onnx_pipeline_corr": corr2,
-            "inputs": {"mix": list(mix.shape), "mag": list(mag.shape)},
+            "inputs": {"mix": list(mix_p.shape), "mag": list(mag.shape)},
             "output": {"mask": list(x_core.shape)},
         }, indent=2))
     print("wrote /tmp/demucs_report.txt")
