@@ -47,14 +47,13 @@ jobs:
           ls -l model_5s_int8.onnx clip.mp3
           echo "model sha256: $(sha256sum model_5s_int8.onnx | cut -d' ' -f1)"
           echo "clip sha256:  $(sha256sum clip.mp3 | cut -d' ' -f1)"
-          ffmpeg -y -hide_banner -loglevel error -i clip.mp3 -ac 2 -ar 44100 -c:a pcm_s16le source_full.wav
-          ffprobe -hide_banner -v error -show_entries format=duration,bit_rate -of default=nw=1 source_full.wav
+          python -c "import soundfile as sf; i=sf.info('clip.mp3'); print('CLIP format=%s samplerate=%d channels=%d duration=%.2f' % (i.format, i.samplerate, i.channels, i.duration))"
 
       - name: Run A/B separation
         run: |
           free -m | head -2
           /usr/bin/time -v python onnx-export/ab_overlap.py \
-            --model model_5s_int8.onnx --audio source_full.wav \
+            --model model_5s_int8.onnx --audio clip.mp3 \
             --seconds "${{ github.event.inputs.seconds }}" --outdir out
           free -m | head -2
 
