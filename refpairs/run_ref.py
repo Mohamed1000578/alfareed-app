@@ -149,7 +149,15 @@ try:
     dump["frame_count"] = int(xs.shape[-1])
     dump["bin_count"] = int(xs.shape[1])
     dump["channels"] = int(xs.shape[0])
-    dump["spec_frames_0_1"] = np.round(xs[:, :, :2], 8).tolist()
+    # the graph is fed the magnitude (VR normalises |X|), so dump that; the raw complex
+    # spectrogram goes alongside it for the multi-band front-end
+    mag = np.abs(xs)
+    dump["spec_mag_frames_0_1"] = np.round(mag[:, :, :2], 8).tolist()
+    if np.iscomplexobj(xs):
+        dump["spec_complex_frames_0_1"] = {"re": np.round(xs.real[:, :, :2], 8).tolist(),
+                                           "im": np.round(xs.imag[:, :, :2], 8).tolist()}
+    else:
+        dump["spec_frames_0_1"] = np.round(xs[:, :, :2], 8).tolist()
     if mk is not None:
         dump["mask_frames_0_1"] = np.round(mk[:, :, :, :2], 8).tolist()   # (batch, ch, bins, 2 frames)
     if stems:
