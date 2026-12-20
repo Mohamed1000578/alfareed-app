@@ -51,6 +51,10 @@ jobs:
         working-directory: project
         run: ./gradlew --no-daemon -PalfareedX86 assembleDebug assembleDebugAndroidTest
 
+      - name: Run the JVM unit tests
+        working-directory: project
+        run: ./gradlew --no-daemon test --console=plain
+
       - name: Run the instrumented test on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -70,12 +74,20 @@ jobs:
           mkdir -p ci-results
           cp -r project/app/build/outputs/androidTest-results/connected/* ci-results/ 2>/dev/null || true
           cp -r project/app/build/reports/androidTests/connected/* ci-results/ 2>/dev/null || true
+          mkdir -p ci-results/jvm
+          cp project/app/build/test-results/test/*.xml ci-results/jvm/ 2>/dev/null || true
           {
             echo "run_id: $GITHUB_RUN_ID"
             echo "sha: $GITHUB_SHA"
             echo "status: ${{ job.status }}"
             echo
             find project/app/build/outputs/androidTest-results -name '*.xml' -print -exec cat {} \; 2>/dev/null || true
+            echo
+            echo "== JVM unit tests =="
+            find project/app/build/test-results/test -name '*.xml' -print -exec cat {} \; 2>/dev/null || true
+            echo
+            echo "== DFNMODEL =="
+            grep -h "DFNMODEL" project/app/build/test-results/test/*.xml 2>/dev/null || echo "DFNMODEL line not found"
             echo
             echo "== logcat =="
             ls ci-results || true
