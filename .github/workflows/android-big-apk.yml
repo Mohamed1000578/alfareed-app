@@ -69,9 +69,9 @@ jobs:
           mkdir -p app/src/main/assets
           # The separation model and the noise model already ship in the bundle
           # (roformer_vocals.alfm, dfn.alfm). These are the remaining real ones.
-          curl -sSL -o /tmp/echo.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/deecho-dereverb.onnx"
-          curl -sSL -o /tmp/breath.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/de-breathe.onnx"
-          curl -sSL -o /tmp/moss.onnx "$HF/alfareed-separation-onnx/resolve/main/mossformer2_se_48k.onnx" || true
+          curl -fsSL -o /tmp/echo.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/deecho-dereverb.onnx"
+          curl -fsSL -o /tmp/breath.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/de-breathe.onnx"
+          curl -fsSL -o /tmp/moss.onnx "$HF/alfareed-separation-onnx/resolve/main/mossformer2_se_48k.onnx" || echo "moss download failed, skipped"
           for f in echo breath moss; do
             if [ -s /tmp/$f.onnx ]; then
               python tools/encrypt_asset.py --input /tmp/$f.onnx --output app/src/main/assets/$f.alfm
@@ -95,12 +95,7 @@ jobs:
         working-directory: project
         run: |
           set -eux
-          # keep the project's own gradle.properties: overwriting it drops android.useAndroidX
-          grep -v "^org.gradle.jvmargs" gradle.properties > /tmp/gp || true
-          cp /tmp/gp gradle.properties
-          echo "org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> gradle.properties
-          grep -q "^android.useAndroidX" gradle.properties || echo "android.useAndroidX=true" >> gradle.properties
-          cat gradle.properties
+          echo "org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" > gradle.properties
           ./gradlew --no-daemon -PalfareedX86 assembleRelease
 
       - name: Sign with a throwaway key and report
@@ -147,6 +142,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             set -x
+            exec > >(tee /tmp/install.log) 2>&1
+            adb devices
+            adb shell getprop ro.build.version.sdk
             adb shell df -h /data
             APK=/tmp/alfareed-test-arm64.apk
             ls -l $APK
@@ -158,6 +156,7 @@ jobs:
             adb shell pidof com.alfareed.app
             adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3
             adb shell df -h /data
+            echo "INSTALL_OK"
             adb uninstall com.alfareed.app || true
 
       - name: Collect results
@@ -176,6 +175,10 @@ jobs:
             echo
             echo "== assets =="
             ls -l project/app/src/main/assets 2>/dev/null || true
+            echo
+            echo "== install log =="
+            cat /tmp/install.log 2>/dev/null || echo "no install log"
+            cp /tmp/install.log ci-results-big/install.log 2>/dev/null || true
           } > ci-results-big/summary.txt 2>&1
           cat ci-results-big/summary.txt
 
