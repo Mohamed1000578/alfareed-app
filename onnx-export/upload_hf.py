@@ -20,8 +20,13 @@ if not token:
     print("HF_TOKEN is empty: skipping the Hugging Face upload")
     sys.exit(0)
 
-present = [f for f in FILES if Path(f).is_file()]
-if not present:
+targets = []
+for spec in FILES:
+    local, _, remote = spec.partition(":")
+    if Path(local).is_file():
+        targets.append((local, remote or local))
+
+if not targets:
     print("no model files found to upload")
     sys.exit(1)
 
@@ -30,17 +35,17 @@ who = api.whoami()
 print("HF account:", who.get("name"))
 
 api.create_repo(repo_id=REPO, repo_type="model", private=False, exist_ok=True)
-for name in present:
-    size = Path(name).stat().st_size
-    print("uploading %s (%d bytes)" % (name, size), flush=True)
+for local, remote in targets:
+    size = Path(local).stat().st_size
+    print("uploading %s -> %s (%d bytes)" % (local, remote, size), flush=True)
     api.upload_file(
-        path_or_fileobj=name,
-        path_in_repo=name,
+        path_or_fileobj=local,
+        path_in_repo=remote,
         repo_id=REPO,
         repo_type="model",
-        commit_message="Add %s from GitHub Actions" % name,
+        commit_message="Add %s from GitHub Actions" % remote,
     )
-    print("uploaded %s" % name, flush=True)
+    print("uploaded %s" % remote, flush=True)
 
 info = api.model_info(REPO, files_metadata=True)
 for sib in info.siblings:
