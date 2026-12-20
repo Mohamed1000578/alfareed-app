@@ -23,13 +23,24 @@ if not present:
 
 api = HfApi(token=token)
 print("HF account:", api.whoami().get("name"))
-api.create_repo(repo_id=REPO, repo_type="model", private=False, exist_ok=True)
+
+target = REPO
+prefix = ""
+try:
+    api.create_repo(repo_id=REPO, repo_type="model", private=False, exist_ok=True)
+    print("HF repo ready: %s" % REPO)
+except Exception as e:  # noqa: BLE001
+    print("HF CREATE FAILED for %s: %s: %s" % (REPO, type(e).__name__, str(e)[:300]))
+    target = os.environ.get("HF_FALLBACK_REPO", "alklaf-audio/alfareed-separation-onnx")
+    prefix = os.environ.get("HF_FALLBACK_PREFIX", "ab-test/")
+    print("HF FALLBACK: uploading to %s under %s" % (target, prefix))
+
 for name in present:
-    print("uploading %s (%d bytes)" % (name, Path(name).stat().st_size), flush=True)
-    api.upload_file(path_or_fileobj=name, path_in_repo=name, repo_id=REPO, repo_type="model",
-                    commit_message="Add %s" % name)
-    print("uploaded %s" % name, flush=True)
-info = api.model_info(REPO, files_metadata=True)
+    print("uploading %s -> %s%s (%d bytes)" % (name, prefix, name, Path(name).stat().st_size), flush=True)
+    api.upload_file(path_or_fileobj=name, path_in_repo=prefix + name, repo_id=target,
+                    repo_type="model", commit_message="Add %s%s" % (prefix, name))
+    print("uploaded %s%s" % (prefix, name), flush=True)
+info = api.model_info(target, files_metadata=True)
 for sib in info.siblings:
     print("HF FILE %s size=%s" % (sib.rfilename, getattr(sib, "size", None)))
-print("HF URL https://huggingface.co/%s" % REPO)
+print("HF URL https://huggingface.co/%s" % target)
