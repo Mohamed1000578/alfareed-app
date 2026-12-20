@@ -95,7 +95,12 @@ jobs:
         working-directory: project
         run: |
           set -eux
-          echo "org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" > gradle.properties
+          # keep the project's own gradle.properties: overwriting it drops android.useAndroidX
+          grep -v "^org.gradle.jvmargs" gradle.properties > /tmp/gp || true
+          cp /tmp/gp gradle.properties
+          echo "org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> gradle.properties
+          grep -q "^android.useAndroidX" gradle.properties || echo "android.useAndroidX=true" >> gradle.properties
+          cat gradle.properties
           ./gradlew --no-daemon -PalfareedX86 assembleRelease
 
       - name: Sign with a throwaway key and report
