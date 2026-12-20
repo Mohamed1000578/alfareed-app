@@ -2,6 +2,8 @@
 
 Runs inside GitHub Actions. The token comes from the HF_TOKEN secret and is
 never printed. A missing token skips the upload instead of failing the run.
+File names come from HF_FILES (comma separated), so a variant export can be
+uploaded next to the canonical model without replacing it.
 """
 import os
 import sys
@@ -10,7 +12,8 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 REPO = os.environ.get("HF_REPO", "alklaf-audio/alfareed-separation-onnx")
-FILES = ("model.onnx", "model_int8.onnx", "sha256.txt")
+FILES = tuple(f.strip() for f in os.environ.get(
+    "HF_FILES", "model.onnx,model_int8.onnx,sha256.txt").split(",") if f.strip())
 
 token = os.environ.get("HF_TOKEN", "").strip()
 if not token:
