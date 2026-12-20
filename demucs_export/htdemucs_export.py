@@ -143,23 +143,28 @@ def main():
     else:
         mix_p = mix
         training_length = length
+    captured = {}
+    orig_mask = m._mask
+
+    def capture(z, x):
+        captured["x"] = x.detach().clone()
+        return orig_mask(z, x)
+
+    m._mask = capture
     with torch.no_grad():
         y_ref = m(mix)[..., :length]
+    m._mask = orig_mask
+    x_fwd = captured.pop("x")
+
+    core = Core(m).eval()
+    with torch.no_grad():
         z = m._spec(mix_p)
         mag = m._magnitude(z)
         x_core = core(mix_p, mag)
-        zout = m._mask(z, x_core)
-        y_mine = m._ispec(zout, training_length)[..., :length]
+    md_core = float((x_core - x_fwd).abs().max())
+    print(f"core vs forward mask maxdiff {md_core:.3e}  shape {tuple(x_core.shape)}")
+    assert md_core == 0.0, md_core
 
-    a = y_ref.numpy().ravel().astype(np.float64)
-    b = y_mine.numpy().ravel().astype(np.float64)
-    corr = float(np.corrcoef(a, b)[0, 1])
-    maxdiff = float(np.abs(a - b).max())
-    ratio = float(np.sqrt((b ** 2).mean() / (a ** 2).mean()))
-    print(f"core reconstruction vs demucs: maxdiff {maxdiff:.3e} corr {corr:.9f} ratio {ratio:.9f}")
-    assert corr > 0.999999, corr
-
-    # ONNX export of the core
     class Export(torch.nn.Module):
         def __init__(self, c):
             super().__init__()
@@ -187,12 +192,21 @@ def main():
     print(f"onnx vs torch mask maxdiff {md:.3e}")
     assert md < 1e-4, md
 
-    # the whole pipeline through the ONNX mask
-    zout2 = m._mask(z, torch.from_numpy(mask_onnx))
-    y_onnx = m._ispec(zout2, training_length)[..., :length].numpy().ravel().astype(np.float64)
-    corr2 = float(np.corrcoef(a, y_onnx)[0, 1])
-    print(f"onnx pipeline vs demucs: maxdiff {float(np.abs(a - y_onnx).max()):.3e} corr {corr2:.9f}")
-    assert corr2 > 0.999999, corr2
+    # the whole model, with the ONNX mask fed into demucs' own masking and iSTFT
+    def inject(z, x):
+        return orig_mask(z, torch.from_numpy(mask_onnx))
+
+    m._mask = inject
+    with torch.no_grad():
+        y_onnx = m(mix)[..., :length]
+    m._mask = orig_mask
+    a = y_ref.numpy().ravel().astype(np.float64)
+    b = y_onnx.numpy().ravel().astype(np.float64)
+    maxdiff = float(np.abs(a - b).max())
+    corr = float(np.corrcoef(a, b)[0, 1])
+    ratio = float(np.sqrt((b ** 2).mean() / (a ** 2).mean()))
+    print(f"onnx pipeline vs demucs: maxdiff {maxdiff:.3e} corr {corr:.9f} ratio {ratio:.9f}")
+    assert corr > 0.999999, corr
 
     with open("/tmp/demucs_report.txt", "w") as f:
         f.write(json.dumps({
@@ -200,8 +214,9 @@ def main():
             "sources": kw["sources"], "shift": 1,
             "params": sum(p.numel() for p in m.parameters()),
             "onnx_bytes": size,
-            "reconstruction_maxdiff": maxdiff, "reconstruction_corr": corr, "reconstruction_ratio": ratio,
-            "onnx_mask_maxdiff": md, "onnx_pipeline_corr": corr2,
+            "core_mask_maxdiff": md_core,
+            "onnx_pipeline_maxdiff": maxdiff, "onnx_pipeline_corr": corr, "onnx_pipeline_ratio": ratio,
+            "onnx_mask_maxdiff": md,
             "inputs": {"mix": list(mix_p.shape), "mag": list(mag.shape)},
             "output": {"mask": list(x_core.shape)},
         }, indent=2))
