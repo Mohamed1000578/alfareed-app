@@ -15,10 +15,22 @@ on:
         description: "Convert the model to float16 before export (true/false)"
         required: false
         default: "false"
+      dynamo:
+        description: "Use the dynamo/onnxscript exporter instead of the legacy tracer (true/false)"
+        required: false
+        default: "false"
+      quantize:
+        description: "Run the int8 quantization step (true/false)"
+        required: false
+        default: "true"
+      name_suffix:
+        description: "Suffix for the output file names, e.g. _5s_fp16 (keeps the canonical files untouched)"
+        required: false
+        default: ""
       upload:
         description: "Upload the result to Hugging Face (true/false)"
         required: false
-        default: "true"
+        default: "false"
 
 permissions:
   contents: read
@@ -67,7 +79,7 @@ jobs:
         run: |
           7z e -y -o. alfareed.exe \
             "models/vocal_extraction/bs_roformer_leap_voc.ckpt" \
-            "models/vocal_extraction/bs_leap_voc_conf.yaml" || true
+            "models/bs_leap_voc_conf.yaml" || true
           ls -l *.ckpt *.yaml 2>/dev/null || true
           if [ ! -f bs_roformer_leap_voc.ckpt ]; then
             echo "CKPT MISSING - listing archive entries:"
@@ -84,43 +96,65 @@ jobs:
           CHUNK="${{ github.event.inputs.chunk_seconds || '5' }}"
           CF="${{ github.event.inputs.constant_folding || 'true' }}"
           FP16="${{ github.event.inputs.fp16 || 'false' }}"
-          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model.onnx --chunk-seconds $CHUNK"
-          if [ "$CF" = "false" ]; then
-            ARGS="$ARGS --no-constant-folding"
-          fi
-          if [ "$FP16" = "true" ]; then
-            ARGS="$ARGS --fp16"
-          fi
+          DYN="${{ github.event.inputs.dynamo || 'false' }}"
+          SFX="${{ github.event.inputs.name_suffix }}"
+          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model${SFX}.onnx --chunk-seconds $CHUNK"
+          if [ "$CF" = "false" ]; then ARGS="$ARGS --no-constant-folding"; fi
+          if [ "$FP16" = "true" ]; then ARGS="$ARGS --fp16"; fi
+          if [ "$DYN" = "true" ]; then ARGS="$ARGS --dynamo"; fi
           echo "export args: $ARGS"
           free -m | head -2
-          /usr/bin/time -v python onnx-export/export_onnx.py $ARGS
+          /usr/bin/time -v python onnx-export/export_onnx.py $ARGS &
+          PY_PID=$!
+          (
+            while kill -0 "$PY_PID" 2>/dev/null; do
+              RSS=$(awk '/VmRSS/{print $2}' /proc/$PY_PID/status 2>/dev/null)
+              AV=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null)
+              echo "MON rss_mb=$(( ${RSS:-0} / 1024 )) mem_avail_mb=${AV:-?}"
+              sleep 5
+            done
+          ) &
+          MON_PID=$!
+          RC=0
+          wait "$PY_PID" || RC=$?
+          kill "$MON_PID" 2>/dev/null || true
           free -m | head -2
+          echo "export exit code: $RC"
+          exit $RC
 
       - name: Quantize int8
+        if: ${{ (github.event.inputs.quantize || 'true') == 'true' }}
         run: |
+          SFX="${{ github.event.inputs.name_suffix }}"
           free -m | head -2
-          /usr/bin/time -v python onnx-export/quantize_int8.py --input model.onnx --output model_int8.onnx
+          /usr/bin/time -v python onnx-export/quantize_int8.py --input model${SFX}.onnx --output model_int8${SFX}.onnx
           free -m | head -2
 
       - name: Fingerprints
+        if: always()
         run: |
-          ls -l model.onnx model_int8.onnx
-          sha256sum model.onnx model_int8.onnx | tee sha256.txt
+          SFX="${{ github.event.inputs.name_suffix }}"
+          ls -l model${SFX}.onnx model_int8${SFX}.onnx 2>/dev/null || true
+          sha256sum model${SFX}.onnx model_int8${SFX}.onnx > sha256${SFX}.txt 2>/dev/null || true
+          cat sha256${SFX}.txt 2>/dev/null || true
 
       - name: Upload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: onnx-model
+          name: onnx-model${{ github.event.inputs.name_suffix }}
           path: |
-            model.onnx
-            model_int8.onnx
-            sha256.txt
+            model${{ github.event.inputs.name_suffix }}.onnx
+            model_int8${{ github.event.inputs.name_suffix }}.onnx
+            sha256${{ github.event.inputs.name_suffix }}.txt
           retention-days: 3
           compression-level: 0
+          if-no-files-found: warn
 
       - name: Upload to Hugging Face
-        if: ${{ (github.event.inputs.upload || 'true') == 'true' }}
+        if: ${{ success() && (github.event.inputs.upload || 'false') == 'true' }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_FILES: model${{ github.event.inputs.name_suffix }}.onnx,model_int8${{ github.event.inputs.name_suffix }}.onnx,sha256${{ github.event.inputs.name_suffix }}.txt
         run: python onnx-export/upload_hf.py
