@@ -112,7 +112,7 @@ jobs:
           PY_PID=$!
           (
             while kill -0 "$PY_PID" 2>/dev/null; do
-              RSS=$(awk '/VmRSS/{print $2}' /proc/$PY_PID/status 2>/dev/null)
+              RSS=$(ps -eo rss=,args= | grep -F 'onnx-export/export_onnx.py' | grep -v grep | awk '{s+=$1} END {print s+0}')
               AV=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null)
               echo "MON rss_mb=$(( ${RSS:-0} / 1024 )) mem_avail_mb=${AV:-?}"
               sleep 5
