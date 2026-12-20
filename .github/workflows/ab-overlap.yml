@@ -1,0 +1,89 @@
+name: A/B overlap test (5s int8 model)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_url:
+        description: "ONNX model to separate with"
+        required: false
+        default: "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/model_5s_int8.onnx"
+      clip_url:
+        description: "Source audio file (Creative Commons or public domain)"
+        required: false
+        default: "https://archive.org/download/josh-woodward-sandcastles/JoshWoodward-BetterDays.mp3"
+      seconds:
+        description: "Length of the test window in seconds"
+        required: false
+        default: "25"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy<2" onnxruntime==1.19.2 soundfile huggingface_hub
+
+      - name: Fetch model and clip
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o model_5s_int8.onnx "${{ github.event.inputs.model_url }}"
+          curl -fL --retry 3 --retry-delay 5 -o clip.mp3 "${{ github.event.inputs.clip_url }}"
+          ls -l model_5s_int8.onnx clip.mp3
+          echo "model sha256: $(sha256sum model_5s_int8.onnx | cut -d' ' -f1)"
+          echo "clip sha256:  $(sha256sum clip.mp3 | cut -d' ' -f1)"
+          ffmpeg -y -hide_banner -loglevel error -i clip.mp3 -ac 2 -ar 44100 -c:a pcm_s16le source_full.wav
+          ffprobe -hide_banner -v error -show_entries format=duration,bit_rate -of default=nw=1 source_full.wav
+
+      - name: Run A/B separation
+        run: |
+          free -m | head -2
+          /usr/bin/time -v python onnx-export/ab_overlap.py \
+            --model model_5s_int8.onnx --audio source_full.wav \
+            --seconds "${{ github.event.inputs.seconds }}" --outdir out
+          free -m | head -2
+
+      - name: Source and licence note
+        run: |
+          cp onnx-export/ab-source-and-license.txt out/SOURCE-AND-LICENSE.txt
+          cat out/SOURCE-AND-LICENSE.txt
+
+      - name: Fingerprints
+        if: always()
+        run: |
+          ls -l out || true
+          sha256sum out/*.wav out/report.txt 2>/dev/null | tee out/sha256.txt || true
+          cat out/report.txt 2>/dev/null || true
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab-overlap
+          path: out/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+
+      - name: Upload to Hugging Face
+        if: ${{ success() }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-ab-test
+          OUTDIR: out
+        run: python onnx-export/ab_upload.py
