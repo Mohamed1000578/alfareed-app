@@ -1,0 +1,91 @@
+name: android-emulator
+
+# Runs the Android instrumented test on a real Android runtime in an emulator:
+# decrypts the model that ships in the APK, opens the ONNX session, and pushes a
+# 1.5 s speech clip through «إزالة الضجيج» to a written WAV.
+#
+# The Android sources are fetched from the CI bundle on Hugging Face so this
+# workflow is the only file that has to live in the repository.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android-emulator.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Fetch Android sources
+        run: |
+          set -eux
+          curl -sSL -o src.zip \
+            https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/main/alfareed-android-ci.zip
+          mkdir -p project
+          cd project
+          unzip -q ../src.zip
+          chmod +x gradlew
+          ls
+
+      - name: Build app and test APKs
+        working-directory: project
+        run: ./gradlew --no-daemon -PalfareedX86 assembleDebug assembleDebugAndroidTest
+
+      - name: Run the instrumented test on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          working-directory: project
+          script: ./gradlew --no-daemon -PalfareedX86 connectedDebugAndroidTest --info
+
+      - name: Collect results
+        if: always()
+        run: |
+          set -x
+          mkdir -p ci-results
+          cp -r project/app/build/outputs/androidTest-results/connected/* ci-results/ 2>/dev/null || true
+          cp -r project/app/build/reports/androidTests/connected/* ci-results/ 2>/dev/null || true
+          {
+            echo "run_id: $GITHUB_RUN_ID"
+            echo "sha: $GITHUB_SHA"
+            echo "status: ${{ job.status }}"
+            echo
+            find project/app/build/outputs/androidTest-results -name '*.xml' -print -exec cat {} \; 2>/dev/null || true
+            echo
+            echo "== logcat =="
+            ls ci-results || true
+          } > ci-results/summary.txt
+
+      - name: Commit results back to the repository
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results
+          git commit -m "ci: emulator results for run $GITHUB_RUN_ID" || echo "nothing to commit"
+          git push || echo "push failed"
