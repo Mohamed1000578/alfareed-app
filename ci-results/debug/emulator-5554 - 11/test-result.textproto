@@ -1,20 +1,20 @@
-# 2026-12-20T20:27:45.737786450Z:
+# 2026-12-20T21:16:45.251525818Z:
 test_suite_meta_data {
-  scheduled_test_case_count: 2
+  scheduled_test_case_count: 3
 }
-test_status: PASSED
+test_status: FAILED
 test_result {
   test_case {
     test_class: "DenoiseAndroidTest"
     test_package: "com.alfareed.app"
     test_method: "modelDecryptsAndTheSessionRuns"
     start_time {
-      seconds: 1797798463
-      nanos: 337000000
+      seconds: 1797801390
+      nanos: 682000000
     }
     end_time {
-      seconds: 1797798463
-      nanos: 638000000
+      seconds: 1797801391
+      nanos: 7000000
     }
   }
   test_status: PASSED
@@ -61,12 +61,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "denoiseWritesSaneAudio"
     start_time {
-      seconds: 1797798463
-      nanos: 652000000
+      seconds: 1797801391
+      nanos: 22000000
     }
     end_time {
-      seconds: 1797798464
-      nanos: 606000000
+      seconds: 1797801392
+      nanos: 178000000
     }
   }
   test_status: PASSED
@@ -77,6 +77,63 @@ test_result {
     }
     source_path {
       path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.DenoiseAndroidTest-denoiseWritesSaneAudio.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UvrAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "breathToolWritesTwoSaneStems"
+    start_time {
+      seconds: 1797801392
+      nanos: 181000000
+    }
+    end_time {
+      seconds: 1797801403
+      nanos: 195000000
+    }
+  }
+  test_status: FAILED
+  error {
+    error_message: "java.lang.AssertionError: stems do not add back to the input: 0.8369255\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat com.alfareed.app.UvrAndroidTest.breathToolWritesTwoSaneStems(UvrAndroidTest.kt:103)\n"
+    error_type: "java.lang.AssertionError"
+    stack_trace: "java.lang.AssertionError: stems do not add back to the input: 0.8369255\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat com.alfareed.app.UvrAndroidTest.breathToolWritesTwoSaneStems(UvrAndroidTest.kt:103)\n"
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.UvrAndroidTest-breathToolWritesTwoSaneStems.txt"
     }
   }
   output_artifact {

@@ -1,10 +1,17 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.alfareed.app.DenoiseAndroidTest" tests="2" failures="0" errors="0" skipped="0" time="2.331" timestamp="2026-12-20T20:27:45" hostname="localhost">
+<testsuite name="com.alfareed.app.DenoiseAndroidTest" tests="3" failures="1" errors="0" skipped="0" time="14.487" timestamp="2026-12-20T21:16:45" hostname="localhost">
   <properties>
     <property name="device" value="emulator-5554 - 11" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.286" />
-  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="0.95" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.302" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.149" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="11.017">
+    <failure>java.lang.AssertionError: stems do not add back to the input: 0.8369255
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.UvrAndroidTest.breathToolWritesTwoSaneStems(UvrAndroidTest.kt:103)
+</failure>
+  </testcase>
 </testsuite>
