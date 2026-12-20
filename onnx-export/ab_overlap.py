@@ -21,15 +21,26 @@ import onnxruntime as ort
 import soundfile as sf
 
 
+_CACHE = {}
+
+
 def load_window(path, offset_s, seconds, sr_target=44100):
-    info = sf.info(path)
-    if info.samplerate != sr_target:
-        raise SystemExit("expected %d Hz, got %d" % (sr_target, info.samplerate))
-    x, sr = sf.read(path, start=int(offset_s * sr_target),
-                    frames=int(seconds * sr_target), dtype="float32", always_2d=True)
-    if x.shape[1] == 1:
-        x = np.repeat(x, 2, axis=1)
-    return np.ascontiguousarray(x[:, :2].T), sr  # (2, N)
+    """Read a window from a WAV/FLAC/MP3 file. The whole file is read once and
+    cached, so no decoder seek support is assumed."""
+    if path not in _CACHE:
+        info = sf.info(path)
+        if info.samplerate != sr_target:
+            raise SystemExit("expected %d Hz, got %d" % (sr_target, info.samplerate))
+        x, sr = sf.read(path, dtype="float32", always_2d=True)
+        if x.shape[1] == 1:
+            x = np.repeat(x, 2, axis=1)
+        _CACHE[path] = (np.ascontiguousarray(x[:, :2].T), sr, info)
+    full, sr, info = _CACHE[path]
+    start = int(offset_s * sr_target)
+    seg = full[:, start:start + int(seconds * sr_target)]
+    if seg.shape[1] < int(seconds * sr_target):
+        raise SystemExit("window at %.1f s is short: %d samples" % (offset_s, seg.shape[1]))
+    return seg, sr
 
 
 def vocal_fraction(sess, inp, mix, offset, chunk):
