@@ -178,5 +178,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_SHA_MERGE: sha256.txt
           HF_FILES: ${{ github.event.inputs.hf_files != '' && github.event.inputs.hf_files || format('model{0}.onnx,model_int8{0}.onnx,sha256{0}.txt', github.event.inputs.name_suffix) }}
         run: python onnx-export/upload_hf.py
