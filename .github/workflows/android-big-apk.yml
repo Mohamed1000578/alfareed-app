@@ -89,7 +89,16 @@ jobs:
             # one asset above ~2 GB cannot be packaged: aapt2 reads each entry into a single
             # byte array and dies with "Required array size too large". Split it in 400 MB parts.
             PART=400000000
-            python3 - "$BYTES" "$PART" <<'PYEOF'
+          python3 - "$BYTES" "$PART" <<'PYEOF'
+          import sys, os
+          total, part = int(sys.argv[1]), int(sys.argv[2])
+          n = (total + part - 1) // part
+          for i in range(n):
+              size = min(part, total - i * part)
+              with open('app/src/main/assets/filler-%02d.alfm' % (i + 1), 'wb') as f:
+                  f.write(os.urandom(size))
+          print('wrote', n, 'parts of', part, 'bytes')
+          PYEOF'
 import sys, os
 total, part = int(sys.argv[1]), int(sys.argv[2])
 n = (total + part - 1) // part
