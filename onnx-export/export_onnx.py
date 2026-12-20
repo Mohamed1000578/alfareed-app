@@ -168,6 +168,12 @@ def build_onnx_forward(model):
         return out.reshape(b, n, s, t)
 
     class OnnxForward(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            # registering the model keeps its parameters visible to the tracer;
+            # without this every weight is treated as a constant.
+            self.m = model
+
         def forward(self, raw_audio):
             return forward(raw_audio)
 
