@@ -85,11 +85,11 @@ def build_onnx_forward(model):
     wgt[0] = 1.0 / n_fft
     wgt[-1] = 1.0 / n_fft
 
-    Wc = (cos_f * win.unsqueeze(0)).unsqueeze(1)
-    Ws = (sin_f * win.unsqueeze(0)).unsqueeze(1)
-    Ic = (cos_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1)
-    Is = (sin_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1)
-    W2 = (win ** 2).reshape(1, 1, n_fft)
+    Wc = (cos_f * win.unsqueeze(0)).unsqueeze(1).detach()
+    Ws = (sin_f * win.unsqueeze(0)).unsqueeze(1).detach()
+    Ic = (cos_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1).detach()
+    Is = (sin_f * wgt[:, None] * win.unsqueeze(0)).unsqueeze(1).detach()
+    W2 = (win ** 2).reshape(1, 1, n_fft).detach()
     pad = n_fft // 2
 
     def forward(raw_audio):
@@ -186,6 +186,8 @@ def main():
     ap.add_argument("--no-constant-folding", dest="constant_folding", action="store_false",
                     default=True, help="export without constant folding (lowers peak memory)")
     ap.add_argument("--fp16", action="store_true", help="convert the model to float16 before export")
+    ap.add_argument("--dynamo", action="store_true",
+                    help="use the dynamo/onnxscript exporter instead of the legacy tracer")
     ap.add_argument("--legacy-forward", action="store_true",
                     help="use the model's own forward (fails: torch.stft cannot be traced to ONNX)")
     args = ap.parse_args()
@@ -209,6 +211,10 @@ def main():
     n_params = sum(p.numel() for p in model.parameters())
     if args.fp16:
         model = model.half()
+        bad_p = [n for n, q in model.named_parameters() if q.dtype != torch.float16]
+        bad_b = [n for n, b in model.named_buffers() if b.is_floating_point() and b.dtype != torch.float16]
+        print("FP16 non_half_params=%d non_half_buffers=%d sample=%s"
+              % (len(bad_p), len(bad_b), (bad_p + bad_b)[:5]), flush=True)
 
     state = torch.load(args.ckpt, map_location="cpu", weights_only=True)
     missing, unexpected = model.load_state_dict(state, strict=False)
@@ -247,16 +253,15 @@ def main():
           % (args.chunk_seconds, args.constant_folding, args.fp16, dtype), flush=True)
 
     t0 = time.time()
-    torch.onnx.export(
-        wrapper,
-        (dummy,),
-        args.out,
-        input_names=["mix"],
-        output_names=["vocals"],
-        opset_version=args.opset,
-        do_constant_folding=args.constant_folding,
-        dynamo=False,
-    )
+    export_kw = dict(input_names=["mix"], output_names=["vocals"], opset_version=args.opset)
+    with torch.no_grad():
+        if args.dynamo:
+            print("EXPORT_BACKEND dynamo+onnxscript", flush=True)
+            torch.onnx.export(wrapper, (dummy,), args.out, dynamo=True, **export_kw)
+        else:
+            print("EXPORT_BACKEND legacy tracer", flush=True)
+            torch.onnx.export(wrapper, (dummy,), args.out, dynamo=False,
+                              do_constant_folding=args.constant_folding, **export_kw)
     export_secs = time.time() - t0
 
     size = os.path.getsize(args.out)
