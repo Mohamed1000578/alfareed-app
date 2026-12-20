@@ -123,11 +123,21 @@ try:
                                       for k, v in info.items()}
         print("SETTINGS", json.dumps(dump["separator_settings"], ensure_ascii=False), flush=True)
         stems = None
-        try:
-            stems = sep.separator.separate_array(mix, sr)
-        except Exception:
-            print("separate_array via sep.separator failed, trying the vr object", flush=True)
-            traceback.print_exc()
+        attempts = [
+            ("sep.separate(mix)", lambda: sep.separate(mix)),
+            ("sep.process_audio_tracks(path)", lambda: sep.process_audio_tracks(INPUT)),
+            ("sep.process_folder(dir)", lambda: sep.process_folder(os.path.dirname(INPUT))),
+        ]
+        for label, call in attempts:
+            try:
+                out = call()
+                print("REACHED the VR network through %s" % label, flush=True)
+                if isinstance(out, dict):
+                    stems = out
+                break
+            except Exception:
+                print("attempt %s failed:" % label, flush=True)
+                traceback.print_exc()
     VR.inference_vr = orig_infer
 
     xs = cap.get("x_spec")
