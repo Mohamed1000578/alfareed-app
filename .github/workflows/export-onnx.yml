@@ -146,6 +146,19 @@ jobs:
           sha256sum model${SFX}.onnx model_int8${SFX}.onnx > sha256${SFX}.txt 2>/dev/null || true
           cat sha256${SFX}.txt 2>/dev/null || true
 
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onnx-model${{ github.event.inputs.name_suffix }}
+          path: |
+            model${{ github.event.inputs.name_suffix }}.onnx
+            model_int8${{ github.event.inputs.name_suffix }}.onnx
+            sha256${{ github.event.inputs.name_suffix }}.txt
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: warn
+
       - name: ORT memory bench
         if: ${{ always() && github.event.inputs.bench_lengths != '' }}
         run: |
@@ -159,19 +172,6 @@ jobs:
               /usr/bin/time -v python onnx-export/bench_ort.py --model model_int8${SFX}.onnx --seconds $L || true
             fi
           done
-
-      - name: Upload artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: onnx-model${{ github.event.inputs.name_suffix }}
-          path: |
-            model${{ github.event.inputs.name_suffix }}.onnx
-            model_int8${{ github.event.inputs.name_suffix }}.onnx
-            sha256${{ github.event.inputs.name_suffix }}.txt
-          retention-days: 3
-          compression-level: 0
-          if-no-files-found: warn
 
       - name: Upload to Hugging Face
         if: ${{ success() && (github.event.inputs.upload || 'false') == 'true' }}
