@@ -1,0 +1,184 @@
+name: android-big-apk
+
+# Builds the release APK in CI with the real model assets, reports its exact
+# size and signature, then installs it on an emulator with an enlarged data
+# partition and checks the app actually launches.
+#
+# Why in CI: packaging an APK this size needs a machine with about 8 GB of RAM.
+# The build box has 2 GB, so Gradle dies packaging the assets there.
+#
+# Inputs:
+#   filler_gb: extra incompressible filler asset, in GB, to reach a target APK
+#              size (e.g. 2.4 to test a ~3 GB install). 0 means real assets only.
+#   skip_install: "true" to stop after the build and signature report.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filler_gb:
+        description: 'Filler asset size in GB (0 = real assets only)'
+        required: false
+        default: '0'
+      skip_install:
+        description: 'Build and report only, no emulator'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      HF: https://huggingface.co/alklaf-audio
+      FILLER_GB: ${{ github.event.inputs.filler_gb }}
+      SKIP_INSTALL: ${{ github.event.inputs.skip_install }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        if: env.SKIP_INSTALL != 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Disk before
+        run: df -h /
+
+      - name: Fetch Android sources
+        run: |
+          set -eux
+          curl -sSL -o src.zip "$HF/alfareed-android-ci/resolve/main/alfareed-android-ci.zip"
+          mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
+          rm -f ../src.zip
+
+      - name: Fetch the real models and encrypt them into assets
+        working-directory: project
+        run: |
+          set -eux
+          pip install --quiet pycryptodome
+          mkdir -p app/src/main/assets
+          # The separation model and the noise model already ship in the bundle
+          # (roformer_vocals.alfm, dfn.alfm). These are the remaining real ones.
+          curl -sSL -o /tmp/echo.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/deecho-dereverb.onnx"
+          curl -sSL -o /tmp/breath.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/de-breathe.onnx"
+          curl -sSL -o /tmp/moss.onnx "$HF/alfareed-separation-onnx/resolve/main/mossformer2_se_48k.onnx" || true
+          for f in echo breath moss; do
+            if [ -s /tmp/$f.onnx ]; then
+              python tools/encrypt_asset.py --input /tmp/$f.onnx --output app/src/main/assets/$f.alfm
+              rm -f /tmp/$f.onnx
+            fi
+          done
+          ls -l app/src/main/assets
+
+      - name: Add filler asset if asked
+        working-directory: project
+        run: |
+          set -eux
+          if [ "$FILLER_GB" != "0" ] && [ -n "$FILLER_GB" ]; then
+            BYTES=$(python3 -c "print(int(float('$FILLER_GB')*1000*1000*1000))")
+            head -c "$BYTES" /dev/urandom > app/src/main/assets/filler.alfm
+          fi
+          ls -l app/src/main/assets
+          df -h /
+
+      - name: Build the release APK
+        working-directory: project
+        run: |
+          set -eux
+          echo "org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" > gradle.properties
+          ./gradlew --no-daemon -PalfareedX86 assembleRelease
+
+      - name: Sign with a throwaway key and report
+        working-directory: project
+        run: |
+          set -eux
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
+          keytool -genkeypair -keystore /tmp/test.jks -storepass testpass -keypass testpass \
+            -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Test,O=Test,C=EG"
+          APK=$(ls app/build/outputs/apk/release/*-arm64-v8a-release-unsigned.apk)
+          $BT/zipalign -f -p 4 "$APK" /tmp/aligned.apk
+          $BT/apksigner sign --ks /tmp/test.jks --ks-pass pass:testpass --key-pass pass:testpass \
+            --out /tmp/alfareed-test-arm64.apk /tmp/aligned.apk
+          $BT/apksigner verify --print-certs /tmp/alfareed-test-arm64.apk | head -5
+          ls -l /tmp/alfareed-test-arm64.apk
+          sha256sum /tmp/alfareed-test-arm64.apk
+          # keep only the signed APK, free everything else
+          cp /tmp/alfareed-test-arm64.apk "$RUNNER_TEMP/alfareed-test-arm64.apk" || true
+          ./gradlew --no-daemon clean || true
+          rm -rf app/build ~/.gradle/caches/transforms-* || true
+          df -h /
+
+      - name: Write the AVD config with a big data partition
+        if: env.SKIP_INSTALL != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/avd"
+          cat > "$RUNNER_TEMP/avd/config.ini" <<'INI'
+          disk.dataPartition.size=10G
+          hw.ramSize=2048
+          hw.keyboard=yes
+          INI
+          cat "$RUNNER_TEMP/avd/config.ini"
+
+      - name: Install on the emulator and launch
+        if: env.SKIP_INSTALL != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          avd-config: ${{ runner.temp }}/avd/config.ini
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            set -x
+            adb shell df -h /data
+            APK=/tmp/alfareed-test-arm64.apk
+            ls -l $APK
+            time adb install -r -g "$APK"
+            adb shell pm list packages | grep com.alfareed.app
+            adb shell dumpsys package com.alfareed.app | grep -E "versionCode|firstInstallTime" | head -5
+            adb shell am start -W -n com.alfareed.app/.MainActivity
+            sleep 15
+            adb shell pidof com.alfareed.app
+            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3
+            adb shell df -h /data
+            adb uninstall com.alfareed.app || true
+
+      - name: Collect results
+        if: always()
+        run: |
+          mkdir -p ci-results-big
+          {
+            echo "run_id: $GITHUB_RUN_ID"
+            echo "filler_gb: $FILLER_GB"
+            echo "skip_install: $SKIP_INSTALL"
+            echo "status: ${{ job.status }}"
+            echo
+            echo "== apk =="
+            ls -l /tmp/alfareed-test-arm64.apk 2>/dev/null || true
+            sha256sum /tmp/alfareed-test-arm64.apk 2>/dev/null || true
+            echo
+            echo "== assets =="
+            ls -l project/app/src/main/assets 2>/dev/null || true
+          } > ci-results-big/summary.txt 2>&1
+          cat ci-results-big/summary.txt
+
+      - name: Commit results back
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-big
+          git commit -m "ci: big apk run $GITHUB_RUN_ID" || echo "nothing to commit"
+          git push || echo "push failed"
