@@ -26,8 +26,8 @@ jobs:
           pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet pymss==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
           pip install --quiet soundfile numpy
-          python -c "import torch, pymss; print('torch', torch.__version__, 'pymss', getattr(pymss, '__version__', '?'))"
-          which ffmpeg
+          python -c "import torch, pymss, soxr; print('torch', torch.__version__)"
+          (command -v ffmpeg && ffmpeg -version | head -1) || echo "no ffmpeg; soundfile+soxr will decode"
 
       - name: Catalogue lookups
         run: |
