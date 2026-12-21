@@ -1,0 +1,98 @@
+name: emulator-arm64-macos
+
+# arm64 is what people actually hold. The ubuntu runners cannot run an arm64 image at
+# speed (no KVM for it), so this runs on an Apple Silicon runner, where the image is
+# native and onnxruntime picks the arm64 kernels including XNNPACK.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_sha:
+        description: "Hugging Face commit of alfareed-android-ci to test"
+        required: true
+      test_class:
+        description: "instrumentation class to run"
+        required: false
+        default: "com.alfareed.app.SeparationMemoryAndroidTest"
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  emulator:
+    runs-on: macos-14
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the bundle
+        run: |
+          curl -sSL -o src.zip "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${{ github.event.inputs.bundle_sha }}/alfareed-android-ci.zip"
+          ls -l src.zip
+          unzip -q src.zip -d project
+          cd project
+          chmod +x gradlew
+          cat local.properties 2>/dev/null || true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install the arm64 system image
+        run: |
+          yes | sdkmanager --install "system-images;android-34;google_apis;arm64-v8a" "platform-tools" "emulator" >/dev/null
+          echo "no" | avdmanager create avd -n arm64 -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_5 --force
+
+      - name: Boot the emulator
+        run: |
+          nohup "$ANDROID_HOME/emulator/emulator" -avd arm64 -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -memory 6144 -no-snapshot > /tmp/emulator.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 180); do
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            if [ "$boot" = "1" ]; then echo "booted after $((i*5))s"; break; fi
+            sleep 5
+          done
+          adb shell getprop ro.product.cpu.abi
+          adb shell nproc
+          adb shell cat /proc/meminfo | head -2
+
+      - name: Build the test APKs
+        working-directory: project
+        run: ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+
+      - name: Run the test
+        working-directory: project
+        run: |
+          set +e
+          ./gradlew --no-daemon connectedDebugAndroidTest \
+            -Pandroid.testInstrumentationRunnerArguments.class=${{ github.event.inputs.test_class }} \
+            --info > /tmp/test.log 2>&1
+          echo "gradle exit: $?"
+          grep -E "SEPMEM|TRACKSDEV|TRACKSMEM|TRACKSENV|AssertionError|FAILED|Tests on" /tmp/test.log | tail -80
+          adb logcat -d > /tmp/logcat.txt 2>/dev/null || true
+          grep -E "SEPMEM|TRACKSDEV|TRACKSMEM|lowmemorykiller|Killing|Fatal" /tmp/logcat.txt | tail -60 || true
+
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p ci-results-arm64
+          cp /tmp/test.log ci-results-arm64/ 2>/dev/null || true
+          cp /tmp/logcat.txt ci-results-arm64/ 2>/dev/null || true
+          cp /tmp/emulator.log ci-results-arm64/ 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-arm64
+          git commit -m "ci: arm64 emulator run $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
