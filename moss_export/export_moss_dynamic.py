@@ -67,6 +67,9 @@ else:
     state = raw
 print("CKPT type=%s keys=%s" % (type(raw).__name__, list(raw)[:6] if isinstance(raw, dict) else "-"), flush=True)
 state = {k.replace("module.", "", 1) if k.startswith("module.") else k: v for k, v in state.items()}
+# the checkpoint is the bare TestNet; the module holds it under `model`
+if not any(k.startswith("model.") for k in state):
+    state = {"model." + k: v for k, v in state.items()}
 print("STATE tensors=%d first=%s" % (len(state), list(state)[:3]), flush=True)
 
 model = MossFormer2_SE_48K(None)
@@ -130,17 +133,30 @@ so.intra_op_num_threads = 4
 sess_new = ort.InferenceSession(OUT, sess_options=so, providers=["CPUExecutionProvider"])
 sess_old = ort.InferenceSession(old, sess_options=so, providers=["CPUExecutionProvider"])
 report = {"file": OUT, "bytes": size, "sha256": sha, "commit": COMMIT}
-for T in (371, 1871):
+# The published graph only accepts 1871 frames, so the numeric comparison can only be
+# made there; the other lengths prove the new graph runs at any length.
+for T in (1871, 371, 500, 100, 2500):
     rng = np.random.default_rng(7 + T)
     x = rng.standard_normal((1, T, FEATS), dtype=np.float32)
-    y_new = sess_new.run(None, {"features": x})[0]
-    y_old = sess_old.run(None, {"features": x})[0]
-    d = np.abs(y_new.astype(np.float64) - y_old.astype(np.float64))
-    report["T%d" % T] = {"new_shape": list(y_new.shape), "old_shape": list(y_old.shape),
-                         "max_abs_diff": float(d.max()), "mean_abs_diff": float(d.mean()),
-                         "new_rms": float(np.sqrt(np.mean(y_new ** 2)))}
-    print("VERIFY T=%d new=%s old=%s maxdiff=%.3e meandiff=%.3e"
-          % (T, y_new.shape, y_old.shape, d.max(), d.mean()), flush=True)
+    try:
+        y_new = sess_new.run(None, {"features": x})[0]
+    except Exception:
+        report["T%d" % T] = {"ok": False, "error": traceback.format_exc()}
+        traceback.print_exc()
+        continue
+    entry = {"new_shape": list(y_new.shape), "ok": True,
+             "new_rms": float(np.sqrt(np.mean(y_new ** 2)))}
+    if T == 1871:
+        y_old = sess_old.run(None, {"features": x})[0]
+        d = np.abs(y_new.astype(np.float64) - y_old.astype(np.float64))
+        entry.update({"old_shape": list(y_old.shape), "max_abs_diff": float(d.max()),
+                      "mean_abs_diff": float(d.mean())})
+        print("VERIFY T=%d new=%s old=%s maxdiff=%.3e meandiff=%.3e"
+              % (T, y_new.shape, y_old.shape, d.max(), d.mean()), flush=True)
+    else:
+        print("VERIFY T=%d shape=%s ok (the published graph rejects this length)"
+              % (T, y_new.shape), flush=True)
+    report["T%d" % T] = entry
 try:
     y100 = sess_new.run(None, {"features": np.zeros((1, 100, FEATS), np.float32)})[0]
     report["T100"] = {"shape": list(y100.shape), "ok": True}
