@@ -1,0 +1,54 @@
+name: demucs-determinism-and-stages
+
+# Settles two questions about the htdemucs_6s export: whether the different file hashes are
+# serialization metadata or different weights, and the first stage where onnxruntime and
+# torch diverge. Runs on a 16 GB runner because a 7.8 s segment needs several GB.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet demucs onnx onnxruntime huggingface_hub numpy
+
+      - name: Fetch the checkpoint
+        run: |
+          curl -sSL -o /tmp/htdemucs_6s.th https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th
+          ls -l /tmp/htdemucs_6s.th
+
+      - name: Determinism and stage comparison
+        id: verify
+        continue-on-error: true
+        run: python demucs_export/determinism_and_stages.py /tmp/htdemucs_6s.th
+
+      - name: Commit the report
+        if: always()
+        run: |
+          if [ ! -f ci-results-demucs/verify.txt ]; then echo "no report"; exit 0; fi
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-demucs
+          git commit -m "ci: demucs determinism and stages $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
