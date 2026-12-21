@@ -20,7 +20,7 @@ jobs:
       matrix:
         include:
           - {tag: T1_20S, extra: "--threads 1 --arena off --mem-pattern off"}
-          - {tag: HALF_20S, extra: "--truncate-at m.layers.8. --arena off"}
+          - {tag: HALF_20S, extra: "--truncate-at layers.8.0 --arena off"}
           - {tag: INT8_20S, extra: "--quantize --arena off"}
           - {tag: INT8_8S, extra: "--quantize --arena off", len: 352800}
     steps:
