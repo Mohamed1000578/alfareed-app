@@ -209,10 +209,12 @@ open_settings || true
 scroll_top
 shot E4_reopened_after_cancel
 record E4_reopened_after_cancel
-if grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
+if ! grep -q 'VISIBLE:.*اختر صيغة الحفظ' "$OUT/E4_reopened_after_cancel.txt"; then
+  echo "  SETTINGS DID NOT REOPEN - the cancel result is unproven"
+elif grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
   echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
 else
-  echo "  CANCEL DISCARDED THE CHANGE"
+  echo "  CANCEL DISCARDED THE CHANGE (WAV still selected)"
 fi
 
 echo "== phase B: switch the language to English"
