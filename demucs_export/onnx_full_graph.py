@@ -1,0 +1,353 @@
+"""One ONNX graph for htdemucs_6s: mix [1,2,352800] -> stems [1,6,2,352800].
+
+The stock exporter cannot do this. onnx::STFT refuses a complex result and ONNX has no
+inverse-STFT operator, so the analysis is exported through torch.stft(return_complex=False)
+(which the exporter does support) and the synthesis is built here out of plain ops:
+a radix-2 inverse FFT, the window, the overlap-add and the window-square envelope, all
+matching torch.istft's steps. Everything else (both normalisations, the network, the
+complex reconstruction, the sum of the frequency and time branches) is demucs' own code.
+
+Usage:
+  python onnx_full_graph.py selftest /tmp/htdemucs_6s.th
+  python onnx_full_graph.py export   /tmp/htdemucs_6s.th /tmp/out.onnx
+"""
+import hashlib
+import json
+import math
+import os
+import sys
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+CKPT_SHA_EXPECTED = "34c22ccb381c6f9fdbf324f04e1e2fe21aaaf293f5ded163a162697ff9a02ddd"
+SEGMENT_SECONDS = 8.0
+NFFT = 4096
+HOP = 1024
+WIN = torch.hann_window(NFFT, periodic=True)
+
+from demucs.htdemucs import HTDemucs
+
+
+def _bitrev_idx(n):
+    bits = int(round(math.log2(n)))
+    idx = np.zeros(n, dtype=np.int64)
+    for i in range(n):
+        r = 0
+        for b in range(bits):
+            r |= ((i >> b) & 1) << (bits - 1 - b)
+        idx[i] = r
+    return torch.from_numpy(idx)
+
+
+def fft(re, im, inverse=False):
+    """Iterative radix-2 FFT over the last axis, real and imaginary parts apart."""
+    n = re.shape[-1]
+    idx = _bitrev_idx(n)
+    re = re.index_select(-1, idx).clone()
+    im = im.index_select(-1, idx).clone()
+    size = 2
+    sign = 1.0 if inverse else -1.0
+    while size <= n:
+        half = size // 2
+        k = torch.arange(half, dtype=torch.float64)
+        ang = sign * 2 * np.pi * k / size
+        w_re = torch.cos(ang).to(re.dtype)
+        w_im = torch.sin(ang).to(re.dtype)
+        lead = re.shape[:-1]
+        re = re.reshape(*lead, n // size, 2, half)
+        im = im.reshape(*lead, n // size, 2, half)
+        a_re, b_re = re[..., 0, :], re[..., 1, :]
+        a_im, b_im = im[..., 0, :], im[..., 1, :]
+        t_re = b_re * w_re - b_im * w_im
+        t_im = b_re * w_im + b_im * w_re
+        re = torch.stack([a_re + t_re, a_re - t_re], dim=-2).reshape(*lead, n)
+        im = torch.stack([a_im + t_im, a_im - t_im], dim=-2).reshape(*lead, n)
+        size *= 2
+    return re, im
+
+
+def overlap_add(x, hop, n_fft):
+    """x: [..., T, n_fft] -> [..., (T + n_fft//hop - 1) * hop]."""
+    blocks = n_fft // hop
+    lead = x.shape[:-2]
+    t = x.shape[-2]
+    x = x.reshape(*lead, t, blocks, hop)
+    x = x.permute(*range(len(lead)), len(lead) + 1, len(lead), len(lead) + 2)
+    total = t + blocks - 1
+    acc = None
+    for p in range(blocks):
+        part = F.pad(x[..., p, :, :], (0, 0, p, blocks - 1 - p))
+        acc = part if acc is None else acc + part
+    return acc.reshape(*lead, total * hop)
+
+
+def istft_real(spec, length, hop=HOP, n_fft=NFFT, win=WIN):
+    """spec [..., F, T, 2] (F = n_fft//2 + 1) -> waveform [..., length], as torch.istft."""
+    t = spec.shape[-2]
+    re = spec[..., 0].transpose(-1, -2)
+    im = spec[..., 1].transpose(-1, -2)
+    re_full = torch.cat([re, re[..., 1:-1].flip(-1)], dim=-1)
+    im_full = torch.cat([im, -im[..., 1:-1].flip(-1)], dim=-1)
+    x_re, _ = fft(re_full, im_full, inverse=True)
+    frames = x_re / n_fft * (n_fft ** 0.5) * win
+    out = overlap_add(frames, hop, n_fft)
+    env = overlap_add(win.pow(2).expand(t, n_fft).unsqueeze(0), hop, n_fft).squeeze(0)
+    out = out / env.clamp(min=1e-11)
+    pad = n_fft // 2
+    out = out[..., pad:out.shape[-1] - pad]
+    return out[..., :length]
+
+
+class Full(torch.nn.Module):
+    """HTDemucs.forward with real tensors throughout: waveform in, waveforms out."""
+
+    def __init__(self, m, length):
+        super().__init__()
+        self.m = m
+        self.length = length
+
+    def forward(self, mix):
+        m = self.m
+        b, c, length = mix.shape
+        le = int(math.ceil(length / HOP))
+        pad = HOP // 2 * 3
+
+        x = F.pad(mix, (pad, pad + le * HOP - length), mode="reflect")
+        z = torch.stft(x.reshape(-1, x.shape[-1]), NFFT, HOP, window=WIN, win_length=NFFT,
+                       normalized=True, center=True, return_complex=False, pad_mode="reflect")
+        z = z.reshape(b, c, z.shape[-3], z.shape[-2], 2)
+        z = z[..., :-1, :, :]
+        z = z[..., 2:2 + le, :]
+        mag = z.permute(0, 1, 4, 2, 3).reshape(b, c * 2, z.shape[-3], le)
+
+        x = mag
+        nfq = x.shape[-2]
+        nt = x.shape[-1]
+        mean = x.mean(dim=(1, 2, 3), keepdim=True)
+        std = x.std(dim=(1, 2, 3), keepdim=True)
+        x = (x - mean) / (1e-5 + std)
+
+        xt = mix
+        meant = xt.mean(dim=(1, 2), keepdim=True)
+        stdt = xt.std(dim=(1, 2), keepdim=True)
+        xt = (xt - meant) / (1e-5 + stdt)
+
+        saved, saved_t, lengths, lengths_t = [], [], [], []
+        for idx, encode in enumerate(m.encoder):
+            lengths.append(x.shape[-1])
+            inject = None
+            if idx < len(m.tencoder):
+                lengths_t.append(xt.shape[-1])
+                tenc = m.tencoder[idx]
+                xt = tenc(xt)
+                if not tenc.empty:
+                    saved_t.append(xt)
+                else:
+                    inject = xt
+            x = encode(x, inject)
+            if idx == 0 and m.freq_emb is not None:
+                frs = torch.arange(x.shape[-2], device=x.device)
+                emb = m.freq_emb(frs).t()[None, :, :, None].expand_as(x)
+                x = x + m.freq_emb_scale * emb
+            saved.append(x)
+
+        if m.crosstransformer:
+            if m.bottom_channels:
+                bb, cc, ff, tt = x.shape
+                x = torch.reshape(x, (bb, cc, ff * tt))
+                x = m.channel_upsampler(x)
+                x = torch.reshape(x, (bb, cc, ff, tt))
+                xt = m.channel_upsampler_t(xt)
+            x, xt = m.crosstransformer(x, xt)
+            if m.bottom_channels:
+                bb, cc, ff, tt = x.shape
+                x = torch.reshape(x, (bb, cc, ff * tt))
+                x = m.channel_downsampler(x)
+                x = torch.reshape(x, (bb, cc, ff, tt))
+                xt = m.channel_downsampler_t(xt)
+
+        for idx, decode in enumerate(m.decoder):
+            skip = saved.pop(-1)
+            x, pre = decode(x, skip, lengths.pop(-1))
+            offset = m.depth - len(m.tdecoder)
+            if idx >= offset:
+                tdec = m.tdecoder[idx - offset]
+                length_t = lengths_t.pop(-1)
+                if tdec.empty:
+                    pre = pre[:, :, 0]
+                    xt, _ = tdec(pre, None, length_t)
+                else:
+                    skip = saved_t.pop(-1)
+                    xt, _ = tdec(xt, skip, length_t)
+
+        s = len(m.sources)
+        x = x.view(b, s, -1, nfq, nt)
+        x = x * std[:, None] + mean[:, None]
+
+        zs = x.view(b, s, c, 2, nfq, nt).permute(0, 1, 2, 4, 5, 3)
+        zs = F.pad(zs, (0, 0, 0, 0, 0, 1))
+        zs = F.pad(zs, (0, 0, 2, 2, 0, 0))
+        shape = zs.shape
+        zs = zs.reshape(shape[0] * shape[1] * shape[2], shape[3], shape[4], 2)
+        le2 = HOP * int(math.ceil(length / HOP)) + 2 * pad
+        wave = istft_real(zs, le2)
+        wave = wave.reshape(b, s, c, le2)
+        wave = wave[..., pad:pad + length]
+
+        xt = xt.view(b, s, -1, length)
+        xt = xt * stdt[:, None] + meant[:, None]
+        return wave + xt
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load(ckpt):
+    ck = torch.load(ckpt, map_location="cpu", weights_only=False)
+    m = HTDemucs(**ck["kwargs"])
+    m.load_state_dict({k: v.float() for k, v in ck["state"].items()})
+    m.eval()
+    for mod in m.modules():
+        if isinstance(mod, torch.nn.Dropout):
+            mod.p = 0.0
+    m.segment = SEGMENT_SECONDS
+    m.use_train_segment = True
+    return m
+
+
+def reference_clip(sr, seconds=1.5):
+    n = int(sr * seconds)
+    t = np.arange(n) / sr
+    rng = np.random.default_rng(0)
+    left = 0.3 * np.sin(2 * np.pi * 220 * t) + 0.1 * np.sin(2 * np.pi * 660 * t)
+    right = 0.3 * np.sin(2 * np.pi * 221 * t) + 0.1 * np.sin(2 * np.pi * 663 * t)
+    noise = rng.standard_normal((2, n)).astype(np.float32) * 0.01
+    x = np.stack([left, right]).astype(np.float32) + noise
+    x /= np.abs(x).max() + 1e-9
+    return torch.from_numpy(x * 0.8)[None]
+
+
+def selftest(ckpt):
+    """The two transforms against demucs' own _spec/_ispec, without exporting."""
+    torch.manual_seed(0)
+    m = load(ckpt)
+    mix = reference_clip(int(m.samplerate), 1.5)
+    length = mix.shape[-1]
+    with torch.no_grad():
+        z_ref = m._spec(mix)
+        mag_ref = m._magnitude(z_ref)
+        zs = torch.randn(2, 3, 4, 2048, 20, 2, dtype=torch.float32)
+        zc = torch.view_as_complex(zs.contiguous())
+        w_ref = m._ispec(zc, 20480)
+        # _ispec pads one frequency bin and two frames before the inverse transform; do the
+        # same to the tensor handed to the hand-built path so the two see identical input.
+        zs_pad = F.pad(zs, (0, 0, 0, 0, 0, 1))
+        zs_pad = F.pad(zs_pad, (0, 0, 2, 2, 0, 0))
+
+    b, c = 1, 2
+    le = int(math.ceil(length / HOP))
+    pad = HOP // 2 * 3
+    x = F.pad(mix, (pad, pad + le * HOP - length), mode="reflect")
+    z = torch.stft(x.reshape(-1, x.shape[-1]), NFFT, HOP, window=WIN, win_length=NFFT,
+                   normalized=True, center=True, return_complex=False, pad_mode="reflect")
+    z = z.reshape(b, c, z.shape[-3], z.shape[-2], 2)
+    z = z[..., :-1, :, :]
+    z = z[..., 2:2 + le, :]
+    mag = z.permute(0, 1, 4, 2, 3).reshape(b, c * 2, z.shape[-3], le)
+    d_mag = float((mag - mag_ref).abs().max())
+    print("SELFTEST magnitude maxdiff %.3e  shape %s vs %s"
+          % (d_mag, tuple(mag.shape), tuple(mag_ref.shape)))
+
+    le_self = HOP * int(math.ceil(20480 / HOP)) + 2 * pad
+    wave = istft_real(zs_pad, le_self)[..., pad:pad + 20480]
+    d_wave = float((wave - w_ref).abs().max())
+    print("SELFTEST istft maxdiff %.3e  shape %s vs %s  rms %.4f"
+          % (d_wave, tuple(wave.shape), tuple(w_ref.shape), float(w_ref.pow(2).mean().sqrt())))
+    return {"magnitude_maxdiff": d_mag, "istft_maxdiff": d_wave}
+
+
+def export(ckpt, out):
+    torch.manual_seed(0)
+    np.random.seed(0)
+    ck_sha = sha256(ckpt)
+    print("CKPT %s bytes=%d sha256=%s matches_windows=%s"
+          % (ckpt, os.path.getsize(ckpt), ck_sha, ck_sha == CKPT_SHA_EXPECTED), flush=True)
+    m = load(ckpt)
+    sr = int(m.samplerate)
+    length = int(round(SEGMENT_SECONDS * sr))
+    print("SEGMENT %.1f s = %d samples, sources %s" % (SEGMENT_SECONDS, length, m.sources), flush=True)
+
+    mix = reference_clip(sr, 1.5)
+    mix = F.pad(mix, (0, length - mix.shape[-1]))
+    with torch.no_grad():
+        y_ref = m(mix)
+    print("TORCH out %s" % (tuple(y_ref.shape),), flush=True)
+
+    full = Full(m, length).eval()
+    with torch.no_grad():
+        y_mine = full(mix)
+    d = float((y_mine - y_ref).abs().max())
+    print("TORCH-vs-wrapper maxdiff %.3e" % d, flush=True)
+
+    torch.onnx.export(full, (mix,), out, input_names=["mix"], output_names=["stems"],
+                      opset_version=17, do_constant_folding=True, dynamo=False)
+    size = os.path.getsize(out)
+    sha = sha256(out)
+    print("EXPORT %s bytes=%d sha256=%s" % (out, size, sha), flush=True)
+
+    import onnxruntime as ort
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 1
+    sess = ort.InferenceSession(out, so, providers=["CPUExecutionProvider"])
+    yo = sess.run(None, {"mix": mix.numpy()})[0]
+    a = y_ref.numpy().astype(np.float64)
+    b = yo.astype(np.float64)
+    dd = np.abs(a - b)
+    rms = float(np.sqrt((a ** 2).mean()))
+    rmsd = float(np.sqrt((dd ** 2).mean()))
+    snr = float(20.0 * np.log10(rms / max(rmsd, 1e-20)))
+    corr = float(np.corrcoef(a.ravel(), b.ravel())[0, 1])
+    print("VERIFY shape=%s maxdiff=%.3e snr=%.2f dB corr=%.12f"
+          % (tuple(b.shape), float(dd.max()), snr, corr), flush=True)
+    per_source = []
+    for i, name in enumerate(m.sources):
+        ai, bi = a[0, i], b[0, i]
+        di = np.abs(ai - bi)
+        s = 20.0 * np.log10(float(np.sqrt((ai ** 2).mean()))
+                            / max(float(np.sqrt((di ** 2).mean())), 1e-20))
+        per_source.append({"source": name, "maxdiff": float(di.max()), "snr_db": float(s)})
+        print("  %-8s maxdiff=%.3e snr=%.2f dB" % (name, float(di.max()), s), flush=True)
+
+    report = {
+        "checkpoint_bytes": os.path.getsize(ckpt), "checkpoint_sha256": ck_sha,
+        "checkpoint_matches_windows": ck_sha == CKPT_SHA_EXPECTED,
+        "segment_seconds": SEGMENT_SECONDS, "segment_samples": length, "samplerate": sr,
+        "sources": list(m.sources), "onnx_bytes": size, "onnx_sha256": sha,
+        "input": {"name": "mix", "shape": list(mix.shape), "dtype": "float32"},
+        "output": {"name": "stems", "shape": list(b.shape), "dtype": "float32"},
+        "wrapper_vs_torch_maxdiff": d,
+        "verify": {"maxdiff": float(dd.max()), "snr_db": snr, "corr": corr, "per_source": per_source},
+        "client_note": ("waveform in, waveform out. The two normalisations, the STFT, the network, "
+                        "the complex reconstruction, the iSTFT and the sum of the frequency and time "
+                        "branches are inside the graph; the client feeds a 352,800-sample stereo "
+                        "float32 mix and reads six stems."),
+    }
+    os.makedirs("ci-results-demucs", exist_ok=True)
+    json.dump(report, open("ci-results-demucs/full_export.txt", "w"), indent=1)
+    print("wrote ci-results-demucs/full_export.txt", flush=True)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "selftest"
+    ck = sys.argv[2] if len(sys.argv) > 2 else "/tmp/htdemucs_6s.th"
+    if mode == "selftest":
+        selftest(ck)
+    else:
+        export(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
