@@ -204,12 +204,17 @@ echo "== phase E: change the format, press cancel, check nothing was kept"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اختر صيغة الحفظ"; then
+if tap_contains "اختر صيغة الحفظ:" "Choose the save format:"; then
   shot E1_format_list
   record E1_format_list
   tap_contains "FLAC" || echo "  NO FLAC ITEM"
   shot E2_format_changed
   record E2_format_changed
+  if grep -q 'VISIBLE:.*FLAC' "$OUT/E2_format_changed.txt"; then
+    echo "  FORMAT IS NOW FLAC"
+  else
+    echo "  FORMAT DID NOT CHANGE - the dropdown never opened"
+  fi
 else
   echo "  FORMAT COMBO NOT FOUND"
 fi
@@ -242,8 +247,15 @@ echo "== phase G: change the format, press save, check it was kept"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اختر صيغة الحفظ"; then
+if tap_contains "اختر صيغة الحفظ:" "Choose the save format:"; then
   tap_contains "FLAC" || echo "  NO FLAC ITEM"
+  shot G0_format_changed
+  record G0_format_changed
+  if grep -q 'VISIBLE:.*FLAC' "$OUT/G0_format_changed.txt"; then
+    echo "  FORMAT IS NOW FLAC BEFORE SAVING"
+  else
+    echo "  FORMAT DID NOT CHANGE BEFORE SAVING - the save result is unproven"
+  fi
 fi
 scroll_down
 if tap_any "حفظ الإعدادات" "Save the settings" "Save settings"; then
