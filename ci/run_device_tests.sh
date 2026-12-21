@@ -32,6 +32,10 @@ done
 
 wait "$gradle_pid"
 status=$?
+
+# The bundle's own screenshot test writes its findings to logcat, which Gradle does not print.
+adb logcat -d 2>/dev/null | grep -a 'MENUSHOT' > "${MENUSHOT_OUT:-../ci-results/menushot.txt}" || true
+echo "MENUSHOT lines captured: $(wc -l < "${MENUSHOT_OUT:-../ci-results/menushot.txt}" 2>/dev/null || echo 0)"
 echo "samples=$samples max_pss_kb=$max_pss max_rss_kb=$max_rss" >> "$out"
 echo "RSS samples=$samples max_pss_kb=$max_pss max_rss_kb=$max_rss"
 exit "$status"
