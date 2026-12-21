@@ -70,13 +70,17 @@ def label_of(n):
             best, bestd = s, d
     return best if bestd < 80 else '(no label found)'
 
-seen = []
+vis, desc = [], []
 for n in root.iter('node'):
-    for key in ('text', 'content-desc'):
-        v = (n.get(key) or '').strip()
-        if v and v not in seen:
-            seen.append(v)
-print('TEXTS: ' + ' | '.join(seen))
+    t = (n.get('text') or '').strip()
+    d = (n.get('content-desc') or '').strip()
+    if t and t not in vis:
+        vis.append(t)
+    if d and d not in desc:
+        desc.append(d)
+print('TEXTS: ' + ' | '.join(vis + [d for d in desc if d not in vis]))
+print('VISIBLE: ' + ' | '.join(vis))
+print('DESCS: ' + ' | '.join(desc))
 print('CHECKED:')
 for n in root.iter('node'):
     if n.get('checkable') == 'true':
@@ -174,8 +178,8 @@ record A1_settings_ar_top
 scroll_down
 shot A2_settings_ar_bottom
 record A2_settings_ar_bottom
-if grep -q 'حفظ الإعدادات' "$OUT/A2_settings_ar_bottom.txt"; then echo "  SAVE BUTTON VISIBLE"; else echo "  SAVE BUTTON NOT VISIBLE"; fi
-if grep -q 'إلغاء' "$OUT/A2_settings_ar_bottom.txt"; then echo "  CANCEL BUTTON VISIBLE"; else echo "  CANCEL BUTTON NOT VISIBLE"; fi
+if grep -q 'VISIBLE:.*حفظ الإعدادات' "$OUT/A2_settings_ar_bottom.txt"; then echo "  SAVE BUTTON VISIBLE"; else echo "  SAVE BUTTON NOT VISIBLE"; fi
+if grep -q 'VISIBLE:.*إلغاء' "$OUT/A2_settings_ar_bottom.txt"; then echo "  CANCEL BUTTON VISIBLE"; else echo "  CANCEL BUTTON NOT VISIBLE"; fi
 
 echo "== phase E: change the format, press cancel, check nothing was kept"
 start_app || true
@@ -205,7 +209,7 @@ open_settings || true
 scroll_top
 shot E4_reopened_after_cancel
 record E4_reopened_after_cancel
-if grep -q 'FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
+if grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
   echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
 else
   echo "  CANCEL DISCARDED THE CHANGE"
@@ -247,6 +251,10 @@ record C1_settings_en_top
 scroll_down
 shot C2_settings_en_bottom
 record C2_settings_en_bottom
+if grep -q 'VISIBLE:.*Settings' "$OUT/C1_settings_en_top.txt"; then echo "  TITLE IS Settings"; else echo "  TITLE IS NOT Settings"; fi
+if grep -q 'VISIBLE:.*سرعة الصوت' "$OUT/C1_settings_en_top.txt" "$OUT/C2_settings_en_bottom.txt"; then echo "  ARABIC SPEED LINE STILL VISIBLE"; else echo "  NO ARABIC SPEED LINE UNDER THE SLIDER"; fi
+if grep -q 'VISIBLE:.*بدون ضغط' "$OUT/C1_settings_en_top.txt" "$OUT/C2_settings_en_bottom.txt"; then echo "  FORMAT VALUE STILL ARABIC"; else echo "  FORMAT VALUE IS A PLAIN NAME"; fi
+if grep -q 'VISIBLE:.*Run in the background' "$OUT/C1_settings_en_top.txt" "$OUT/C2_settings_en_bottom.txt"; then echo "  BACKGROUND ROW IN ENGLISH"; else echo "  BACKGROUND ROW NOT IN ENGLISH"; fi
 scroll_top
 
 echo "== phase D: choose the save folder and save"
