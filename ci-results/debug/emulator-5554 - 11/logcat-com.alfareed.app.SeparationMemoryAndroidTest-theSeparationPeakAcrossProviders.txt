@@ -1,129 +1,195 @@
-12-21 14:22:37.176  5589  5622 I TestRunner: started: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
-12-21 14:22:37.662  5589  5622 I SeparationMemoryTest: SEPMEM abis=x86_64,x86,arm64-v8a,armeabi-v7a,armeabi available_mb=4504 ort=1.18.0 providers=CPU,NNAPI,XNNPACK
-12-21 14:22:37.690  5589  5625 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
-12-21 14:22:37.699  5589  5625 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
-12-21 14:22:37.702   434  5637 D MediaBufferGroup: creating MemoryDealer
-12-21 14:22:37.704  5589  6045 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 14:22:37.709   452   452 V C2Store : in init
-12-21 14:22:37.709   452   452 V C2Store : loading dll
-12-21 14:22:37.715  5589  6045 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 14:22:37.717  5589  6045 D CCodecConfig: read media type: audio/raw
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 14:22:37.718  5589  6045 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 14:22:37.720  5589  6045 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 14:22:37.720  5589  6045 D CCodecConfig: c2 config diff is Dict {
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 14:22:37.720  5589  6045 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 14:22:37.720  5589  6045 D CCodecConfig: }
-12-21 14:22:37.720  5589  6045 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 14:22:37.720  5589  6045 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 14:22:37.720  5589  6045 D CCodecConfig: no c2 equivalents for track-id
-12-21 14:22:37.720  5589  6045 D CCodecConfig: no c2 equivalents for durationUs
-12-21 14:22:37.720  5589  6045 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 14:22:37.720  5589  6045 D CCodecConfig: no c2 equivalents for flags
-12-21 14:22:37.721  5589  6045 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 14:22:37.721  5589  6045 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t channel-count = 2
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t max-input-size = 65536
-12-21 14:22:37.721  5589  6045 D CCodec  :   string mime = "audio/raw"
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:22:37.721  5589  6045 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t channel-count = 2
-12-21 14:22:37.721  5589  6045 D CCodec  :   string mime = "audio/raw"
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:22:37.721  5589  6045 D CCodec  :   int32_t channel-mask = 0
-12-21 14:22:37.721  5589  6045 D CCodec  : }
-12-21 14:22:37.721  5589  6045 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 14:22:37.721  5589  6045 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 14:22:37.721  5589  6045 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.721  5589  6045 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.721  5589  6045 D CCodecBufferChannel: [c2.android.raw.decoder#849] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
-12-21 14:22:37.722   452   479 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.722   452   479 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.722  5589  5632 D BufferPoolAccessor2.0: bufferpool2 0x76ef67dd9f68 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/18 (fetch/transfer)
-12-21 14:22:37.722  5589  5632 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x76ef67dd9f68 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 18, 78% unfetched
-12-21 14:22:37.722  5589  5632 D BufferPoolAccessor2.0: bufferpool2 0x76ef67dd0478 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
-12-21 14:22:37.722  5589  5632 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x76ef67dd0478 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
-12-21 14:22:37.723  5589  6045 I CCodecBufferChannel: [c2.android.raw.decoder#849] Created output block pool with allocatorID 16 => poolID 37 - OK
-12-21 14:22:37.723  5589  6045 D CCodecBufferChannel: [c2.android.raw.decoder#849] Configured output block pool ids 37 => OK
-12-21 14:22:37.740   452  6046 D SimpleC2Component: Using output block pool with poolID 37 => got 37 - 0
-12-21 14:22:37.744  5589  6045 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.744   452  6047 E FMQ     : grantorIdx must be less than 3
-12-21 14:22:37.804  5589  6045 D CCodecBufferChannel: [c2.android.raw.decoder#849] MediaCodec discarded an unknown buffer
-12-21 14:22:37.804  5589  6045 I chatty  : uid=10167(com.alfareed.app) identical 1 line
-12-21 14:22:37.804  5589  6045 D CCodecBufferChannel: [c2.android.raw.decoder#849] MediaCodec discarded an unknown buffer
-12-21 14:22:37.809  5589  6045 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:22:37.809   452   452 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ae198d07848 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 14:22:37.809   452   452 V C2Store : in ~ComponentModule
-12-21 14:22:37.809   452   452 V C2Store : unloading dll
-12-21 14:22:38.054  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 331(72KB) AllocSpace objects, 15(15MB) LOS objects, 49% free, 5546KB/10MB, paused 7us total 3.989ms
-12-21 14:22:38.181  4840  4903 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@6cd3faf
-12-21 14:22:38.181  4840  4903 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
-12-21 14:22:38.188  5913  5942 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 14:22:38.189  4840  4903 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
-12-21 14:22:38.189  4840  4903 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
-12-21 14:22:38.190  5913  5942 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 14:22:38.195  1013  1255 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 14:22:38.196  1013  1255 D SmsNumberUtils: destAddr is not formatted.
-12-21 14:22:38.196  1013  1255 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 14:22:39.883  5589  5625 I SEPREF  : plan frames=132300 chunk=176400 overlap=8820 chunks=1 padded=true
-12-21 14:22:40.141  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 123(49KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 12MB/24MB, paused 7us total 3.214ms
-12-21 14:22:42.125   285   285 D Zygote  : Forked child process 6061
-12-21 14:22:42.134  6061  6061 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
-12-21 14:22:42.135  1444  6059 I Vision  : Requesting optional module download of ocr.
-12-21 14:22:42.135  1444  6059 I Vision  : Checking for download completion for 136410 -- ocr
-12-21 14:22:42.153   396   407 I adbd    : jdwp connection from 6061
-12-21 14:22:42.165   491  2132 D WifiNl80211Manager: Scan result ready event
-12-21 14:22:42.165   491  2132 D WifiNative: Scan result ready event
-12-21 14:22:42.171  6061  6061 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-21 14:22:42.171  6061  6061 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-21 14:22:42.175  6061  6061 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-21 14:22:42.180  6061  6061 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 14:22:42.180  6061  6061 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 14:22:42.230  6061  6088 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
-12-21 14:22:42.263  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4557(253KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 37us total 3.672ms
-12-21 14:22:42.722  5589  5631 D BufferPoolAccessor2.0: bufferpool2 0x76ef67db7b58 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
-12-21 14:22:42.722  5589  5631 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-21 14:22:42.723   452   914 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-21 14:22:43.722  5589  5631 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
-12-21 14:22:44.113  5589  6044 I om.alfareed.ap: Starting a blocking GC NativeAlloc
-12-21 14:22:44.367  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 239(52KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 12MB/24MB, paused 7us total 3.047ms
-12-21 14:22:46.473  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4566(269KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 3.648ms
-12-21 14:22:48.574  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4672(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 11us total 5.020ms
-12-21 14:22:50.688  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4646(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 3.387ms
-12-21 14:22:52.157  1444  6110 I Vision  : Requesting optional module download of ocr.
-12-21 14:22:52.157  1444  6110 I Vision  : Checking for download completion for 146432 -- ocr
-12-21 14:22:52.802  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4672(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 7us total 3.257ms
-12-21 14:22:53.945  2015  5979 W DownloadManager: [5] Stop requested with status HTTP_DATA_ERROR: Failed to connect to rr2---sn-uphho-hqal.gvt1.com/2400:ac40:180:5::d:443
-12-21 14:22:53.945  2015  5979 D DownloadManager: [5] Finished with status WAITING_TO_RETRY
-12-21 14:22:54.009  2015  2015 D DownloadManager: onStopJob id=5, reason=cancel() called by app, callingUid=10081 uid=10081 jobId=5
-12-21 14:22:54.901  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4646(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 3.557ms
-12-21 14:22:55.049   285   285 I Zygote  : Process 4668 exited due to signal 9 (Killed)
-12-21 14:22:55.050   681   681 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
-12-21 14:22:55.060   703   703 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-21 14:22:55.060   703   703 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@6467121 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-21 14:22:55.060  1013  1013 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-21 14:22:55.062  1013  1013 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-21 14:22:55.064   286   286 I Zygote  : Process 4600 exited due to signal 9 (Killed)
-12-21 14:22:55.064   285   285 I Zygote  : Process 5018 exited due to signal 9 (Killed)
-12-21 14:22:55.090   491   534 I libprocessgroup: Successfully killed process cgroup uid 10136 pid 5018 in 45ms
-12-21 14:22:55.090   491   534 I libprocessgroup: Successfully killed process cgroup uid 10142 pid 4600 in 0ms
-12-21 14:22:55.090   491   534 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 4668 in 0ms
-12-21 14:22:57.011  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4672(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 9us total 3.802ms
-12-21 14:22:59.112  5589  5607 I om.alfareed.ap: Explicit concurrent copying GC freed 4648(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 7us total 3.379ms
-12-21 14:22:59.820  5589  5625 I SEPMEM  : chunk=0/0 native_mb=314 total_mb=24 used_mb=16 max_mb=576
-12-21 14:22:59.899  5589  5622 I SeparationMemoryTest: SEPMEM config=cpu_default provider=cpu threads=2 outcome=ok peak_mb=2678 ms=22210
-12-21 14:22:59.899  5589  5622 I TestRunner: finished: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
+12-21 14:44:16.152  5594  5618 I TestRunner: started: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
+12-21 14:44:16.729  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 5699(304KB) AllocSpace objects, 25(24MB) LOS objects, 49% free, 3483KB/6966KB, paused 9us total 6.618ms
+12-21 14:44:16.820  5594  5618 I SeparationMemoryTest: SEPMEM abis=x86_64,x86,arm64-v8a,armeabi-v7a,armeabi available_mb=4638 ort=1.18.0 providers=CPU,NNAPI,XNNPACK
+12-21 14:44:16.849  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
+12-21 14:44:16.966  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
+12-21 14:44:16.970   430   988 D MediaBufferGroup: creating MemoryDealer
+12-21 14:44:16.983  5594  6101 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 14:44:16.987   444   946 V C2Store : in init
+12-21 14:44:16.987   444   946 V C2Store : loading dll
+12-21 14:44:16.993  5594  6101 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 14:44:16.993  5594  6101 D CCodecConfig: read media type: audio/raw
+12-21 14:44:16.994  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 14:44:16.994  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 14:44:16.994  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 14:44:16.994  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 14:44:16.995  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 14:44:16.995  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 14:44:16.995  5594  6101 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 14:44:16.996  5594  6101 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 14:44:16.996  5594  6101 D CCodecConfig: c2 config diff is Dict {
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 14:44:16.996  5594  6101 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 14:44:16.996  5594  6101 D CCodecConfig: }
+12-21 14:44:16.996  5594  6101 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 14:44:16.996  5594  6101 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 14:44:16.996  5594  6101 D CCodecConfig: no c2 equivalents for track-id
+12-21 14:44:16.996  5594  6101 D CCodecConfig: no c2 equivalents for durationUs
+12-21 14:44:16.996  5594  6101 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 14:44:16.996  5594  6101 D CCodecConfig: no c2 equivalents for flags
+12-21 14:44:16.997  5594  6101 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 14:44:16.997  5594  6101 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t channel-count = 2
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t max-input-size = 65536
+12-21 14:44:16.997  5594  6101 D CCodec  :   string mime = "audio/raw"
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t pcm-encoding = 2
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t sample-rate = 44100
+12-21 14:44:16.997  5594  6101 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t channel-count = 2
+12-21 14:44:16.997  5594  6101 D CCodec  :   string mime = "audio/raw"
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t pcm-encoding = 2
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t sample-rate = 44100
+12-21 14:44:16.997  5594  6101 D CCodec  :   int32_t channel-mask = 0
+12-21 14:44:16.997  5594  6101 D CCodec  : }
+12-21 14:44:16.997  5594  6101 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 14:44:16.997  5594  6101 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 14:44:16.997  5594  6101 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:16.997  5594  6101 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:16.998  5594  6101 D CCodecBufferChannel: [c2.android.raw.decoder#566] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
+12-21 14:44:16.998   444   952 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:16.999   444   952 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:16.999  5594  5628 D BufferPoolAccessor2.0: bufferpool2 0x7014b926bb38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/18 (fetch/transfer)
+12-21 14:44:16.999  5594  5628 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7014b926bb38 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 18, 78% unfetched
+12-21 14:44:16.999  5594  5628 D BufferPoolAccessor2.0: bufferpool2 0x7014b91dea38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-21 14:44:16.999  5594  5628 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7014b91dea38 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
+12-21 14:44:16.999  5594  6101 I CCodecBufferChannel: [c2.android.raw.decoder#566] Created output block pool with allocatorID 16 => poolID 37 - OK
+12-21 14:44:16.999  5594  6101 D CCodecBufferChannel: [c2.android.raw.decoder#566] Configured output block pool ids 37 => OK
+12-21 14:44:17.014   444  6102 D SimpleC2Component: Using output block pool with poolID 37 => got 37 - 0
+12-21 14:44:17.018  5594  6101 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:17.018   444   952 E FMQ     : grantorIdx must be less than 3
+12-21 14:44:17.088  5594  6101 D CCodecBufferChannel: [c2.android.raw.decoder#566] MediaCodec discarded an unknown buffer
+12-21 14:44:17.088  5594  6101 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-21 14:44:17.088  5594  6101 D CCodecBufferChannel: [c2.android.raw.decoder#566] MediaCodec discarded an unknown buffer
+12-21 14:44:17.122   444   952 V C2Store : in ~ComponentModule
+12-21 14:44:17.123   444   952 V C2Store : unloading dll
+12-21 14:44:17.123  5594  6101 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 14:44:17.123   444   952 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77db59b22818 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 14:44:17.330  1433  6095 I Vision  : Requesting optional module download of ocr.
+12-21 14:44:17.330  1433  6095 I Vision  : Checking for download completion for 164747 -- ocr
+12-21 14:44:18.791  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 423(129KB) AllocSpace objects, 9(420KB) LOS objects, 49% free, 5546KB/10MB, paused 7us total 3.477ms
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: Could not register for notifications with InnerTube:
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at rex.b(PG:18)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at uqp.f(PG:65)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at uqp.g(PG:134)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at uqp.b(PG:99)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at uqn.run(Unknown Source:1)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at ywx.run(Unknown Source:1)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at pqt.run(PG:13)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:923)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at zsp.a(PG:135)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at zsp.get(PG:91)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at rex.b(PG:17)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	... 11 more
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: Caused by: qjl: Precondition check failed.
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at rdu.b(PG:106)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at pyo.a(PG:61)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at pxo.run(Unknown Source:17)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	... 4 more
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: Caused by: bjj
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	at pxo.run(Unknown Source:13)
+12-21 14:44:19.853  5691  5832 W YouTubeMusic: 	... 4 more
+12-21 14:44:19.920  5594  5621 I SEPREF  : plan frames=132300 chunk=176400 overlap=8820 chunks=1 padded=true
+12-21 14:44:20.899  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 270(82KB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 12MB/24MB, paused 12us total 4.294ms
+12-21 14:44:21.998  5594  5627 D BufferPoolAccessor2.0: bufferpool2 0x7014b940e688 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-21 14:44:21.998  5594  5627 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-21 14:44:21.999   444   835 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-21 14:44:22.271  5594  6100 I om.alfareed.ap: Starting a blocking GC NativeAlloc
+12-21 14:44:22.343   285   285 I Zygote  : Process 5293 exited due to signal 9 (Killed)
+12-21 14:44:22.387   494   535 I libprocessgroup: Successfully killed process cgroup uid 10118 pid 5293 in 45ms
+12-21 14:44:22.998  5594  5627 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-21 14:44:23.019  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 224(65KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 12MB/24MB, paused 9us total 4.109ms
+12-21 14:44:25.143  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4609(270KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4.038ms
+12-21 14:44:27.252  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 30us total 4.024ms
+12-21 14:44:27.347  1433  6127 I Vision  : Requesting optional module download of ocr.
+12-21 14:44:27.347  1433  6127 I Vision  : Checking for download completion for 174764 -- ocr
+12-21 14:44:27.466  1433  5540 I TelephonySpam: TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+12-21 14:44:28.840  2961  2961 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.CountryCodeDetectorAction-CountryCodeDetectorAction:45919003
+12-21 14:44:28.840  2961  2961 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{9ad7546 u0a147 CEM  bg:+2m2s577ms idle change:idle procs:1 seq(0,0,0)}
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at gjl.c(PG:119)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at afou.run(PG:3)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-21 14:44:28.840  2961  2961 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.SelfParticipantsRefreshAction-SelfParticipantsRefreshAction:45919004
+12-21 14:44:28.863  2961  2961 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{9ad7546 u0a147 CEM  bg:+2m2s612ms idle change:idle procs:1 seq(0,0,0)}
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at gjl.c(PG:119)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at afou.run(PG:3)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-21 14:44:28.863  2961  2961 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-21 14:44:28.915  2961  6129 I Bugle   : CountryCodeDetector: updateMainDeviceCountry from default subscription network country. detected country: us
+12-21 14:44:29.042  2961  6129 I BugleDataModel: ParticipantRefresh: ContactContentObserver created
+12-21 14:44:29.050  2961  6129 I BugleDataModel: ParticipantRefresh: Start participant refresh. refreshMode: SELF_ONLY
+12-21 14:44:29.127  2961  6129 I BugleDataModel: SelfParticipantsData: insertSelfParticipant. participantId: 2, selfParticipantId: 2, subId: 1
+12-21 14:44:29.362  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4.016ms
+12-21 14:44:29.663  2961  6129 I BugleDataModel: ParticipantRefresh: Number of participants refreshed: 2
+12-21 14:44:31.462  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4ms
+12-21 14:44:33.624  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 10us total 4.666ms
+12-21 14:44:33.767  2043  2300 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-21 14:44:35.788  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 14us total 4.913ms
+12-21 14:44:37.375  1433  6147 I Vision  : Requesting optional module download of ocr.
+12-21 14:44:37.375  1433  6147 I Vision  : Checking for download completion for 184793 -- ocr
+12-21 14:44:37.918  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4.170ms
+12-21 14:44:40.071  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4.035ms
+12-21 14:44:41.791  2961  2961 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.GenericWorkerQueueAction-GenericWorkerQueueAction:45919044
+12-21 14:44:41.791  2961  2961 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{9ad7546 u0a147 CEM  bg:+2m15s540ms idle change:idle procs:1 seq(0,0,0)}
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at gjl.c(PG:119)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at afou.run(PG:3)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-21 14:44:41.791  2961  2961 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-21 14:44:41.818  2961  6129 I BugleJobs: GenericWorkerQueueAction: Work found
+12-21 14:44:41.823  2961  6128 I BugleJobs: GenericWorkerQueueAction: Rescheduling immediately
+12-21 14:44:41.879  2961  6128 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-21 14:44:41.933   285   285 I Zygote  : Process 2881 exited due to signal 9 (Killed)
+12-21 14:44:41.977   494   535 I libprocessgroup: Successfully killed process cgroup uid 10119 pid 2881 in 91ms
+12-21 14:44:42.182  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 9us total 4.150ms
+12-21 14:44:44.305  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 3.747ms
+12-21 14:44:46.412  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 12MB/24MB, paused 8us total 4.071ms
+12-21 14:44:47.395  1433  6170 I Vision  : Requesting optional module download of ocr.
+12-21 14:44:47.395  1433  6170 I Vision  : Checking for download completion for 194812 -- ocr
+12-21 14:44:47.612  5594  5621 I SEPMEM  : chunk=0/0 native_mb=314 total_mb=24 used_mb=16 max_mb=576
+12-21 14:44:47.711  5594  5618 I SeparationMemoryTest: SEPMEM config=cpu_default provider=cpu threads=2 outcome=ok peak_mb=2690 ms=30863
+12-21 14:44:47.711  5594  5618 I TestRunner: finished: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)

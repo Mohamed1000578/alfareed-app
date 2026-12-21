@@ -154,17 +154,17 @@ INSTRUMENTATION_STATUS: class=com.alfareed.app.SeparationChannelAndroidTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=21
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the vocals must stay on the left channel: 0.0 dB
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the vocals must not be silent: rms_left=0.0
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:170)
+at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:186)
 
 INSTRUMENTATION_STATUS: stream=
 Error in theToneStaysOnItsOwnChannel(com.alfareed.app.SeparationChannelAndroidTest):
-java.lang.AssertionError: the vocals must stay on the left channel: 0.0 dB
+java.lang.AssertionError: the vocals must not be silent: rms_left=0.0
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:170)
+at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:186)
 
 INSTRUMENTATION_STATUS: test=theToneStaysOnItsOwnChannel
 INSTRUMENTATION_STATUS_CODE: -2
@@ -195,20 +195,9 @@ INSTRUMENTATION_STATUS: class=com.alfareed.app.SeparationReferenceAndroidTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=21
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the Android vocals must match Windows: 2.2239139825519465 dB corr=0.6346742529105607
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:288)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest):
-java.lang.AssertionError: the Android vocals must match Windows: 2.2239139825519465 dB corr=0.6346742529105607
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:288)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=theAndroidVocalsMatchTheWindowsVocals
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.alfareed.app.SincResamplerAndroidTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -328,21 +317,16 @@ INSTRUMENTATION_STATUS: test=theEchoToolMatchesTheWindowsStem
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 242.749
-There were 2 failures:
+Time: 324.108
+There was 1 failure:
 1) theToneStaysOnItsOwnChannel(com.alfareed.app.SeparationChannelAndroidTest)
-java.lang.AssertionError: the vocals must stay on the left channel: 0.0 dB
+java.lang.AssertionError: the vocals must not be silent: rms_left=0.0
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:170)
-2) theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest)
-java.lang.AssertionError: the Android vocals must match Windows: 2.2239139825519465 dB corr=0.6346742529105607
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:288)
+at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:186)
 
 FAILURES!!!
-Tests run: 21,  Failures: 2
+Tests run: 21,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1

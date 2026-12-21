@@ -1,340 +1,70 @@
-12-21 14:21:47.670  5589  5622 I TestRunner: started: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
-12-21 14:21:47.674  5589  5625 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 14:21:47.676  5589  5625 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 14:21:47.678   434   480 D MediaBufferGroup: creating MemoryDealer
-12-21 14:21:47.691  5589  5663 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 14:21:47.691   452   962 V C2Store : in init
-12-21 14:21:47.691   452   962 V C2Store : loading dll
-12-21 14:21:47.692  5589  5663 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 14:21:47.692  5589  5663 D CCodecConfig: read media type: audio/raw
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 14:21:47.694  5589  5663 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 14:21:47.694  5589  5663 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 14:21:47.694  5589  5663 D CCodecConfig: c2 config diff is Dict {
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 14:21:47.694  5589  5663 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 14:21:47.694  5589  5663 D CCodecConfig: }
-12-21 14:21:47.695  5589  5663 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 14:21:47.695  5589  5663 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 14:21:47.695  5589  5663 D CCodecConfig: no c2 equivalents for track-id
-12-21 14:21:47.695  5589  5663 D CCodecConfig: no c2 equivalents for durationUs
-12-21 14:21:47.695  5589  5663 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 14:21:47.695  5589  5663 D CCodecConfig: no c2 equivalents for flags
-12-21 14:21:47.695  5589  5663 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 14:21:47.695  5589  5663 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t channel-count = 2
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t max-input-size = 65536
-12-21 14:21:47.695  5589  5663 D CCodec  :   string mime = "audio/raw"
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:21:47.695  5589  5663 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t channel-count = 2
-12-21 14:21:47.695  5589  5663 D CCodec  :   string mime = "audio/raw"
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:21:47.695  5589  5663 D CCodec  :   int32_t channel-mask = 0
-12-21 14:21:47.695  5589  5663 D CCodec  : }
-12-21 14:21:47.695  5589  5663 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 14:21:47.695  5589  5663 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 14:21:47.696  5589  5663 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.696  5589  5663 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.696  5589  5663 D CCodecBufferChannel: [c2.android.raw.decoder#745] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
-12-21 14:21:47.696   452   962 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.696   452   962 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.696  5589  5663 I CCodecBufferChannel: [c2.android.raw.decoder#745] Created output block pool with allocatorID 16 => poolID 32 - OK
-12-21 14:21:47.696  5589  5663 D CCodecBufferChannel: [c2.android.raw.decoder#745] Configured output block pool ids 32 => OK
-12-21 14:21:47.713   452  5664 D SimpleC2Component: Using output block pool with poolID 32 => got 32 - 0
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
-12-21 14:21:47.722  2043  2383 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
-12-21 14:21:47.729  3063  3172 I CarrierServices: [77] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 14:21:47.729  3063  3172 I CarrierServices: [77] dtf.b: Bugle ContentProvider is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getBugleHasRequiredPermission()
-12-21 14:21:47.729  3063  3172 I CarrierServices: [77] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 14:21:47.731  3063  3172 W CarrierServices: [77] dvk.a: No config URL. RCS will be disabled!
-12-21 14:21:47.731  3063  3172 I CarrierServices: [77] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 14:21:47.731  3063  3172 I CarrierServices: [77] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 14:21:47.733  3063  3080 I CarrierServices: [52] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 14:21:47.733  3063  3080 I CarrierServices: [52] dtf.b: Bugle ContentProvider is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getBugleHasRequiredPermission()
-12-21 14:21:47.733  3063  3080 I CarrierServices: [52] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 14:21:47.733  3063  3080 W CarrierServices: [52] dvk.a: No config URL. RCS will be disabled!
-12-21 14:21:47.733  3063  3080 I CarrierServices: [52] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 14:21:47.733  3063  3080 I CarrierServices: [52] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 14:21:47.733  3165  3261 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: Get Updated RcsAvailability, RcsAvailability: DISABLED_VIA_GSERVICES, SimId: Redacted-20
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ChatSessionService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@56334fe
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@56334fe
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:36)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting EventService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@1192775
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@1192775
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.google.android.rcs.client.events.EventService.disconnect(PG:7)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:37)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ContactsService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@af3a77b
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@af3a77b
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting FileTransferService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@661c5f1
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@661c5f1
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:39)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting LocationSharingService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@78b4057
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@78b4057
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:40)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ImsConnectionTrackerService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@5bbd02d
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@5bbd02d
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsProfileService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@f998af3
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@f998af3
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:42)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting BusinessInfoService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@b324229
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@b324229
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsMessagingService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@737e34f
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@737e34f
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:44)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting TransportControlService
-12-21 14:21:47.734  3165  3165 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@e83d7e5
-12-21 14:21:47.734  3165  3165 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@e83d7e5
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at koc.b(PG:45)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at kof.a(PG:38)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at riw.a(PG:43)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at afou.run(PG:3)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 14:21:47.734  3165  3165 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 14:21:47.734  3165  3165 W BugleRcs: disconnecting from all Rcs Services
-12-21 14:21:47.734  3165  3261 I BugleRcsEngine: [79] aeec.disconnect: Disconnecting SignupService
-12-21 14:21:47.735  3165  3261 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: success updating RCS availability async
-12-21 14:21:47.739  5589  5663 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.739   452   962 E FMQ     : grantorIdx must be less than 3
-12-21 14:21:47.747  5018  5074 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10136; state: ENABLED
-12-21 14:21:47.859  2043  2362 I EngineIdGenerator: Refusing EXCLUSIVE task 24, it is already pending. Try again in 341 seconds.
-12-21 14:21:47.861  2043  2362 I ModelDownloadListener: Schdedule model download
-12-21 14:21:47.861  2043  2362 I EngineIdGenerator: Refusing EXCLUSIVE task 91, it is already pending. Try again in 298 seconds.
-12-21 14:21:47.861  2043  2384 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-21 14:21:47.861  2043  2384 I FedAssExpListener: Successfully processed experiments changed.
-12-21 14:21:47.866  2043  2362 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-21 14:21:47.869  2043  2362 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] eav.a: Received Provisioning Event: [Bugle information (100)]
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] eav.a: JibeService is running, passing event to provisioning engine.
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] dqc.a: Handling Provisioning Event: [Bugle information (100)]
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] dtf.b: Bugle ContentProvider is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getBugleHasRequiredPermission()
-12-21 14:21:47.876  3063  3172 I CarrierServices: [77] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 14:21:47.892  3063  3172 W CarrierServices: [77] dvk.a: No config URL. RCS will be disabled!
-12-21 14:21:47.892  3063  3172 I CarrierServices: [77] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 14:21:47.892  3063  3172 I CarrierServices: [77] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 14:21:47.893  1444  2554 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
-12-21 14:21:47.894  1444  3106 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
-12-21 14:21:47.898  1444  2741 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 14:21:47.908  5589  5663 D CCodecBufferChannel: [c2.android.raw.decoder#745] MediaCodec discarded an unknown buffer
-12-21 14:21:47.908  5589  5663 I chatty  : uid=10167(com.alfareed.app) identical 1 line
-12-21 14:21:47.908  5589  5663 D CCodecBufferChannel: [c2.android.raw.decoder#745] MediaCodec discarded an unknown buffer
-12-21 14:21:47.909  5589  5663 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:21:47.909  5589  5622 I ConvertAndroidTest: CONVERT target=FLAC bytes=50931 rate=44100 channels=2 bits=16 samples=88200
-12-21 14:21:47.909  5589  5622 I TestRunner: finished: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
+12-21 14:43:16.363  5594  5618 I TestRunner: started: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
+12-21 14:43:16.364   444   946 V C2Store : in ~ComponentModule
+12-21 14:43:16.364   444   946 V C2Store : unloading dll
+12-21 14:43:16.372  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 14:43:16.384  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 14:43:16.388   430   954 D MediaBufferGroup: creating MemoryDealer
+12-21 14:43:16.389  5594  5657 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 14:43:16.389   444   946 V C2Store : in init
+12-21 14:43:16.389   444   946 V C2Store : loading dll
+12-21 14:43:16.390  5594  5657 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 14:43:16.390  5594  5657 D CCodecConfig: read media type: audio/raw
+12-21 14:43:16.391  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 14:43:16.391  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 14:43:16.391  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 14:43:16.392  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 14:43:16.392  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 14:43:16.392  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 14:43:16.392  5594  5657 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 14:43:16.393  5594  5657 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 14:43:16.393  5594  5657 D CCodecConfig: c2 config diff is Dict {
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 14:43:16.393  5594  5657 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 14:43:16.393  5594  5657 D CCodecConfig: }
+12-21 14:43:16.394  5594  5657 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 14:43:16.394  5594  5657 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 14:43:16.394  5594  5657 D CCodecConfig: no c2 equivalents for track-id
+12-21 14:43:16.394  5594  5657 D CCodecConfig: no c2 equivalents for durationUs
+12-21 14:43:16.394  5594  5657 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 14:43:16.394  5594  5657 D CCodecConfig: no c2 equivalents for flags
+12-21 14:43:16.394  5594  5657 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 14:43:16.395  5594  5657 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t channel-count = 2
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t max-input-size = 65536
+12-21 14:43:16.395  5594  5657 D CCodec  :   string mime = "audio/raw"
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t pcm-encoding = 2
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t sample-rate = 44100
+12-21 14:43:16.395  5594  5657 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t channel-count = 2
+12-21 14:43:16.395  5594  5657 D CCodec  :   string mime = "audio/raw"
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t pcm-encoding = 2
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t sample-rate = 44100
+12-21 14:43:16.395  5594  5657 D CCodec  :   int32_t channel-mask = 0
+12-21 14:43:16.395  5594  5657 D CCodec  : }
+12-21 14:43:16.395  5594  5657 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 14:43:16.395  5594  5657 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 14:43:16.395  5594  5657 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.395  5594  5657 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.395  5594  5657 D CCodecBufferChannel: [c2.android.raw.decoder#220] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
+12-21 14:43:16.396   444   946 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.396   444   946 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.396  5594  5657 I CCodecBufferChannel: [c2.android.raw.decoder#220] Created output block pool with allocatorID 16 => poolID 32 - OK
+12-21 14:43:16.396  5594  5657 D CCodecBufferChannel: [c2.android.raw.decoder#220] Configured output block pool ids 32 => OK
+12-21 14:43:16.410   444  5658 D SimpleC2Component: Using output block pool with poolID 32 => got 32 - 0
+12-21 14:43:16.415  5594  5657 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.415   444   946 E FMQ     : grantorIdx must be less than 3
+12-21 14:43:16.471  5594  5657 D CCodecBufferChannel: [c2.android.raw.decoder#220] MediaCodec discarded an unknown buffer
+12-21 14:43:16.471  5594  5657 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-21 14:43:16.471  5594  5657 D CCodecBufferChannel: [c2.android.raw.decoder#220] MediaCodec discarded an unknown buffer
+12-21 14:43:16.472  5594  5657 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 14:43:16.472   444   946 V C2Store : in ~ComponentModule
+12-21 14:43:16.472   444   946 V C2Store : unloading dll
+12-21 14:43:16.473   444   946 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77db59b210f8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 14:43:16.474  5594  5618 I ConvertAndroidTest: CONVERT target=FLAC bytes=50931 rate=44100 channels=2 bits=16 samples=88200
+12-21 14:43:16.474  5594  5618 I TestRunner: finished: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
