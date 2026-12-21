@@ -4,6 +4,7 @@
 Same chunk length the graph was exported at, so the two are comparable sample for sample.
 """
 import argparse
+import resource
 import struct
 import sys
 
@@ -60,8 +61,9 @@ def main():
     out = out[0] if isinstance(out, (list, tuple)) else out
     y = out.double().numpy()
     np.save(a.out, y)
-    print("TORCH_CHUNK length=%d shape=%s rms=%.6e peak=%.6f"
-          % (a.length, y.shape, float(np.sqrt((y ** 2).mean())), float(np.abs(y).max())), flush=True)
+    print("TORCH_CHUNK length=%d shape=%s rms=%.6e peak=%.6f peak_rss_mb=%.0f"
+          % (a.length, y.shape, float(np.sqrt((y ** 2).mean())), float(np.abs(y).max()),
+             resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0), flush=True)
 
 
 main()
