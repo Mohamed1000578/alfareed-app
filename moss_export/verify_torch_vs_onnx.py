@@ -156,7 +156,33 @@ for T in (100, 371, 1871):
     except Exception as e:
         entry["static_error"] = "%s: %s" % (type(e).__name__, str(e).split("\n")[0][:300])
         print("STATIC REJECTED T=%d %s" % (T, entry["static_error"]), flush=True)
-    for k in ("torch_vs_dynamic", "torch_vs_static", "dynamic_vs_static"):
+    # A gap between the two graphs can come from ORT fusing differently for a dynamic
+    # axis. Re-run the dynamic graph with every optimisation off: if the gap collapses,
+    # the graph is equivalent and the difference is fusion rounding, not a wrong graph.
+    try:
+        so_off = ort.SessionOptions()
+        so_off.intra_op_num_threads = 4
+        so_off.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+        sess_off = ort.InferenceSession(dyn, sess_options=so_off, providers=["CPUExecutionProvider"])
+        y_o = sess_off.run(None, {"features": x})[0]
+        entry["dynamic_noopt_shape"] = list(y_o.shape)
+        entry["torch_vs_dynamic_noopt"] = diff(y_t, y_o)
+        entry["dynamic_opt_vs_noopt"] = diff(y_d, y_o)
+    except Exception:
+        entry["dynamic_noopt_error"] = traceback.format_exc()
+        traceback.print_exc()
+    # thread-count sensitivity: a single thread removes the parallel reduction order
+    try:
+        so_1 = ort.SessionOptions()
+        so_1.intra_op_num_threads = 1
+        sess_1 = ort.InferenceSession(dyn, sess_options=so_1, providers=["CPUExecutionProvider"])
+        y_1 = sess_1.run(None, {"features": x})[0]
+        entry["torch_vs_dynamic_1thread"] = diff(y_t, y_1)
+    except Exception:
+        entry["dynamic_1thread_error"] = traceback.format_exc()
+        traceback.print_exc()
+    for k in ("torch_vs_dynamic", "torch_vs_static", "dynamic_vs_static",
+              "torch_vs_dynamic_noopt", "dynamic_opt_vs_noopt", "torch_vs_dynamic_1thread"):
         if k in entry:
             v = entry[k]
             print("VERIFY T=%d %s maxabs=%.3e meanabs=%.3e maxrel=%.3e"
