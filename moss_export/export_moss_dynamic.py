@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import traceback
+import types
 
 import numpy as np
 import torch
@@ -40,9 +41,15 @@ if not os.path.isdir(REPO):
     sh(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout",
         "https://github.com/modelscope/ClearerVoice-Studio.git", REPO])
 sh(["git", "-C", REPO, "checkout", "--quiet", COMMIT])
-sys.path.insert(0, os.path.join(REPO, "clearvoice"))
+# Import the model package directly. `clearvoice/__init__.py` pulls the whole library
+# (yamlargparse, torchinfo, modelscope ...), which the network itself does not need.
+import importlib  # noqa: E402
 
-from clearvoice.models.mossformer2_se.mossformer2_se_wrapper import MossFormer2_SE_48K  # noqa: E402
+_PKG_DIR = os.path.join(REPO, "clearvoice", "clearvoice", "models", "mossformer2_se")
+_pkg = types.ModuleType("m2pkg")
+_pkg.__path__ = [_PKG_DIR]
+sys.modules["m2pkg"] = _pkg
+MossFormer2_SE_48K = importlib.import_module("m2pkg.mossformer2_se_wrapper").MossFormer2_SE_48K
 
 ckpt = "/tmp/moss_ckpt.pt"
 if not os.path.exists(ckpt):
