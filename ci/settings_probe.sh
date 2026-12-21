@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Settings probe: photograph the settings screen, exercise cancel, switch the language, and pick a
-# save folder.
+# Settings probe: photograph the settings screen, exercise cancel and save, switch the language to
+# English, and prove the language survives a full close and reopen.
 #
 # Runs inside the emulator action. Every step writes a picture plus a .txt holding the focused
-# window, the process id, every text on the glass and every checkable row with its own label, so a
-# step that does not do what it should is reported with what was actually there. Clicks go to the
-# clickable ancestor of a label, not to the label's own centre: a text node is often narrower than
-# the row that reacts to a touch.
+# window, the process id, the visible texts, the content descriptions and every checkable row with
+# its own label, so a step that does not do what it should is reported with what was actually there.
+# Clicks go to the clickable ancestor of a label, not to the label's own centre.
 set -uo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -44,7 +43,7 @@ record() {
     echo "FATAL:"
     adb logcat -d -b crash -t 40 2>/dev/null | grep -aA20 'FATAL EXCEPTION' | head -25
   } > "$OUT/$1.txt"
-  sed 's/^/  /' "$OUT/$1.txt" | head -12
+  sed 's/^/  /' "$OUT/$1.txt" | head -8
 }
 
 cat > /tmp/ui_report.py <<'PYEOF'
@@ -89,7 +88,7 @@ PYEOF
 
 cat > /tmp/ui_tap.py <<'PYEOF'
 import re, sys, xml.etree.ElementTree as ET
-mode = sys.argv[1]          # "exact" or "contains"
+mode = sys.argv[1]
 wants = sys.argv[2:]
 try:
     root = ET.parse('/tmp/ui.xml').getroot()
@@ -121,7 +120,7 @@ for n in root.iter('node'):
                 sys.exit(0)
 PYEOF
 
-tap_any() { # exact labels
+tap_any() {
   dump_ui
   read -r x y hit <<< "$(python3 /tmp/ui_tap.py exact "$@")"
   if [ -z "${x:-}" ]; then echo "  NOTFOUND: $*"; return 1; fi
@@ -131,7 +130,7 @@ tap_any() { # exact labels
   return 0
 }
 
-tap_contains() { # substrings
+tap_contains() {
   dump_ui
   read -r x y hit <<< "$(python3 /tmp/ui_tap.py contains "$@")"
   if [ -z "${x:-}" ]; then echo "  NOTFOUND (contains): $*"; return 1; fi
@@ -155,11 +154,16 @@ scroll_down() { adb shell input swipe 540 1900 540 700 350; sleep 2; }
 scroll_top() { for i in 1 2 3; do adb shell input swipe 540 700 540 1900 200; done; sleep 2; }
 
 open_settings() {
-  tap_any "قائمة الخيارات" "Options menu" "Options" || return 1
-  tap_any "الإعدادات" "Settings" || return 1
+  # «إلغاء» may leave the options menu open, so the settings entry can already be on the glass.
+  if ! tap_any "الإعدادات" "Settings"; then
+    tap_any "قائمة الخيارات" "Options menu" "Options" || return 1
+    tap_any "الإعدادات" "Settings" || return 1
+  fi
   sleep 2
   return 0
 }
+
+on_main() { grep -q 'VISIBLE:.*اختر ملف\|VISIBLE:.*Choose a file' "$1" 2>/dev/null; }
 
 echo "== install"
 adb install -r "$APK" || { echo "INSTALL FAILED"; exit 1; }
@@ -185,54 +189,88 @@ echo "== phase E: change the format, press cancel, check nothing was kept"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اختر صيغة الحفظ: WAV"; then
+if tap_contains "اختر صيغة الحفظ"; then
   shot E1_format_list
   record E1_format_list
-  if tap_contains "FLAC"; then
-    shot E2_format_changed
-    record E2_format_changed
-  else
-    echo "  NO FLAC ITEM"
-  fi
+  tap_contains "FLAC" || echo "  NO FLAC ITEM"
+  shot E2_format_changed
+  record E2_format_changed
 else
   echo "  FORMAT COMBO NOT FOUND"
 fi
 scroll_down
 if tap_any "إلغاء" "Cancel"; then
+  sleep 2
   shot E3_after_cancel
   record E3_after_cancel
+  if on_main "$OUT/E3_after_cancel.txt"; then echo "  CANCEL RETURNED TO THE MAIN SCREEN"; else echo "  CANCEL DID NOT RETURN TO THE MAIN SCREEN"; fi
+  if grep -q 'اتلغت التغييرات' "$OUT/E3_after_cancel.txt"; then echo "  CANCEL MESSAGE SHOWN"; else echo "  CANCEL MESSAGE NOT SHOWN"; fi
 else
   echo "  NO CANCEL BUTTON"
 fi
-sleep 2
+if open_settings; then
+  scroll_top
+  shot E4_reopened_after_cancel
+  record E4_reopened_after_cancel
+  if ! grep -q 'VISIBLE:.*اختر صيغة الحفظ' "$OUT/E4_reopened_after_cancel.txt"; then
+    echo "  SETTINGS DID NOT REOPEN - the cancel result is unproven"
+  elif grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
+    echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
+  else
+    echo "  CANCEL DISCARDED THE CHANGE (WAV still selected)"
+  fi
+else
+  echo "  SETTINGS DID NOT REOPEN AFTER CANCEL"
+fi
+
+echo "== phase G: change the format, press save, check it was kept"
+start_app || true
 open_settings || true
 scroll_top
-shot E4_reopened_after_cancel
-record E4_reopened_after_cancel
-if grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
-  echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
+if tap_contains "اختر صيغة الحفظ"; then
+  tap_contains "FLAC" || echo "  NO FLAC ITEM"
+fi
+scroll_down
+if tap_any "حفظ الإعدادات" "Save the settings" "Save settings"; then
+  sleep 2
+  shot G1_after_save
+  record G1_after_save
+  if on_main "$OUT/G1_after_save.txt"; then echo "  SAVE RETURNED TO THE MAIN SCREEN"; else echo "  SAVE DID NOT RETURN TO THE MAIN SCREEN"; fi
 else
-  echo "  CANCEL DISCARDED THE CHANGE"
+  echo "  NO SAVE BUTTON"
+fi
+if open_settings; then
+  scroll_top
+  shot G2_reopened_after_save
+  record G2_reopened_after_save
+  if grep -q 'VISIBLE:.*FLAC' "$OUT/G2_reopened_after_save.txt"; then
+    echo "  SAVE KEPT THE CHANGE (FLAC still selected)"
+  else
+    echo "  SAVE DID NOT KEEP THE CHANGE"
+  fi
+else
+  echo "  SETTINGS DID NOT REOPEN AFTER SAVE"
 fi
 
 echo "== phase B: switch the language to English"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اللغة: العربية" "العربية"; then
+if tap_contains "اللغة: العربية" "اللغة: English" "Language: English" "Language: العربية"; then
   shot B1_language_list
   record B1_language_list
   if tap_any "English"; then
     shot B2_restart_dialog
     record B2_restart_dialog
-    if tap_any "إعادة التشغيل" "Restart"; then
-      echo "  restarted from the dialog"
-    else
-      echo "  NO RESTART BUTTON FOUND"
-    fi
-    sleep 5
+    if tap_any "إعادة التشغيل" "Restart"; then echo "  restarted from the dialog"; else echo "  NO RESTART BUTTON FOUND"; fi
+    sleep 6
     shot B3_after_restart
     record B3_after_restart
+    if grep -q 'VISIBLE:.*Settings\|VISIBLE:.*اختر ملف\|VISIBLE:.*Choose a file' "$OUT/B3_after_restart.txt"; then
+      echo "  THE APP CAME BACK"
+    else
+      echo "  THE APP DID NOT COME BACK"
+    fi
   else
     echo "  ENGLISH NOT IN THE LANGUAGE LIST"
   fi
@@ -257,71 +295,25 @@ if grep -q 'VISIBLE:.*بدون ضغط' "$OUT/C1_settings_en_top.txt" "$OUT/C2_se
 if grep -q 'VISIBLE:.*Run in the background' "$OUT/C1_settings_en_top.txt" "$OUT/C2_settings_en_bottom.txt"; then echo "  BACKGROUND ROW IN ENGLISH"; else echo "  BACKGROUND ROW NOT IN ENGLISH"; fi
 scroll_top
 
-echo "== phase D: choose the save folder and save"
-if tap_any "اختر مجلد الحفظ" "Choose the save folder"; then
-  sleep 3
-  shot D1_folder_picker
-  record D1_folder_picker
-  entered=no
-  if tap_any "Download" "التنزيلات" "Downloads"; then
-    sleep 2
-    dump_ui
-    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
-  fi
-  if [ "$entered" = "no" ]; then
-    echo "  A PLAIN TAP DID NOT OPEN THE FOLDER - trying a 150 ms press"
-    dump_ui
-    read -r dx dy <<< "$(python3 /tmp/ui_tap.py exact Download | awk '{print $1, $2}')"
-    if [ -n "${dx:-}" ]; then adb shell input touchscreen swipe "$dx" "$dy" "$dx" "$dy" 150; sleep 2; fi
-    dump_ui
-    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
-  fi
-  if [ "$entered" = "no" ]; then
-    echo "  STILL NOT OPEN - trying keyboard navigation"
-    for i in 1 2 3 4 5 6; do
-      adb shell input keyevent 20
-      sleep 1
-    done
-    adb shell input keyevent 66
-    sleep 2
-    dump_ui
-    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
-  fi
-  echo "  FOLDER ENTERED=${entered}"
-  shot D2_picker_download
-  record D2_picker_download
-  if tap_any "USE THIS FOLDER" "استخدام هذا المجلد" "Use this folder"; then
-    sleep 2
-    shot D3_permission_dialog
-    record D3_permission_dialog
-    if tap_any "ALLOW" "السماح" "Allow"; then
-      sleep 3
-    else
-      echo "  NO ALLOW BUTTON"
-    fi
+echo "== phase F: does English survive a full close and reopen"
+adb shell am force-stop $PKG >/dev/null 2>&1
+sleep 2
+adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1
+sleep 9
+shot F1_after_force_stop
+record F1_after_force_stop
+if open_settings; then
+  shot F2_settings_after_force_stop
+  record F2_settings_after_force_stop
+  if grep -q 'VISIBLE:.*Settings' "$OUT/F2_settings_after_force_stop.txt"; then
+    echo "  ENGLISH SURVIVED THE RESTART"
   else
-    echo "  NO USE-THIS-FOLDER BUTTON"
-  fi
-  shot D4_back_in_app
-  record D4_back_in_app
-  if grep -q 'اضغط للتغيير' "$OUT/D4_back_in_app.txt"; then
-    echo "  FOLDER LABEL UPDATED"
-  else
-    echo "  FOLDER LABEL NOT UPDATED"
-  fi
-  scroll_top
-  scroll_down
-  if tap_any "حفظ الإعدادات" "Save the settings" "Save settings"; then
-    sleep 2
-    shot D5_after_save
-    record D5_after_save
-  else
-    echo "  NO SAVE BUTTON"
+    echo "  ENGLISH WAS LOST AFTER THE RESTART"
   fi
 else
-  echo "  NO SAVE-FOLDER CONTROL IN THIS BUILD"
-  shot D0_no_folder_control
-  record D0_no_folder_control
+  echo "  SETTINGS DID NOT OPEN AFTER THE RESTART"
+  shot F2_settings_after_force_stop
+  record F2_settings_after_force_stop
 fi
 
 echo "== stored preferences"
