@@ -6,6 +6,11 @@ name: demucs-full-forward-export
 
 on:
   workflow_dispatch:
+    inputs:
+      probe_length:
+        description: "samples for the memory probe (blank = the 352,800 segment)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,7 +51,8 @@ jobs:
         if: success()
         run: |
           if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph, nothing to measure"; exit 0; fi
-          python demucs_export/onnx_full_graph.py memprobe /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx | tee /tmp/memprobe.log
+          LEN="${{ github.event.inputs.probe_length }}"
+          python demucs_export/onnx_full_graph.py memprobe /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx ${LEN:-} | tee /tmp/memprobe.log
           n=$(grep '^PROBELEN' /tmp/memprobe.log | awk '{print $2}')
           mkdir -p ci-results-demucs
           : > ci-results-demucs/memprobe.txt
