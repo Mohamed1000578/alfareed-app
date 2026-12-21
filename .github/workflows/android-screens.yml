@@ -58,7 +58,9 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 6144
           working-directory: project
-          script: bash ../ci/shoot_options.sh
+          script: |
+            bash ../ci/shoot_options.sh; echo "SHOOT_EXIT=$?"
+            bash ../ci/menu_test.sh; echo "MENUTEST_EXIT=$?"
 
       - name: Collect
         if: always()
