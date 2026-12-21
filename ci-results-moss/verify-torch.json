@@ -23,13 +23,39 @@
     961
    ],
    "torch_vs_dynamic": {
-    "max_abs": 4.887580871582031e-05,
-    "mean_abs": 1.7432610743701396e-06,
-    "max_rel": 6.072987953917338e-06,
-    "ref_max": 8.048066139221191,
+    "max_abs": 4.9114227294921875e-05,
+    "mean_abs": 1.385696959157516e-06,
+    "max_rel": 6.102610115970922e-06,
+    "ref_max": 8.04806900024414,
     "bitwise_equal": false
    },
-   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices"
+   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices",
+   "dynamic_noopt_shape": [
+    1,
+    100,
+    961
+   ],
+   "torch_vs_dynamic_noopt": {
+    "max_abs": 6.306171417236328e-05,
+    "mean_abs": 1.4567383808257303e-06,
+    "max_rel": 7.835632891622858e-06,
+    "ref_max": 8.04806900024414,
+    "bitwise_equal": false
+   },
+   "dynamic_opt_vs_noopt": {
+    "max_abs": 2.2530555725097656e-05,
+    "mean_abs": 6.132579770067108e-07,
+    "max_rel": 2.7994996568317034e-06,
+    "ref_max": 8.048065185546875,
+    "bitwise_equal": false
+   },
+   "torch_vs_dynamic_1thread": {
+    "max_abs": 4.9114227294921875e-05,
+    "mean_abs": 1.385696959157516e-06,
+    "max_rel": 6.102610115970922e-06,
+    "ref_max": 8.04806900024414,
+    "bitwise_equal": false
+   }
   },
   "T371": {
    "torch_shape": [
@@ -43,13 +69,39 @@
     961
    ],
    "torch_vs_dynamic": {
-    "max_abs": 0.000125885009765625,
-    "mean_abs": 4.551928854208848e-06,
-    "max_rel": 1.1237742878910511e-05,
-    "ref_max": 11.201983451843262,
+    "max_abs": 0.0001176595687866211,
+    "mean_abs": 4.365218047301228e-06,
+    "max_rel": 1.0503457648866878e-05,
+    "ref_max": 11.201984405517578,
     "bitwise_equal": false
    },
-   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices"
+   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices",
+   "dynamic_noopt_shape": [
+    1,
+    371,
+    961
+   ],
+   "torch_vs_dynamic_noopt": {
+    "max_abs": 0.00010657310485839844,
+    "mean_abs": 4.394934612525328e-06,
+    "max_rel": 9.513770150037477e-06,
+    "ref_max": 11.201984405517578,
+    "bitwise_equal": false
+   },
+   "dynamic_opt_vs_noopt": {
+    "max_abs": 3.078579902648926e-05,
+    "mean_abs": 6.145931618477265e-07,
+    "max_rel": 2.7482474641417823e-06,
+    "ref_max": 11.201974868774414,
+    "bitwise_equal": false
+   },
+   "torch_vs_dynamic_1thread": {
+    "max_abs": 0.0001176595687866211,
+    "mean_abs": 4.365218047301228e-06,
+    "max_rel": 1.0503457648866878e-05,
+    "ref_max": 11.201984405517578,
+    "bitwise_equal": false
+   }
   },
   "T1871": {
    "torch_shape": [
@@ -63,10 +115,10 @@
     961
    ],
    "torch_vs_dynamic": {
-    "max_abs": 0.0014237165451049805,
-    "mean_abs": 4.2630998053012574e-05,
-    "max_rel": 0.0001369763404711353,
-    "ref_max": 10.39388656616211,
+    "max_abs": 0.0014923810958862305,
+    "mean_abs": 4.260459640942024e-05,
+    "max_rel": 0.000143582531776022,
+    "ref_max": 10.393890380859375,
     "bitwise_equal": false
    },
    "static_shape": [
@@ -75,10 +127,10 @@
     961
    ],
    "torch_vs_static": {
-    "max_abs": 6.580352783203125e-05,
-    "mean_abs": 1.4641122195901379e-06,
-    "max_rel": 6.330983834887942e-06,
-    "ref_max": 10.39388656616211,
+    "max_abs": 4.458427429199219e-05,
+    "mean_abs": 8.922127771893064e-07,
+    "max_rel": 4.289469357315459e-06,
+    "ref_max": 10.393890380859375,
     "bitwise_equal": false
    },
    "dynamic_vs_static": {
@@ -86,6 +138,32 @@
     "mean_abs": 4.263995799633314e-05,
     "max_rel": 0.000139846700581298,
     "ref_max": 10.393658638000488,
+    "bitwise_equal": false
+   },
+   "dynamic_noopt_shape": [
+    1,
+    1871,
+    961
+   ],
+   "torch_vs_dynamic_noopt": {
+    "max_abs": 0.0014705657958984375,
+    "mean_abs": 4.261798066569322e-05,
+    "max_rel": 0.0001414836737749826,
+    "ref_max": 10.393890380859375,
+    "bitwise_equal": false
+   },
+   "dynamic_opt_vs_noopt": {
+    "max_abs": 5.841255187988281e-05,
+    "mean_abs": 6.208609011096709e-07,
+    "max_rel": 5.620018312542936e-06,
+    "ref_max": 10.393658638000488,
+    "bitwise_equal": false
+   },
+   "torch_vs_dynamic_1thread": {
+    "max_abs": 0.0014923810958862305,
+    "mean_abs": 4.260459640942024e-05,
+    "max_rel": 0.000143582531776022,
+    "ref_max": 10.393890380859375,
     "bitwise_equal": false
    }
   }
