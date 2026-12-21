@@ -221,6 +221,9 @@ jobs:
             echo "== RELEASE NAMES =="
             if [ -s /tmp/names-verdict.txt ]; then cat /tmp/names-verdict.txt; else echo "name check did not complete"; fi
             echo
+            echo "== TRACKS =="
+            grep -rh "TRACKS" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "TRACKS line not found"
+            echo
             echo "== CONVERT =="
             grep -rh "CONVERT" ci-results project/app/build/test-results 2>/dev/null | head -20 || echo "CONVERT line not found"
             echo
