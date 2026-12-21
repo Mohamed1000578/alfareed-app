@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Settings probe: photograph the settings screen, switch the language, and exercise the save folder.
+# Settings probe: photograph the settings screen, exercise cancel, switch the language, and pick a
+# save folder.
 #
 # Runs inside the emulator action. Every step writes a picture plus a .txt holding the focused
 # window, the process id, every text on the glass and every checkable row with its own label, so a
@@ -29,7 +30,7 @@ shot() {
 }
 
 dump_ui() {
-  adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+  adb shell rm -f /data/local/tmp/ui.xml >/dev/null 2>&1
   adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
   adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
 }
@@ -39,22 +40,26 @@ record() {
   {
     echo "FOCUS: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -s ' ')"
     echo "PID: $(adb shell pidof $PKG 2>/dev/null || echo none)"
-    python3 - <<'PY'
+    python3 /tmp/ui_report.py
+    echo "FATAL:"
+    adb logcat -d -b crash -t 40 2>/dev/null | grep -aA20 'FATAL EXCEPTION' | head -25
+  } > "$OUT/$1.txt"
+  sed 's/^/  /' "$OUT/$1.txt" | head -12
+}
+
+cat > /tmp/ui_report.py <<'PYEOF'
 import re, xml.etree.ElementTree as ET
 try:
-    tree = ET.parse('/tmp/ui.xml')
+    root = ET.parse('/tmp/ui.xml').getroot()
 except Exception:
     print('TEXTS: (no ui dump)')
     raise SystemExit(0)
-root = tree.getroot()
-parent = {c: p for p in root.iter() for c in p}
 
 def cy(n):
     m = re.findall(r'-?\d+', n.get('bounds') or '')
     return (int(m[1]) + int(m[3])) // 2 if len(m) == 4 else None
 
 def label_of(n):
-    # the closest text node in the same row as this checkable node
     best, bestd = '', 10 ** 6
     for t in root.iter('node'):
         s = (t.get('text') or t.get('content-desc') or '').strip()
@@ -76,32 +81,29 @@ print('CHECKED:')
 for n in root.iter('node'):
     if n.get('checkable') == 'true':
         print('  ROW "%s" checked=%s' % (label_of(n), n.get('checked')))
-PY
-    echo "FATAL:"
-    adb logcat -d -b crash -t 40 2>/dev/null | grep -aA20 'FATAL EXCEPTION' | head -25
-  } > "$OUT/$1.txt"
-  sed 's/^/  /' "$OUT/$1.txt" | head -10
-}
+PYEOF
 
-tap_any() { # $@ = candidate labels; taps the clickable ancestor of the first match
-  dump_ui
-  read -r x y hit <<< "$(python3 - "$@" <<'PY'
+cat > /tmp/ui_tap.py <<'PYEOF'
 import re, sys, xml.etree.ElementTree as ET
-wants = sys.argv[1:]
+mode = sys.argv[1]          # "exact" or "contains"
+wants = sys.argv[2:]
 try:
     root = ET.parse('/tmp/ui.xml').getroot()
 except Exception:
     sys.exit(0)
 parent = {c: p for p in root.iter() for c in p}
+
 def centre(n):
     m = re.findall(r'-?\d+', n.get('bounds') or '')
     if len(m) != 4:
         return None
     return (int(m[0]) + int(m[2])) // 2, (int(m[1]) + int(m[3])) // 2
+
 for n in root.iter('node'):
     for key in ('text', 'content-desc'):
         v = (n.get(key) or '').strip()
-        if v in wants:
+        hit = (v in wants) if mode == 'exact' else any(w in v for w in wants)
+        if hit:
             target = n
             p = parent.get(n)
             while p is not None:
@@ -113,12 +115,22 @@ for n in root.iter('node'):
             if c:
                 print(c[0], c[1], v)
                 sys.exit(0)
-PY
-)"
-  if [ -z "${x:-}" ]; then
-    echo "  NOTFOUND: $*"
-    return 1
-  fi
+PYEOF
+
+tap_any() { # exact labels
+  dump_ui
+  read -r x y hit <<< "$(python3 /tmp/ui_tap.py exact "$@")"
+  if [ -z "${x:-}" ]; then echo "  NOTFOUND: $*"; return 1; fi
+  echo "  TAP \"$hit\" at $x $y"
+  adb shell input tap "$x" "$y"
+  sleep 3
+  return 0
+}
+
+tap_contains() { # substrings
+  dump_ui
+  read -r x y hit <<< "$(python3 /tmp/ui_tap.py contains "$@")"
+  if [ -z "${x:-}" ]; then echo "  NOTFOUND (contains): $*"; return 1; fi
   echo "  TAP \"$hit\" at $x $y"
   adb shell input tap "$x" "$y"
   sleep 3
@@ -162,10 +174,48 @@ record A1_settings_ar_top
 scroll_down
 shot A2_settings_ar_bottom
 record A2_settings_ar_bottom
+if grep -q 'حفظ الإعدادات' "$OUT/A2_settings_ar_bottom.txt"; then echo "  SAVE BUTTON VISIBLE"; else echo "  SAVE BUTTON NOT VISIBLE"; fi
+if grep -q 'إلغاء' "$OUT/A2_settings_ar_bottom.txt"; then echo "  CANCEL BUTTON VISIBLE"; else echo "  CANCEL BUTTON NOT VISIBLE"; fi
+
+echo "== phase E: change the format, press cancel, check nothing was kept"
+start_app || true
+open_settings || true
 scroll_top
+if tap_contains "اختر صيغة الحفظ: WAV"; then
+  shot E1_format_list
+  record E1_format_list
+  if tap_contains "FLAC"; then
+    shot E2_format_changed
+    record E2_format_changed
+  else
+    echo "  NO FLAC ITEM"
+  fi
+else
+  echo "  FORMAT COMBO NOT FOUND"
+fi
+scroll_down
+if tap_any "إلغاء" "Cancel"; then
+  shot E3_after_cancel
+  record E3_after_cancel
+else
+  echo "  NO CANCEL BUTTON"
+fi
+sleep 2
+open_settings || true
+scroll_top
+shot E4_reopened_after_cancel
+record E4_reopened_after_cancel
+if grep -q 'FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
+  echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
+else
+  echo "  CANCEL DISCARDED THE CHANGE"
+fi
 
 echo "== phase B: switch the language to English"
-if tap_any "اللغة: العربية" "العربية"; then
+start_app || true
+open_settings || true
+scroll_top
+if tap_contains "اللغة: العربية" "العربية"; then
   shot B1_language_list
   record B1_language_list
   if tap_any "English"; then
@@ -225,7 +275,13 @@ if tap_any "اختر مجلد الحفظ" "Choose the save folder"; then
   fi
   shot D4_back_in_app
   record D4_back_in_app
+  if grep -q 'اضغط للتغيير' "$OUT/D4_back_in_app.txt"; then
+    echo "  FOLDER LABEL UPDATED"
+  else
+    echo "  FOLDER LABEL NOT UPDATED"
+  fi
   scroll_top
+  scroll_down
   if tap_any "حفظ الإعدادات" "Save the settings" "Save settings"; then
     sleep 2
     shot D5_after_save
