@@ -157,9 +157,10 @@ jobs:
           arch: x86_64
           profile: pixel_5
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          # 6 GB: the tracks graph needs more than the 2 GB a default pixel_5 AVD has
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 6144
           working-directory: project
-          script: ./gradlew --no-daemon -PalfareedX86 connectedDebugAndroidTest --info
+          script: bash ../ci/run_device_tests.sh
 
       - name: Fail the job if the JVM tests failed
         if: always()
@@ -220,6 +221,9 @@ jobs:
             echo
             echo "== RELEASE NAMES =="
             if [ -s /tmp/names-verdict.txt ]; then cat /tmp/names-verdict.txt; else echo "name check did not complete"; fi
+            echo
+            echo "== RSS =="
+            cat ci-results/rss.txt 2>/dev/null | tail -40 || echo "no rss samples"
             echo
             echo "== TRACKS =="
             grep -rh "TRACKS" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "TRACKS line not found"
