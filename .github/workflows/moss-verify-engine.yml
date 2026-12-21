@@ -1,0 +1,93 @@
+name: MossFormer2 torch check and long-clip engine run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  torch-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "numpy<2" onnxruntime==1.19.2 soundfile huggingface_hub \
+            yamlargparse librosa einops rotary-embedding-torch torchinfo
+
+      - name: Torch vs dynamic vs static
+        run: python moss_export/verify_torch_vs_onnx.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-moss
+          git commit -m "ci: mossformer2 torch check $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done
+
+  engine-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "numpy<2" soundfile huggingface_hub yamlargparse librosa \
+            einops rotary-embedding-torch torchinfo pydub
+
+      - name: Run the pack engine on 21 s and 40 s
+        run: python engine_long/run_engine_long.py
+
+      - name: Fingerprints
+        if: always()
+        run: |
+          ls -l /tmp/in_*.wav /tmp/out_*.wav 2>/dev/null || true
+          sha256sum /tmp/in_*.wav /tmp/out_*.wav 2>/dev/null || true
+
+      - name: Upload audio to Hugging Face
+        id: upload
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: engine-long
+          HF_FILES: /tmp/in_21.wav,/tmp/out_21.wav,/tmp/in_40.wav,/tmp/out_40.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-engine
+          git commit -m "ci: engine long clips $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done
