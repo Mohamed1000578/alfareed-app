@@ -1,0 +1,62 @@
+name: verify-20s-ort
+
+# The 20 s graph against the saved torch reference, in a process that holds nothing else.
+# The session options are the experiment: the default arena is the first suspect.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnxruntime==1.19.2 onnx==1.16.2 numpy
+
+      - name: Fetch the graph, the reference and the mixture
+        run: |
+          curl -sSL -o model_20s.onnx "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/model_20s.onnx"
+          curl -sSL -o windows_ref.npy "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/windows_ref.npy"
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          ls -l model_20s.onnx windows_ref.npy mix.wav
+          sha256sum model_20s.onnx windows_ref.npy
+
+      - name: Default session (arena on)
+        run: |
+          free -m | head -2
+          python onnx-export/ort_verify.py --tag ARENA_ON --onnx model_20s.onnx --ref windows_ref.npy --audio mix.wav --arena on --mem-pattern on || echo "ARENA_ON FAILED exit $?"
+          free -m | head -2
+
+      - name: Arena off
+        run: |
+          python onnx-export/ort_verify.py --tag ARENA_OFF --onnx model_20s.onnx --ref windows_ref.npy --audio mix.wav --arena off --mem-pattern off || echo "ARENA_OFF FAILED exit $?"
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-verify20
+          echo "see the step logs" > ci-results-verify20/verify20.txt
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-verify20
+          git commit -m "ci: 20 s verify $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true

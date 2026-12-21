@@ -144,8 +144,11 @@ def build_onnx_forward(model):
             out_re = torch.cat([torch.zeros_like(out_re[:, :, :1, :]), out_re[:, :, 1:, :]], dim=2)
             out_im = torch.cat([torch.zeros_like(out_im[:, :, :1, :]), out_im[:, :, 1:, :]], dim=2)
 
-        out_re = out_re.reshape(b * n * s, K, nf)
-        out_im = out_im.reshape(b * n * s, K, nf)
+        # the (K*s) axis is laid out as k*s + channel, so it splits into (K, s) and has to be
+        # transposed before the inverse STFT; reshaping it straight into (s, K) mixed the two
+        # channels' frequency bins and left the right channel 60x to 1800x too quiet.
+        out_re = out_re.reshape(b * n, K, s, nf).permute(0, 2, 1, 3).reshape(b * n * s, K, nf)
+        out_im = out_im.reshape(b * n, K, s, nf).permute(0, 2, 1, 3).reshape(b * n * s, K, nf)
 
         ic = Ic.to(out_re.dtype)
         is_ = Is.to(out_im.dtype)

@@ -97,8 +97,22 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO: alklaf-audio/alfareed-separation-onnx
           HF_PREFIX: ""
-          HF_FILES: model_20s.onnx model_20s_mm.onnx windows_ref.npy
+          HF_FILES: model_20s.onnx,model_20s_mm.onnx,windows_ref.npy
         run: python tools/hf_upload_files.py
+
+      - name: The raw graph against the torch reference, default session
+        if: always()
+        run: |
+          free -m | head -2
+          python onnx-export/ort_verify.py --tag ARENA_ON --onnx model_20s.onnx \
+            --ref windows_ref.npy --audio mix.wav --arena on --mem-pattern on || echo "ARENA_ON FAILED exit $?"
+          free -m | head -2
+
+      - name: The raw graph against the torch reference, arena off
+        if: always()
+        run: |
+          python onnx-export/ort_verify.py --tag ARENA_OFF --onnx model_20s.onnx \
+            --ref windows_ref.npy --audio mix.wav --arena off --mem-pattern off || echo "ARENA_OFF FAILED exit $?"
 
       - name: Commit the report
         if: always()
