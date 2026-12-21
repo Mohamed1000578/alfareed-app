@@ -1,0 +1,84 @@
+name: sep-graph-matrix
+
+# Every separation graph the app has shipped or could ship, on the same real mixture, through
+# desktop onnxruntime, at its own baked length with a 20 % overlap. Per-chunk and per-channel
+# rms make it obvious which graphs produce real vocals and which produce silence.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnxruntime==1.19.2 onnx==1.16.2 numpy huggingface_hub
+
+      - name: Fetch the mixture and every graph
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          sha256sum mix.wav
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+          for f in model.onnx model_5s.onnx model_5s_int8.onnx model_int8.onnx; do
+            curl -sSL -o "$f" "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/$f"
+            printf "%s %s " "$f" "$(stat -c%s "$f")"; sha256sum "$f" | cut -d' ' -f1
+          done
+
+      - name: model_5s_int8 (what the app ships) - the requested reference
+        run: |
+          mkdir -p sep_ref
+          python onnx-export/sep_ort_ref.py --tag INT8_5S \
+            --onnx model_5s_int8.onnx --input mix.wav --output sep_ref/sep_ref_5s_ort.wav \
+            --chunk 220500 --overlap 44077
+
+      - name: model_5s fp32
+        run: |
+          python onnx-export/sep_ort_ref.py --tag FP32_5S \
+            --onnx model_5s.onnx --input mix.wav --output sep_ref_5s_ort_fp32.wav \
+            --chunk 220500 --overlap 44077
+
+      - name: model fp32 (2 s)
+        run: python onnx-export/sep_ort_ref.py --tag FP32_2S --onnx model.onnx --input mix.wav --output /tmp/fp32_2s.wav --chunk 0 --overlap -1
+
+      - name: model_int8 (2 s)
+        run: python onnx-export/sep_ort_ref.py --tag INT8_2S --onnx model_int8.onnx --input mix.wav --output /tmp/int8_2s.wav --chunk 0 --overlap -1
+
+      - name: Upload the references
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: sep_ref/
+          HF_FILES: sep_ref/sep_ref_5s_ort.wav,sep_ref_5s_ort_fp32.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-matrix
+          { sha256sum sep_ref/sep_ref_5s_ort.wav sep_ref_5s_ort_fp32.wav 2>/dev/null || true; } > ci-results-matrix/matrix.txt
+          ls -l sep_ref/sep_ref_5s_ort.wav sep_ref_5s_ort_fp32.wav >> ci-results-matrix/matrix.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-matrix
+          git commit -m "ci: separation graph matrix $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
