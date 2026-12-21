@@ -100,6 +100,31 @@ def istft_real(spec, length, hop=HOP, n_fft=NFFT, win=WIN):
     return out[..., :length]
 
 
+def stft_real(x, hop=HOP, n_fft=NFFT, win=WIN):
+    """torch.stft(center=True, normalized=True) out of plain ops: [B,C,L] -> [B,C,F,T,2].
+
+    onnxruntime on Android runs onnx::STFT with its own implementation, which is exactly the
+    kind of difference that cannot be caught on the desktop, so the analysis is built here
+    from framing, a radix-2 FFT and a window, the same ops the synthesis already uses.
+    """
+    b, c, length = x.shape
+    half = n_fft // 2
+    xp = F.pad(x, (half, half), mode="reflect")
+    lead = b * c
+    n_blocks = xp.shape[-1] // hop
+    blocks = xp.reshape(lead, n_blocks, hop)
+    n_frames = n_blocks - (n_fft // hop - 1)
+    parts = [blocks[:, i:i + n_frames, :] for i in range(n_fft // hop)]
+    frames = torch.stack(parts, dim=2).reshape(lead, n_frames, n_fft)
+    frames = frames * win
+    re, im = fft(frames, torch.zeros_like(frames))
+    re = re[..., :half + 1] / (n_fft ** 0.5)
+    im = im[..., :half + 1] / (n_fft ** 0.5)
+    out = torch.stack([re, im], dim=-1)                  # [lead, T, F, 2]
+    out = out.reshape(b, c, n_frames, half + 1, 2).permute(0, 1, 3, 2, 4)
+    return out
+
+
 class Full(torch.nn.Module):
     """HTDemucs.forward with real tensors throughout: waveform in, waveforms out."""
 
@@ -115,9 +140,7 @@ class Full(torch.nn.Module):
         pad = HOP // 2 * 3
 
         x = F.pad(mix, (pad, pad + le * HOP - length), mode="reflect")
-        z = torch.stft(x.reshape(-1, x.shape[-1]), NFFT, HOP, window=WIN, win_length=NFFT,
-                       normalized=True, center=True, return_complex=False, pad_mode="reflect")
-        z = z.reshape(b, c, z.shape[-3], z.shape[-2], 2)
+        z = stft_real(x)
         z = z[..., :-1, :, :]
         z = z[..., 2:2 + le, :]
         mag = z.permute(0, 1, 4, 2, 3).reshape(b, c * 2, z.shape[-3], le)
@@ -255,9 +278,7 @@ def selftest(ckpt):
     le = int(math.ceil(length / HOP))
     pad = HOP // 2 * 3
     x = F.pad(mix, (pad, pad + le * HOP - length), mode="reflect")
-    z = torch.stft(x.reshape(-1, x.shape[-1]), NFFT, HOP, window=WIN, win_length=NFFT,
-                   normalized=True, center=True, return_complex=False, pad_mode="reflect")
-    z = z.reshape(b, c, z.shape[-3], z.shape[-2], 2)
+    z = stft_real(x)
     z = z[..., :-1, :, :]
     z = z[..., 2:2 + le, :]
     mag = z.permute(0, 1, 4, 2, 3).reshape(b, c * 2, z.shape[-3], le)
@@ -305,6 +326,7 @@ def export(ckpt, out):
     import onnxruntime as ort
     so = ort.SessionOptions()
     so.intra_op_num_threads = 1
+    print("ORT %s" % ort.__version__, flush=True)
     sess = ort.InferenceSession(out, so, providers=["CPUExecutionProvider"])
     yo = sess.run(None, {"mix": mix.numpy()})[0]
     a = y_ref.numpy().astype(np.float64)
@@ -325,7 +347,12 @@ def export(ckpt, out):
         per_source.append({"source": name, "maxdiff": float(di.max()), "snr_db": float(s)})
         print("  %-8s maxdiff=%.3e snr=%.2f dB" % (name, float(di.max()), s), flush=True)
 
+    import onnx
+    from collections import Counter
+    ops = Counter(n.op_type for n in onnx.load(out, load_external_data=False).graph.node)
+    print("OPS " + " ".join("%s=%d" % kv for kv in sorted(ops.items())), flush=True)
     report = {
+        "ort_version": ort.__version__, "ops": dict(ops),
         "checkpoint_bytes": os.path.getsize(ckpt), "checkpoint_sha256": ck_sha,
         "checkpoint_matches_windows": ck_sha == CKPT_SHA_EXPECTED,
         "segment_seconds": SEGMENT_SECONDS, "segment_samples": length, "samplerate": sr,
