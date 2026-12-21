@@ -51,6 +51,12 @@ jobs:
           python demucs_export/onnx_full_graph.py selftest /tmp/htdemucs_6s.th
           python demucs_export/onnx_full_graph.py export /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
 
+      - name: Export the two halves and verify the pair through onnxruntime
+        if: success()
+        run: |
+          if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph"; exit 0; fi
+          python demucs_export/onnx_full_graph.py split /tmp/htdemucs_6s.th
+
       - name: Measure the peak memory of one call, per part of the graph
         if: success()
         run: |
@@ -98,6 +104,29 @@ jobs:
             echo "not uploading: onnxruntime SNR $snr dB is below the 55 dB gate"
             exit 0
           fi
+          python tools/hf_upload_files.py
+
+      - name: Upload the two halves when the pair clears the gate
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_net.onnx,/tmp/htdemucs_6s_synth.onnx
+        run: |
+          if [ ! -f ci-results-demucs/split.txt ]; then echo "no split report"; exit 0; fi
+          snr=$(python3 -c "import json;d=json.load(open('ci-results-demucs/split.txt'));print('%.3f' % d['verify']['snr_db'])")
+          ok=$(python3 -c "import json;d=json.load(open('ci-results-demucs/split.txt'));print('yes' if d['verify']['snr_db'] >= 55 else 'no')")
+          echo "split_snr_db=$snr"
+          if [ "$ok" != "yes" ]; then
+            echo "not uploading: the pair SNR $snr dB is below the 55 dB gate"
+            exit 0
+          fi
+          for f in /tmp/htdemucs_6s_net.onnx /tmp/htdemucs_6s_synth.onnx; do
+            s=$(stat -c%s "$f")
+            echo "$f $s bytes"
+            if [ "$s" -gt 209715200 ]; then echo "not uploading $f: over the 200 MB budget"; exit 0; fi
+          done
           python tools/hf_upload_files.py
 
       - name: Commit the report
