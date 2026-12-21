@@ -409,13 +409,18 @@ def memprobe(ckpt, full_path, length=None):
     sr = int(m.samplerate)
     n = length or int(round(SEGMENT_SECONDS * sr))
     mix = F.pad(reference_clip(sr, 1.5), (0, n - int(round(1.5 * sr))))
-    paths = {"full": full_path}
-    for stop, path in (("net", "/tmp/probe_net.onnx"), ("encoder", "/tmp/probe_enc.onnx")):
+    paths = {}
+    jobs = [("net", "/tmp/probe_net.onnx"), ("encoder", "/tmp/probe_enc.onnx")]
+    if length is None:
+        paths["full"] = full_path
+    else:
+        jobs.insert(0, (None, "/tmp/probe_full.onnx"))
+    for stop, path in jobs:
         mod = Full(m, n, stop=stop).eval()
         torch.onnx.export(mod, (mix,), path, input_names=["mix"], output_names=["out"],
                           opset_version=17, do_constant_folding=True, dynamo=False)
-        print("PROBEEXPORT %s bytes=%d" % (stop, os.path.getsize(path)), flush=True)
-        paths[stop] = path
+        print("PROBEEXPORT %s bytes=%d" % (stop or "full", os.path.getsize(path)), flush=True)
+        paths[stop or "full"] = path
     open("/tmp/probe_run.py", "w").write(PROBE_RUNNER)
     print("PROBELEN %d" % n, flush=True)
     for name, path in paths.items():
@@ -429,6 +434,7 @@ if __name__ == "__main__":
     if mode == "selftest":
         selftest(ck)
     elif mode == "memprobe":
-        memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
+        memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx",
+                 length=int(sys.argv[4]) if len(sys.argv) > 4 else None)
     else:
         export(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
