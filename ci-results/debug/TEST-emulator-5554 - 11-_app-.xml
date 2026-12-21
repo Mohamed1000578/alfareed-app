@@ -1,23 +1,34 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="11" failures="1" errors="0" skipped="0" time="155.168" timestamp="2026-12-21T10:30:05" hostname="localhost">
+<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="20" failures="1" errors="0" skipped="0" time="344.615" timestamp="2026-12-21T10:53:39" hostname="localhost">
   <properties>
     <property name="device" value="emulator-5554 - 11" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.191" />
-  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="1.946" />
-  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.572" />
-  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.185" />
-  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.281" />
-  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.555" />
-  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.518" />
-  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.032" />
+  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.268" />
+  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="1.663" />
+  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.606" />
+  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.154" />
+  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.286" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.276" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.033" />
+  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.031" />
   <testcase name="theLogIsWrittenInTheReferenceFormat" classname="com.alfareed.app.LogAndroidTest" time="0.002" />
-  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="27.894" />
-  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="110.708">
-    <failure></failure>
+  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="25.277" />
+  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="51.417" />
+  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="132.444">
+    <failure>java.lang.AssertionError: the Android vocals must match Windows: -0.014656848253884368 dB corr=-1.721601260655542E-5
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:178)
+</failure>
   </testcase>
-  <system-err>Test run failed to complete. Instrumentation run failed due to Process crashed.
-</system-err>
+  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.032" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.071" />
+  <testcase name="theSixStemsAddBackUpToTheMixture" classname="com.alfareed.app.TracksAndroidTest" time="8.841" />
+  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="53.24" />
+  <testcase name="theTenSecondClipReconstructsAndKeepsStems" classname="com.alfareed.app.TracksAndroidTest" time="20.023" />
+  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="19.017" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="4.992" />
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="23.98" />
 </testsuite>
