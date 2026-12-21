@@ -1,0 +1,83 @@
+name: torch-chunk-compare
+
+# Is a quiet separation the graph's fault or the audio's? The model's own forward, on the same
+# two files, at 20 s and at 5 s chunking. Nothing here uses onnxruntime, so nothing can OOM.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install huggingface_hub numpy
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+
+      - name: Fetch the installer and extract the checkpoint
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe "models/vocal_extraction/bs_roformer_leap_voc.ckpt" || true
+          if [ ! -f bs_roformer_leap_voc.ckpt ]; then 7z l alfareed.exe | head -20; exit 1; fi
+          cp onnx-export/conf/bs_leap_voc_conf.yaml .
+          sha256sum bs_roformer_leap_voc.ckpt
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+
+      - name: Fetch the two mixtures
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          curl -sSL -o ab_original.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/ab-test/original.wav"
+          sha256sum mix.wav ab_original.wav
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+
+      - name: sep_ref mix, 20 s chunk (the current reference)
+        run: python onnx-export/make_windows_reference.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --input mix.wav --output /tmp/mix_20s.wav --chunk 881559 --overlap 44077
+
+      - name: sep_ref mix, 5 s chunk (what the app does)
+        run: python onnx-export/make_windows_reference.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --input mix.wav --output sep_ref/torch_5s_chunks.wav --chunk 220500 --overlap 44077
+
+      - name: ab-test original, 5 s chunk (known to carry vocals)
+        run: python onnx-export/make_windows_reference.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --input ab_original.wav --output /tmp/ab_5s.wav --chunk 220500 --overlap 44077
+
+      - name: Upload the 5 s torch output
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: sep_ref/
+          HF_FILES: sep_ref/torch_5s_chunks.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-torch5
+          sha256sum sep_ref/torch_5s_chunks.wav > ci-results-torch5/torch5.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-torch5
+          git commit -m "ci: torch chunk comparison $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
