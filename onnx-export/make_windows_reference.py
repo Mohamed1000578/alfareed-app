@@ -88,7 +88,11 @@ def main():
             out = model(torch.from_numpy(seg))
         if isinstance(out, (list, tuple)):
             out = out[0]
-        out = out.numpy()[0]
+        out = out.numpy()
+        if out.ndim == 4:      # (batch, stems, channels, samples)
+            out = out[0, 0]
+        elif out.ndim == 3:
+            out = out[0]
         end = min(pos + a.chunk, total)
         acc[0, :, pos:end] += out[:, :end - pos]
         cnt[pos:end] += 1
