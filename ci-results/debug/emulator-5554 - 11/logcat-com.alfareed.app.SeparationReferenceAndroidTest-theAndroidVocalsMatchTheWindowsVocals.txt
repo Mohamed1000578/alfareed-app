@@ -1,665 +1,301 @@
-12-21 20:54:18.524  5831  5856 I TestRunner: started: theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest)
-12-21 20:54:18.880  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 219(67KB) AllocSpace objects, 2(8272KB) LOS objects, 49% free, 3529KB/7059KB, paused 14us total 5.121ms
-12-21 20:54:19.278  5831  5856 I SeparationRefTest: SEPREF feed interleaved_samples=1058400 frames=529200 bits=16 file=sep_ref_mix.wav
-12-21 20:54:19.280  5831  5862 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/2116844
-12-21 20:54:19.285  5831  5862 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/2116844
-12-21 20:54:19.291   431   484 D MediaBufferGroup: creating MemoryDealer
-12-21 20:54:19.292  5831  6428 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 20:54:19.292   443  1011 V C2Store : in init
-12-21 20:54:19.292   443  1011 V C2Store : loading dll
-12-21 20:54:19.293  5831  6428 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 20:54:19.293  5831  6428 D CCodecConfig: read media type: audio/raw
-12-21 20:54:19.294  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 20:54:19.294  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 20:54:19.294  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 20:54:19.295  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 20:54:19.295  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 20:54:19.295  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 20:54:19.295  5831  6428 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 20:54:19.296  5831  6428 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 20:54:19.296  5831  6428 D CCodecConfig: c2 config diff is Dict {
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 20:54:19.296  5831  6428 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 20:54:19.296  5831  6428 D CCodecConfig: }
-12-21 20:54:19.297  5831  6428 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 20:54:19.297  5831  6428 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 20:54:19.297  5831  6428 D CCodecConfig: no c2 equivalents for track-id
-12-21 20:54:19.297  5831  6428 D CCodecConfig: no c2 equivalents for durationUs
-12-21 20:54:19.297  5831  6428 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 20:54:19.297  5831  6428 D CCodecConfig: no c2 equivalents for flags
-12-21 20:54:19.297  5831  6428 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 20:54:19.297  5831  6428 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t channel-count = 2
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t max-input-size = 65536
-12-21 20:54:19.297  5831  6428 D CCodec  :   string mime = "audio/raw"
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t pcm-encoding = 2
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t sample-rate = 44100
-12-21 20:54:19.297  5831  6428 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t channel-count = 2
-12-21 20:54:19.297  5831  6428 D CCodec  :   string mime = "audio/raw"
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t pcm-encoding = 2
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t sample-rate = 44100
-12-21 20:54:19.297  5831  6428 D CCodec  :   int32_t channel-mask = 0
-12-21 20:54:19.297  5831  6428 D CCodec  : }
-12-21 20:54:19.298  5831  6428 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 20:54:19.298  5831  6428 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 20:54:19.299  5831  6428 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.299  5831  6428 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.299  5831  6428 D CCodecBufferChannel: [c2.android.raw.decoder#283] Created input block pool with allocatorID 16 => poolID 30 - OK (0)
-12-21 20:54:19.299   443  1011 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.299   443  1011 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.299  5831  5872 D BufferPoolAccessor2.0: bufferpool2 0x76221e0d0f38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-21 20:54:19.299  5831  5872 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x76221e0d0f38 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
-12-21 20:54:19.299  5831  6428 I CCodecBufferChannel: [c2.android.raw.decoder#283] Created output block pool with allocatorID 16 => poolID 39 - OK
-12-21 20:54:19.299  5831  6428 D CCodecBufferChannel: [c2.android.raw.decoder#283] Configured output block pool ids 39 => OK
-12-21 20:54:19.314   443  6429 D SimpleC2Component: Using output block pool with poolID 39 => got 39 - 0
-12-21 20:54:19.318  5831  6428 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.318   443  1011 E FMQ     : grantorIdx must be less than 3
-12-21 20:54:19.611  5831  6428 D CCodecBufferChannel: [c2.android.raw.decoder#283] MediaCodec discarded an unknown buffer
-12-21 20:54:19.611  5831  6428 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 20:54:19.611  5831  6428 D CCodecBufferChannel: [c2.android.raw.decoder#283] MediaCodec discarded an unknown buffer
-12-21 20:54:19.613  5831  6428 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 20:54:19.614   443  1011 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ec82444be48 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 20:54:19.614   443  1011 V C2Store : in ~ComponentModule
-12-21 20:54:19.614   443  1011 V C2Store : unloading dll
-12-21 20:54:19.617  5831  5862 I SEPIN   : decoded frames=529200 rms=0.113737520238179 src_rate=44100 src_channels=2 samples=1058400
-12-21 20:54:20.958  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 382(129KB) AllocSpace objects, 8(400KB) LOS objects, 50% free, 18MB/37MB, paused 10us total 4.606ms
-12-21 20:54:22.933  5831  5862 I SEPREF  : plan frames=529200 chunk=176400 overlap=8820 chunks=4 padded=false
-12-21 20:54:23.091  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4690(271KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 16us total 8.132ms
-12-21 20:54:23.420  1384  6441 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:23.420  1384  6441 I Vision  : Checking for download completion for 241961 -- ocr
-12-21 20:54:24.299  5831  5871 D BufferPoolAccessor2.0: bufferpool2 0x76221e17ed28 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/130 (fetch/transfer)
-12-21 20:54:24.299  5831  5871 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-21 20:54:24.300   443   874 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-21 20:54:25.245  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 10us total 5.346ms
-12-21 20:54:25.299  5831  5871 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-21 20:54:27.399  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 5.038ms
-12-21 20:54:27.399  5831  5845 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 5.195ms
-12-21 20:54:27.419  5831  5849 W om.alfareed.ap: Suspending all threads took: 6.193ms
-12-21 20:54:29.564  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 15us total 10.261ms
-12-21 20:54:31.714  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 5.265ms
-12-21 20:54:33.444  1384  6459 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:33.444  1384  6459 I Vision  : Checking for download completion for 251985 -- ocr
-12-21 20:54:33.893  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 4.735ms
-12-21 20:54:36.047  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 4.660ms
-12-21 20:54:36.559  1436  2914 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
-12-21 20:54:36.559  1436  1436 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
-12-21 20:54:36.560  1436  1436 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
-12-21 20:54:36.560  1436  1436 I Dialer  : VvmTaskReceiver - task received
-12-21 20:54:36.560  1436  1436 I Dialer  : VvmTaskReceiver - TaskExecutor already running
-12-21 20:54:36.561  1436  1436 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
-12-21 20:54:36.561  1436  1436 I Dialer  : RetryPolicy - retry #3 for com.android.voicemail.impl.ActivationTask@7ab8b47 queued, executing in 5000
-12-21 20:54:36.561  1436  1436 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@7ab8b47 added
-12-21 20:54:36.561  1436  1436 I Dialer  : VvmTaskExecutor - minimal wait time:5000
-12-21 20:54:36.561  1436  1436 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
-12-21 20:54:38.198  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 5.013ms
-12-21 20:54:40.340  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 4.757ms
-12-21 20:54:41.599  1436  2914 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@7ab8b47
-12-21 20:54:41.600  1436  2914 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
-12-21 20:54:41.609  5991  6008 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 20:54:41.610  1436  2914 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
-12-21 20:54:41.610  1436  2914 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
-12-21 20:54:41.613  5991  6039 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 20:54:41.618  1045  1470 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 20:54:41.619  1045  1470 D SmsNumberUtils: destAddr is not formatted.
-12-21 20:54:41.619  1045  1470 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 20:54:42.511  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 14us total 5.933ms
-12-21 20:54:43.464  1384  6481 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:43.464  1384  6481 I Vision  : Checking for download completion for 262005 -- ocr
-12-21 20:54:44.698  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 8.418ms
-12-21 20:54:46.835  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 10us total 4.736ms
-12-21 20:54:48.967  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 9us total 4.760ms
-12-21 20:54:51.118  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 10us total 5.086ms
-12-21 20:54:52.891  5831  5862 I SEPRUN  : frames=176400 given=176400 in_rms=0.10818623412228821 in_peak=0.46881103515625 out_rms=0.0010991524692507458
-12-21 20:54:52.892  5831  5862 I SEPMEM  : chunk=0/3 native_mb=314 total_mb=58 used_mb=39 max_mb=576
-12-21 20:54:53.252  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4827(287KB) AllocSpace objects, 20(9232KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 9.979ms
-12-21 20:54:53.479  1384  6503 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:53.479  1384  6503 I Vision  : Checking for download completion for 272020 -- ocr
-12-21 20:54:55.415  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4666(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.664ms
-12-21 20:54:57.572  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.084ms
-12-21 20:54:59.724  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 4.960ms
-12-21 20:55:00.001   705   705 D KeyguardClockSwitch: Updating clock: 855
-12-21 20:55:01.885  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4710(288KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 9.401ms
-12-21 20:55:03.497  1384  6521 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:03.498  1384  6521 I Vision  : Checking for download completion for 282038 -- ocr
-12-21 20:55:04.036  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 14us total 5.614ms
-12-21 20:55:06.152  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.598ms
-12-21 20:55:08.300  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 184(51KB) AllocSpace objects, 1(20KB) LOS objects, 39% free, 36MB/60MB, paused 15us total 4.686ms
-12-21 20:55:10.446  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4563(253KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.451ms
-12-21 20:55:12.580  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 44us total 5.466ms
-12-21 20:55:13.504  1384  6543 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:13.504  1384  6543 I Vision  : Checking for download completion for 292045 -- ocr
-12-21 20:55:14.739  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 5.035ms
-12-21 20:55:16.896  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 11us total 5.171ms
-12-21 20:55:19.051  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 9.181ms
-12-21 20:55:21.199  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.216ms
-12-21 20:55:22.370  5831  5862 I SEPRUN  : frames=176400 given=176400 in_rms=0.11179008444111267 in_peak=0.47174072265625 out_rms=0.0031970480935211818
-12-21 20:55:22.690  1160  1160 I NearbyDiscovery: DiscoveryService destroyed [CONTEXT service_id=49 ]
-12-21 20:55:22.705  1160  2757 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
-12-21 20:55:22.713  1160  2757 I NearbyDiscovery: EventStreamLoggingManager: destroy, unbind service [CONTEXT service_id=49 ]
-12-21 20:55:22.716  1160  2579 D BluetoothHeadset: Proxy object disconnected
-12-21 20:55:22.717  1160  2757 D BluetoothA2dp: Unbinding service...
-12-21 20:55:22.720  1160  2757 I NearbyDiscovery: DiscoveryService destroy EventLoop [CONTEXT service_id=49 ]
-12-21 20:55:23.318  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4777(271KB) AllocSpace objects, 19(9212KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 5.494ms
-12-21 20:55:23.519  1384  6565 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:23.519  1384  6565 I Vision  : Checking for download completion for 302060 -- ocr
-12-21 20:55:25.170  5831  6427 I om.alfareed.ap: Starting a blocking GC NativeAlloc
-12-21 20:55:25.473  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 188(51KB) AllocSpace objects, 1(20KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.737ms
-12-21 20:55:27.636  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4597(269KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.592ms
-12-21 20:55:29.792  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.714ms
-12-21 20:55:31.932  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.723ms
-12-21 20:55:33.539  1384  6583 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:33.539  1384  6583 I Vision  : Checking for download completion for 312080 -- ocr
-12-21 20:55:34.065  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 49us total 4.633ms
-12-21 20:55:36.215  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.052ms
-12-21 20:55:38.365  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.731ms
-12-21 20:55:40.525  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.883ms
-12-21 20:55:41.664  1436  2914 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
-12-21 20:55:41.664  1436  1436 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
-12-21 20:55:41.665  1436  1436 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
-12-21 20:55:41.666  1436  1436 I Dialer  : VvmTaskReceiver - task received
-12-21 20:55:41.666  1436  1436 I Dialer  : VvmTaskReceiver - TaskExecutor already running
-12-21 20:55:41.666  1436  1436 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
-12-21 20:55:41.666  1436  1436 I Dialer  : RetryPolicy - retry #4 for com.android.voicemail.impl.ActivationTask@55dbee0 queued, executing in 5000
-12-21 20:55:41.666  1436  1436 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@55dbee0 added
-12-21 20:55:41.666  1436  1436 I Dialer  : VvmTaskExecutor - minimal wait time:5000
-12-21 20:55:41.666  1436  1436 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
-12-21 20:55:42.650  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 15us total 17.784ms
-12-21 20:55:42.650  5831  5845 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on ProfileSaver for 13.860ms
-12-21 20:55:43.558  1384  6608 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:43.558  1384  6608 I Vision  : Checking for download completion for 322099 -- ocr
-12-21 20:55:44.810  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 14us total 6.370ms
-12-21 20:55:46.703  1436  2914 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@55dbee0
-12-21 20:55:46.703  1436  2914 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
-12-21 20:55:46.711  5991  6039 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 20:55:46.711  1436  2914 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
-12-21 20:55:46.711  1436  2914 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
-12-21 20:55:46.714  5991  6039 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
-12-21 20:55:46.718  1045  3640 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 20:55:46.718  1045  3640 D SmsNumberUtils: destAddr is not formatted.
-12-21 20:55:46.718  1045  3640 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
-12-21 20:55:47.024  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 17us total 16.287ms
-12-21 20:55:49.187  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 210(66KB) AllocSpace objects, 2(40KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 5.153ms
-12-21 20:55:51.346  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4605(269KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 16us total 6.605ms
-12-21 20:55:51.956  5831  5862 I SEPRUN  : frames=176400 given=176400 in_rms=0.11663442057064304 in_peak=0.56365966796875 out_rms=9.553832245904715E-5
-12-21 20:55:53.520  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4819(287KB) AllocSpace objects, 20(9232KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 5.524ms
-12-21 20:55:53.543  5831  5849 W om.alfareed.ap: Suspending all threads took: 9.851ms
-12-21 20:55:53.575  1384  6630 I Vision  : Requesting optional module download of ocr.
-12-21 20:55:53.576  1384  6630 I Vision  : Checking for download completion for 332116 -- ocr
-12-21 20:55:55.684  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 365(112KB) AllocSpace objects, 8(160KB) LOS objects, 39% free, 36MB/60MB, paused 14us total 6.751ms
-12-21 20:55:57.838  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4653(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.398ms
-12-21 20:55:59.986  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 158(35KB) AllocSpace objects, 0(0B) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.807ms
-12-21 20:56:00.003   705   705 D KeyguardClockSwitch: Updating clock: 856
-12-21 20:56:02.191  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4611(301KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 203us total 12.491ms
-12-21 20:56:03.578  1384  6630 I Vision  : Requesting optional module download of ocr.
-12-21 20:56:03.578  1384  6630 I Vision  : Checking for download completion for 342119 -- ocr
-12-21 20:56:04.349  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.697ms
-12-21 20:56:06.512  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.858ms
-12-21 20:56:08.669  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 4.658ms
-12-21 20:56:10.820  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 4.907ms
-12-21 20:56:12.959  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 5.279ms
-12-21 20:56:13.594  1384  6671 I Vision  : Requesting optional module download of ocr.
-12-21 20:56:13.594  1384  6671 I Vision  : Checking for download completion for 352135 -- ocr
-12-21 20:56:15.094  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 10us total 5.419ms
-12-21 20:56:17.205  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 9us total 4.712ms
-12-21 20:56:19.347  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 12us total 4.929ms
-12-21 20:56:21.175  5831  5862 I SEPRUN  : frames=176400 given=176400 in_rms=0.1209564878439631 in_peak=0.56365966796875 out_rms=1.2446050264376655E-6
-12-21 20:56:21.178  5831  5862 I SEPMEM  : chunk=3/3 native_mb=314 total_mb=60 used_mb=39 max_mb=576
-12-21 20:56:21.308  5831  5856 I SeparationRefTest: SEPMEM full_file peak_mb=2729 ms=122029 frames=529200
-12-21 20:56:21.324  1709  6180 I MediaProvider: Using lower FS for /storage/emulated/0/Download/alfareed-sep/vocals.wav
-12-21 20:56:21.349  1160  2844 E NetworkScheduler.ATC: Called cancelTask for already completed task com.google.android.gms/.phenotype.service.sync.PhenotypeConfigurator{u=0 tag="PhenotypeSyncImmediately" trigger=window{start=1s,end=2s,earliest=-284s,latest=-283s} requirements=[NET_CONNECTED] attributes=[PERSISTED] scheduled=-285s last_run=-269s jid=N/A status=ACTIVE retries=0 client_lib=GMS_TASK_SCHEDULER-201817000} :2
-12-21 20:56:21.356  1709  1727 I MediaProvider: Using lower FS for /storage/emulated/0/Download/alfareed-sep/music.wav
-12-21 20:56:21.361  5831  5856 I SeparationRefTest: SEPREF wrote stems to /sdcard/Download/alfareed-sep
-12-21 20:56:21.429  5831  5856 I SeparationRefTest: SEPREF samples got=1058400 want=1058400
-12-21 20:56:21.447  5831  5856 I SeparationRefTest: SEPREF snr=21.57110748204474 dB correlation=0.9966218676554318 samples=1058400 rms_got=0.0018981985591670324 rms_want=0.0018767250905322825 desktop_snr=2.218 desktop_corr=0.634
-12-21 20:56:21.450  5831  5856 I SeparationRefTest: SEPREF channels ratio=1.0071552850334204 reference_ratio=1.0068870735587252 mean_abs_diff=3.462511035230064E-5 identical=false
-12-21 20:56:21.476  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 417(58KB) AllocSpace objects, 15(41MB) LOS objects, 49% free, 14MB/29MB, paused 11us total 7.975ms
-12-21 20:56:21.487  1160  1188 I .gms.persisten: Background concurrent copying GC freed 237041(10196KB) AllocSpace objects, 49(2060KB) LOS objects, 49% free, 9414KB/18MB, paused 14us total 103.670ms
-12-21 20:56:21.916  1160  6687 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-21 20:56:21.917  1160  6687 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
-12-21 20:56:21.917  1160  6687 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:22.419  1160  6687 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-21 20:56:22.419  1160  6687 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
-12-21 20:56:22.419  1160  6687 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:22.638  1540  1540 I PhenotypeModule: PhenotypeModule.receiveBroadcast():356 onReceive() urgent = false
-12-21 20:56:22.639  1540  1540 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():167 maybeFetchAndUpdate: forceRefresh=false
-12-21 20:56:22.648  1160  6687 I anhw    : Scheduling adaptive one off task with window [14400, 604800] in seconds [CONTEXT service_id=51 ]
-12-21 20:56:22.649  2984  2984 W n       : Received update for unknown package com.google.android.googlequicksearchbox
-12-21 20:56:22.654  2984  2984 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
-12-21 20:56:22.708  1540  6697 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():332 Latency of updating configurations from phenotype (experiment v4): 1
-12-21 20:56:22.708  1540  6697 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():257 Latency of updating configurations from phenotype (ExperimentV4): 1
-12-21 20:56:22.723  1540  6697 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$3():215 fetchAndUpdate() : Success, hasFlags=true, flagCount=447, lastFetchStatus=December 21, 8:56 PM {reason=2, isFullFetch=false, success=true, isEmpty=false, isDelta=false, updatedFlagsCount=0, deletedFlagsCount=0, totalTime=68}
-12-21 20:56:22.755   285   285 D Zygote  : Forked child process 6700
-12-21 20:56:22.760  3061  3133 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging" ]
-12-21 20:56:22.767  3061  3061 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.apps.messaging
-12-21 20:56:22.782  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 20:56:22.782  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 20:56:22.783  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 20:56:22.800  3061  3133 I BuglePhenotype: onReceive for cslib package [CONTEXT package_name="com.google.android.ims.library" ]
-12-21 20:56:22.819  3061  3061 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.ims.library
-12-21 20:56:22.879  6700  6700 W .android.gms.u: Unexpected CPU variant for X86 using defaults: x86_64
-12-21 20:56:22.886   400   411 I adbd    : jdwp connection from 6700
-12-21 20:56:22.891  6700  6700 I .android.gms.u: The ClassLoaderContext is a special shared library.
-12-21 20:56:22.893  6700  6700 I chatty  : uid=10122 com.google.android.gms.ui identical 1 line
-12-21 20:56:22.906  6700  6700 I .android.gms.u: The ClassLoaderContext is a special shared library.
-12-21 20:56:22.906  6700  6700 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64
-12-21 20:56:22.915  6700  6700 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
-12-21 20:56:22.919  6700  6700 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
-12-21 20:56:22.935  1160  6707 I anjv    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
-12-21 20:56:23.011  6700  6700 W DynamiteModule: Local module descriptor class for providerinstaller not found.
-12-21 20:56:23.017  6700  6700 W ProviderHelper: Unknown dynamite feature providerinstaller
-12-21 20:56:23.020  6700  6700 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
-12-21 20:56:23.020  6700  6700 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
-12-21 20:56:23.023  6700  6700 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
-12-21 20:56:23.041  6700  6700 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
-12-21 20:56:23.045  6700  6700 I Safeboot: Checking safeboot...
-12-21 20:56:23.046  6700  6700 I Safeboot: Not entering safeboot; wrong process.
-12-21 20:56:23.075  6700  6700 W bdhq    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
-12-21 20:56:23.119  2984  3109 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
-12-21 20:56:23.153  2984  3007 I earchbox:searc: Background young concurrent copying GC freed 157184(7058KB) AllocSpace objects, 26(1320KB) LOS objects, 36% free, 13MB/20MB, paused 47us total 158.177ms
-12-21 20:56:23.156  1160  1188 I .gms.persisten: Background young concurrent copying GC freed 59797(3809KB) AllocSpace objects, 54(3528KB) LOS objects, 30% free, 12MB/18MB, paused 26.061ms total 103.977ms
-12-21 20:56:23.169  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 20:56:23.170  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 20:56:23.170  1160  6707 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 20:56:23.207  3061  3133 I BuglePhenotype: Notify about updates in current package [CONTEXT current_package_name="com.google.android.ims.library" ]
-12-21 20:56:23.210  1384  2918 I ChmraDebugLogger: [52] null
-12-21 20:56:23.214  2937  3306 I CarrierServices: [93] czm.b: Reinitialize CSLib Flags: com.google.android.ims.library
-12-21 20:56:23.217  1384  2918 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43200] seconds from now (1797886583217)
-12-21 20:56:23.243  2937  3306 W CarrierServices: [93] dvk.a: No config URL. RCS will be disabled!
-12-21 20:56:23.245  1384  2918 I ChimeraConfigService: Scheduling checkin every 43200 seconds, with flex of 1800 seconds
-12-21 20:56:23.248  3061  3133 I BugleRcsEngine: [77] aeec.connect: Connecting SignupService
-12-21 20:56:23.251  3061  3133 I BugleRcsEngine: [77] aeec.connect: shouldUseCarrierServicesJibeService: true, CarrierServices rcs service found: true
-12-21 20:56:23.252  3061  3133 I BugleRcsEngine: [77] aeec.connect: Binding to JibeService in CarrierServices.
-12-21 20:56:23.253  3061  3061 I RcsClientLib: Service com.google.android.rcs.client.signup.SignupService connected. Will notify listeners: true
-12-21 20:56:23.263  2937  3306 I CarrierServices: [93] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 20:56:23.289  2937  3306 I CarrierServices: [93] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 20:56:23.302  2937  3306 I CarrierServices: [93] dtf.a: Rcs is enabled from user settings: true
-12-21 20:56:23.313  2984  3117 I ModelDownloadListener: Schdedule model download
-12-21 20:56:23.314  2984  3130 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-21 20:56:23.320  2937  3306 I CarrierServices: [93] dtf.c: Bugle is default SMS app: true
-12-21 20:56:23.324  2984  3130 I FedAssExpListener: Successfully processed experiments changed.
-12-21 20:56:23.328  2984  2984 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
-12-21 20:56:23.332  2984  6694 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
-12-21 20:56:23.332  2984  6694 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
-12-21 20:56:23.333  2984  6694 I ModelDownloadController: We already downloaded model from given location.
-12-21 20:56:23.333  2984  6694 I ModelDownloadController: Model download not requested.
-12-21 20:56:23.339  2984  3117 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
-12-21 20:56:23.342  1384  5721 I TelephonySpam: TelephonySpamChimeraService - Running Telephony Spam Chimera Service
-12-21 20:56:23.344  2937  3306 W CarrierServices: [93] dvk.a: No config URL. RCS will be disabled!
-12-21 20:56:23.345  2937  3306 I CarrierServices: [93] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
-12-21 20:56:23.345  2937  3306 I CarrierServices: [93] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 20:56:23.345  2937  3306 I CarrierServices: [93] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 20:56:23.345  2937  6690 I CarrierServices: [100] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 20:56:23.347  2937  6690 I CarrierServices: [100] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 20:56:23.351  2937  6746 I CarrierServices: [101] eav.a: Received Provisioning Event: [Bugle information (100)]
-12-21 20:56:23.351  2937  6746 I CarrierServices: [101] eav.a: JibeService is running, passing event to provisioning engine.
-12-21 20:56:23.351  2937  6746 I CarrierServices: [101] dqc.a: Handling Provisioning Event: [Bugle information (100)]
-12-21 20:56:23.353  2937  6690 I CarrierServices: [100] dtf.a: Rcs is enabled from user settings: true
-12-21 20:56:23.357  2937  6746 I CarrierServices: [101] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
-12-21 20:56:23.361  2937  6690 I CarrierServices: [100] dtf.c: Bugle is default SMS app: true
-12-21 20:56:23.367  2937  6690 W CarrierServices: [100] dvk.a: No config URL. RCS will be disabled!
-12-21 20:56:23.368  2937  6690 I CarrierServices: [100] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
-12-21 20:56:23.368  2937  6690 I CarrierServices: [100] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 20:56:23.368  2937  6690 I CarrierServices: [100] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 20:56:23.369  3061  3133 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: Get Updated RcsAvailability, RcsAvailability: DISABLED_VIA_GSERVICES, SimId: Redacted-20
-12-21 20:56:23.369  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ChatSessionService
-12-21 20:56:23.369  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@6ce715f
-12-21 20:56:23.370  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@6ce715f
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at koc.b(PG:36)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.370  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting EventService
-12-21 20:56:23.370  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@d9f140a
-12-21 20:56:23.370  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@d9f140a
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at com.google.android.rcs.client.events.EventService.disconnect(PG:7)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at koc.b(PG:37)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.370  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.370  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ContactsService
-12-21 20:56:23.370  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@e7d5298
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@e7d5298
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting FileTransferService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@d2266d6
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@d2266d6
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:39)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting LocationSharingService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@8410044
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@8410044
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:40)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ImsConnectionTrackerService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@3b61a62
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@3b61a62
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsProfileService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@b6fdcb0
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@b6fdcb0
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:42)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting BusinessInfoService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@6df7aae
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@6df7aae
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsMessagingService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@36e13dc
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@36e13dc
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:44)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting TransportControlService
-12-21 20:56:23.371  3061  3061 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@d2c93ba
-12-21 20:56:23.371  3061  3061 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@d2c93ba
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.b(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at aeec.disconnect(PG:41)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at koc.b(PG:45)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at kof.a(PG:38)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at riw.a(PG:43)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at rif.run(Unknown Source:1)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at afou.run(PG:3)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-21 20:56:23.371  3061  3061 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-21 20:56:23.371  3061  3061 W BugleRcs: disconnecting from all Rcs Services
-12-21 20:56:23.372  3061  3133 I BugleRcsEngine: [77] aeec.disconnect: Disconnecting SignupService
-12-21 20:56:23.373  3061  3133 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: success updating RCS availability async
-12-21 20:56:23.384  2937  6746 I CarrierServices: [101] dtf.b: Bugle has minimum required RCS permissions: true
-12-21 20:56:23.389  2937  6746 I CarrierServices: [101] dtf.a: Rcs is enabled from user settings: true
-12-21 20:56:23.393  2937  6746 I CarrierServices: [101] dtf.c: Bugle is default SMS app: true
-12-21 20:56:23.395  2937  6746 W CarrierServices: [101] dvk.a: No config URL. RCS will be disabled!
-12-21 20:56:23.396  2937  6746 I CarrierServices: [101] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-21 20:56:23.398  2984  3117 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
-12-21 20:56:23.399  2937  6746 I CarrierServices: [101] chn.h: BindingManager: binding and reset P/H Flag stay same
-12-21 20:56:23.406  2937  6746 I CarrierServices: [101] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
-12-21 20:56:23.420  1384  2839 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
-12-21 20:56:23.422  1384  2836 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
-12-21 20:56:23.432  1384  5721 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 20:56:23.442  1384  5721 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-21 20:56:23.452  1384  2839 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
-12-21 20:56:23.454  1384  5721 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 20:56:23.459  1384  5721 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-21 20:56:23.461  1384  5721 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 20:56:23.467  1384  5721 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-21 20:56:23.471  2984  6694 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
-12-21 20:56:23.547  2975  3686 E libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-21 20:56:23.548  2975  3686 E libc    : Access denied finding property "service.adb.tls.port"
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
-12-21 20:56:23.570  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
-12-21 20:56:23.571  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
-12-21 20:56:23.571  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
-12-21 20:56:23.571  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
-12-21 20:56:23.571  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
-12-21 20:56:23.571  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
-12-21 20:56:23.572  2984  3129 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
-12-21 20:56:23.573  2984  3129 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
-12-21 20:56:23.573  2984  3129 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
-12-21 20:56:23.575  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4266(162KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 14MB/29MB, paused 18us total 5.544ms
-12-21 20:56:23.528  2975  2975 W Binder:2975_6: type=1400 audit(0.0:83): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=598 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
-12-21 20:56:23.597  1384  6713 I Vision  : Requesting optional module download of ocr.
-12-21 20:56:23.597  1384  6713 I Vision  : Checking for download completion for 362138 -- ocr
-12-21 20:56:23.603  2984  3117 I ModelDownloadListener: Schdedule model download
-12-21 20:56:23.603  2984  3109 I FedAssExpListener: Fed-ass not supported for signed out users.
-12-21 20:56:23.603  2984  3109 I FedAssExpListener: Successfully processed experiments changed.
-12-21 20:56:23.544  2975  2975 W Binder:2975_6: type=1400 audit(0.0:84): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=458 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
-12-21 20:56:23.609  2984  2984 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
-12-21 20:56:23.612  2984  6694 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
-12-21 20:56:23.612  2984  6694 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
-12-21 20:56:23.612  2984  6694 I ModelDownloadController: We already downloaded model from given location.
-12-21 20:56:23.612  2984  6694 I ModelDownloadController: Model download not requested.
-12-21 20:56:23.624  2984  3117 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-21 20:56:23.636  2984  3117 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
-12-21 20:56:23.651  1384  2839 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
-12-21 20:56:23.652  1384  2836 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
-12-21 20:56:23.655  1384  5721 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 20:56:23.659  1384  5721 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-21 20:56:23.669  1384  5721 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-21 20:56:23.678  1384  5721 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-21 20:56:23.721  1160  2459 W GLSUser : [AppCertManager] Failed to get security token.
-12-21 20:56:23.721  1160  2459 W GLSUser : java.io.IOException: Invalid scope
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at adac.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):23)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):11)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):16)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:23.721  1160  2459 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
-12-21 20:56:23.765  1160  2459 W GLSUser : [AppCertManager] IOException while requesting key:
-12-21 20:56:23.765  1160  2459 W GLSUser : java.io.IOException: Invalid device key response.
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):46)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 20:56:23.765  1160  2459 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
-12-21 20:56:25.720  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 14MB/29MB, paused 10us total 4.500ms
-12-21 20:56:26.250  5831  5856 I SeparationRefTest: SEPREF lag_search frames=529200 range=+-4096 best_lag_frames=0 best_corr=0.9999537278495151 snr_shifted=21.57110748204474 dB lag_ms=0.0
-12-21 20:56:26.284  5831  5856 I SeparationRefTest: SEPREF windows_20s_report snr=2.220959060492154 dB correlation=0.6343609068115333 samples=1058400 (report only)
-12-21 20:56:26.284  5831  5856 I TestRunner: finished: theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest)
+12-21 21:49:34.441  5095  5127 I TestRunner: started: theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest)
+12-21 21:49:35.143  5095  5127 I SeparationRefTest: SEPREF feed interleaved_samples=1058400 frames=529200 bits=16 file=sep_ref_mix.wav
+12-21 21:49:35.144  5095  5131 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/2116844
+12-21 21:49:35.150  5095  5131 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/2116844
+12-21 21:49:35.156   438   913 D MediaBufferGroup: creating MemoryDealer
+12-21 21:49:35.157  5095  6565 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 21:49:35.157   456  1000 V C2Store : in init
+12-21 21:49:35.157   456  1000 V C2Store : loading dll
+12-21 21:49:35.158  5095  6565 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 21:49:35.158  5095  6565 D CCodecConfig: read media type: audio/raw
+12-21 21:49:35.159  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 21:49:35.159  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 21:49:35.159  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 21:49:35.159  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 21:49:35.159  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 21:49:35.160  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 21:49:35.160  5095  6565 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 21:49:35.160  5095  6565 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 21:49:35.161  5095  6565 D CCodecConfig: c2 config diff is Dict {
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 21:49:35.161  5095  6565 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 21:49:35.161  5095  6565 D CCodecConfig: }
+12-21 21:49:35.161  5095  6565 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 21:49:35.161  5095  6565 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 21:49:35.161  5095  6565 D CCodecConfig: no c2 equivalents for track-id
+12-21 21:49:35.161  5095  6565 D CCodecConfig: no c2 equivalents for durationUs
+12-21 21:49:35.161  5095  6565 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 21:49:35.161  5095  6565 D CCodecConfig: no c2 equivalents for flags
+12-21 21:49:35.162  5095  6565 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 21:49:35.162  5095  6565 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t channel-count = 2
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t max-input-size = 65536
+12-21 21:49:35.162  5095  6565 D CCodec  :   string mime = "audio/raw"
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t pcm-encoding = 2
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t sample-rate = 44100
+12-21 21:49:35.162  5095  6565 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t channel-count = 2
+12-21 21:49:35.162  5095  6565 D CCodec  :   string mime = "audio/raw"
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t pcm-encoding = 2
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t sample-rate = 44100
+12-21 21:49:35.162  5095  6565 D CCodec  :   int32_t channel-mask = 0
+12-21 21:49:35.162  5095  6565 D CCodec  : }
+12-21 21:49:35.162  5095  6565 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 21:49:35.162  5095  6565 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 21:49:35.162  5095  6565 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.162  5095  6565 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.163  5095  6565 D CCodecBufferChannel: [c2.android.raw.decoder#424] Created input block pool with allocatorID 16 => poolID 30 - OK (0)
+12-21 21:49:35.163   456  1000 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.163   456  1000 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.163  5095  5139 D BufferPoolAccessor2.0: bufferpool2 0x708acc755bf8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-21 21:49:35.163  5095  5139 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x708acc755bf8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
+12-21 21:49:35.163  5095  6565 I CCodecBufferChannel: [c2.android.raw.decoder#424] Created output block pool with allocatorID 16 => poolID 39 - OK
+12-21 21:49:35.163  5095  6565 D CCodecBufferChannel: [c2.android.raw.decoder#424] Configured output block pool ids 39 => OK
+12-21 21:49:35.164   456  6566 D SimpleC2Component: Using output block pool with poolID 39 => got 39 - 0
+12-21 21:49:35.165  5095  6565 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.165   456  1000 E FMQ     : grantorIdx must be less than 3
+12-21 21:49:35.231  5095  6565 D CCodecBufferChannel: [c2.android.raw.decoder#424] MediaCodec discarded an unknown buffer
+12-21 21:49:35.231  5095  6565 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-21 21:49:35.231  5095  6565 D CCodecBufferChannel: [c2.android.raw.decoder#424] MediaCodec discarded an unknown buffer
+12-21 21:49:35.232  5095  6567 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 21:49:35.232   456   456 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73350c9615f8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 21:49:35.232   456   456 V C2Store : in ~ComponentModule
+12-21 21:49:35.233   456   456 V C2Store : unloading dll
+12-21 21:49:35.235  5095  5131 I SEPIN   : decoded frames=529200 rms=0.113737520238179 src_rate=44100 src_channels=2 samples=1058400
+12-21 21:49:36.307  1536  6570 I Vision  : Requesting optional module download of ocr.
+12-21 21:49:36.307  1536  6570 I Vision  : Checking for download completion for 226014 -- ocr
+12-21 21:49:36.345   494  1675 D WifiNl80211Manager: Scan result ready event
+12-21 21:49:36.345   494  1675 D WifiNative: Scan result ready event
+12-21 21:49:36.413  2930  3445 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-21 21:49:36.413  2930  3445 E libc    : Access denied finding property "service.adb.tls.port"
+12-21 21:49:36.422  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 399(85KB) AllocSpace objects, 5(100KB) LOS objects, 49% free, 18MB/37MB, paused 33us total 6.156ms
+12-21 21:49:36.396  2930  2930 W Binder:2930_5: type=1400 audit(0.0:194): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8606 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-21 21:49:36.412  2930  2930 W Binder:2930_5: type=1400 audit(0.0:195): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8466 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-21 21:49:36.509  1175  2490 W GLSUser : [AppCertManager] Failed to get security token.
+12-21 21:49:36.509  1175  2490 W GLSUser : java.io.IOException: Invalid scope
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at adac.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):23)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):11)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):16)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:49:36.509  1175  2490 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-21 21:49:36.535  1175  2490 W GLSUser : [AppCertManager] IOException while requesting key:
+12-21 21:49:36.535  1175  2490 W GLSUser : java.io.IOException: Invalid device key response.
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):46)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:49:36.535  1175  2490 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-21 21:49:37.944  5095  5131 I SEPREF  : plan frames=529200 chunk=176400 overlap=8820 chunks=4 padded=false
+12-21 21:49:38.550  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4645(269KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.236ms
+12-21 21:49:40.163  5095  5138 D BufferPoolAccessor2.0: bufferpool2 0x708acc3c8ef8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/130 (fetch/transfer)
+12-21 21:49:40.163  5095  5138 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-21 21:49:40.163   456   829 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-21 21:49:40.625  5095  5142 I om.alfareed.ap: Starting a blocking GC NativeAlloc
+12-21 21:49:40.630  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.995ms
+12-21 21:49:42.704  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 20us total 4.677ms
+12-21 21:49:44.811  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 11us total 4.430ms
+12-21 21:49:46.333  1536  6595 I Vision  : Requesting optional module download of ocr.
+12-21 21:49:46.333  1536  6595 I Vision  : Checking for download completion for 236040 -- ocr
+12-21 21:49:46.938  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 176(51KB) AllocSpace objects, 1(20KB) LOS objects, 40% free, 34MB/58MB, paused 20us total 4.385ms
+12-21 21:49:49.064  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4593(269KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 11us total 4.209ms
+12-21 21:49:51.222  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.458ms
+12-21 21:49:53.317  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 254(81KB) AllocSpace objects, 4(80KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.455ms
+12-21 21:49:55.426  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4617(270KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.450ms
+12-21 21:49:56.357  1536  6617 I Vision  : Requesting optional module download of ocr.
+12-21 21:49:56.358  1536  6617 I Vision  : Checking for download completion for 246064 -- ocr
+12-21 21:49:57.570  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.389ms
+12-21 21:49:59.690  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 337(112KB) AllocSpace objects, 7(140KB) LOS objects, 40% free, 34MB/58MB, paused 20us total 4.252ms
+12-21 21:50:00.002   707   707 D KeyguardClockSwitch: Updating clock: 950
+12-21 21:50:01.830  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4629(271KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 22us total 4.400ms
+12-21 21:50:03.960  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4678(271KB) AllocSpace objects, 12(240KB) LOS objects, 40% free, 34MB/58MB, paused 11us total 4.574ms
+12-21 21:50:04.277  1420  2782 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-21 21:50:04.277  1420  1420 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskReceiver - task received
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-21 21:50:04.278  1420  1420 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-21 21:50:04.278  1420  1420 I Dialer  : RetryPolicy - retry #3 for com.android.voicemail.impl.ActivationTask@3e7bcca queued, executing in 5000
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@3e7bcca added
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-21 21:50:04.278  1420  1420 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-21 21:50:06.084  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 418(127KB) AllocSpace objects, 10(200KB) LOS objects, 40% free, 34MB/58MB, paused 20us total 4.371ms
+12-21 21:50:06.393  1536  6639 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:06.394  1536  6639 I Vision  : Checking for download completion for 256100 -- ocr
+12-21 21:50:08.159  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4631(255KB) AllocSpace objects, 11(220KB) LOS objects, 40% free, 34MB/58MB, paused 21us total 4.351ms
+12-21 21:50:09.317  1420  2782 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@3e7bcca
+12-21 21:50:09.317  1420  2782 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-21 21:50:09.329  6182  6514 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-21 21:50:09.330  1420  2782 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-21 21:50:09.330  1420  2782 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-21 21:50:09.332  6182  6514 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-21 21:50:09.336  1040  1331 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-21 21:50:09.337  1040  1331 D SmsNumberUtils: destAddr is not formatted.
+12-21 21:50:09.337  1040  1331 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-21 21:50:09.854  5095  5131 I SEPRUN  : frames=176400 given=176400 in_rms=0.10818623412228821 in_peak=0.46881103515625 out_rms=0.0010991524692507458
+12-21 21:50:09.855  5095  5131 I SEPMEM  : chunk=0/3 native_mb=314 total_mb=58 used_mb=39 max_mb=576
+12-21 21:50:10.248  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4781(271KB) AllocSpace objects, 19(9212KB) LOS objects, 39% free, 36MB/60MB, paused 22us total 5.197ms
+12-21 21:50:12.390  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 22us total 4.529ms
+12-21 21:50:14.501  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 23us total 4.771ms
+12-21 21:50:16.413  1536  6657 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:16.413  1536  6657 I Vision  : Checking for download completion for 266120 -- ocr
+12-21 21:50:16.600  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.355ms
+12-21 21:50:18.721  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.516ms
+12-21 21:50:20.868  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 22us total 4.721ms
+12-21 21:50:22.998  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.360ms
+12-21 21:50:25.146  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.386ms
+12-21 21:50:26.429  1536  6679 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:26.429  1536  6679 I Vision  : Checking for download completion for 276136 -- ocr
+12-21 21:50:27.278  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.321ms
+12-21 21:50:29.393  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 11us total 4.402ms
+12-21 21:50:31.510  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.403ms
+12-21 21:50:33.638  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.606ms
+12-21 21:50:35.460  1175  1175 I NearbyDiscovery: DiscoveryService destroyed [CONTEXT service_id=49 ]
+12-21 21:50:35.463  1175  2082 D BluetoothHeadset: Proxy object disconnected
+12-21 21:50:35.463  1175  2851 D BluetoothA2dp: Unbinding service...
+12-21 21:50:35.469  1175  2851 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
+12-21 21:50:35.469  1175  2851 I NearbyDiscovery: EventStreamLoggingManager: destroy, unbind service [CONTEXT service_id=49 ]
+12-21 21:50:35.486  1175  2851 I NearbyDiscovery: DiscoveryService destroy EventLoop [CONTEXT service_id=49 ]
+12-21 21:50:35.747  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.378ms
+12-21 21:50:36.445  1536  6701 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:36.446  1536  6701 I Vision  : Checking for download completion for 286152 -- ocr
+12-21 21:50:37.827  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.549ms
+12-21 21:50:39.950  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4649(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.363ms
+12-21 21:50:41.480  5095  5131 I SEPRUN  : frames=176400 given=176400 in_rms=0.11179008444111267 in_peak=0.47174072265625 out_rms=0.0031970480935211818
+12-21 21:50:42.057  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4798(287KB) AllocSpace objects, 20(9232KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.757ms
+12-21 21:50:44.183  5095  6564 I om.alfareed.ap: Starting a blocking GC NativeAlloc
+12-21 21:50:44.205  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 165(35KB) AllocSpace objects, 0(0B) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.178ms
+12-21 21:50:46.310  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4550(253KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 22us total 4.391ms
+12-21 21:50:46.465  1536  6723 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:46.465  1536  6723 I Vision  : Checking for download completion for 296172 -- ocr
+12-21 21:50:48.398  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4641(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.757ms
+12-21 21:50:50.503  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 45us total 4.362ms
+12-21 21:50:52.639  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4683(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.419ms
+12-21 21:50:54.774  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4649(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.384ms
+12-21 21:50:56.485  1536  6741 I Vision  : Requesting optional module download of ocr.
+12-21 21:50:56.485  1536  6741 I Vision  : Checking for download completion for 306192 -- ocr
+12-21 21:50:56.891  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 285(81KB) AllocSpace objects, 5(100KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.296ms
+12-21 21:50:59.002  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4590(254KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.494ms
+12-21 21:51:00.003   707   707 D KeyguardClockSwitch: Updating clock: 951
+12-21 21:51:01.116  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4697(287KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 22us total 4.337ms
+12-21 21:51:03.249  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 332(112KB) AllocSpace objects, 7(140KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.336ms
+12-21 21:51:05.379  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4640(270KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.558ms
+12-21 21:51:06.502  1536  6766 I Vision  : Requesting optional module download of ocr.
+12-21 21:51:06.503  1536  6766 I Vision  : Checking for download completion for 316209 -- ocr
+12-21 21:51:07.532  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4683(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.506ms
+12-21 21:51:09.381  1420  2782 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-21 21:51:09.381  1420  1420 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-21 21:51:09.382  1420  1420 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-21 21:51:09.383  1420  1420 I Dialer  : VvmTaskReceiver - task received
+12-21 21:51:09.383  1420  1420 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-21 21:51:09.383  1420  1420 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-21 21:51:09.383  1420  1420 I Dialer  : RetryPolicy - retry #4 for com.android.voicemail.impl.ActivationTask@2056317 queued, executing in 5000
+12-21 21:51:09.383  1420  1420 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@2056317 added
+12-21 21:51:09.383  1420  1420 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-21 21:51:09.383  1420  1420 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-21 21:51:09.626  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4649(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 11us total 4.549ms
+12-21 21:51:11.764  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.343ms
+12-21 21:51:13.637  5095  5131 I SEPRUN  : frames=176400 given=176400 in_rms=0.11663442057064304 in_peak=0.56365966796875 out_rms=9.553832245904715E-5
+12-21 21:51:13.900  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4780(271KB) AllocSpace objects, 19(9212KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 5.260ms
+12-21 21:51:14.421  1420  2782 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@2056317
+12-21 21:51:14.421  1420  2782 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-21 21:51:14.430  6182  6514 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-21 21:51:14.431  1420  2782 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-21 21:51:14.431  1420  2782 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-21 21:51:14.433  6182  6514 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-21 21:51:14.437  1040  3451 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-21 21:51:14.438  1040  3451 D SmsNumberUtils: destAddr is not formatted.
+12-21 21:51:14.438  1040  3451 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-21 21:51:16.038  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4687(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.532ms
+12-21 21:51:16.521  1536  6788 I Vision  : Requesting optional module download of ocr.
+12-21 21:51:16.521  1536  6788 I Vision  : Checking for download completion for 326228 -- ocr
+12-21 21:51:18.150  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4683(272KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.398ms
+12-21 21:51:20.275  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 332(112KB) AllocSpace objects, 7(140KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.328ms
+12-21 21:51:22.367  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4640(270KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.670ms
+12-21 21:51:24.485  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4649(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.696ms
+12-21 21:51:26.523  1536  6807 I Vision  : Requesting optional module download of ocr.
+12-21 21:51:26.524  1536  6807 I Vision  : Checking for download completion for 336230 -- ocr
+12-21 21:51:26.562  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.553ms
+12-21 21:51:28.698  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4649(256KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 23us total 4.752ms
+12-21 21:51:30.814  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 181(51KB) AllocSpace objects, 1(20KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.266ms
+12-21 21:51:32.940  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4558(253KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 46us total 4.429ms
+12-21 21:51:35.082  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.368ms
+12-21 21:51:36.545  1536  6831 I Vision  : Requesting optional module download of ocr.
+12-21 21:51:36.546  1536  6831 I Vision  : Checking for download completion for 346252 -- ocr
+12-21 21:51:37.190  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 262(81KB) AllocSpace objects, 4(80KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.179ms
+12-21 21:51:39.321  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4582(254KB) AllocSpace objects, 11(220KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.351ms
+12-21 21:51:41.466  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4675(271KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.443ms
+12-21 21:51:43.600  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 306(96KB) AllocSpace objects, 6(120KB) LOS objects, 39% free, 36MB/60MB, paused 20us total 4.358ms
+12-21 21:51:45.720  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 4632(270KB) AllocSpace objects, 12(240KB) LOS objects, 39% free, 36MB/60MB, paused 21us total 4.691ms
+12-21 21:51:45.985  5095  5131 I SEPRUN  : frames=176400 given=176400 in_rms=0.1209564878439631 in_peak=0.56365966796875 out_rms=1.2446050264376655E-6
+12-21 21:51:45.987  5095  5131 I SEPMEM  : chunk=3/3 native_mb=314 total_mb=60 used_mb=38 max_mb=576
+12-21 21:51:46.096  5095  5127 I SeparationRefTest: SEPMEM full_file peak_mb=2720 ms=130953 frames=529200
+12-21 21:51:46.109  1717  6156 I MediaProvider: Using lower FS for /storage/emulated/0/Download/alfareed-sep/vocals.wav
+12-21 21:51:46.124  1717  6156 I MediaProvider: Using lower FS for /storage/emulated/0/Download/alfareed-sep/music.wav
+12-21 21:51:46.128  5095  5127 I SeparationRefTest: SEPREF wrote stems to /sdcard/Download/alfareed-sep
+12-21 21:51:46.170  5095  5127 I SeparationRefTest: SEPREF samples got=1058400 want=1058400
+12-21 21:51:46.183  5095  5127 I SeparationRefTest: SEPREF snr=21.57110748204474 dB correlation=0.9966218676554318 samples=1058400 rms_got=0.0018981985591670324 rms_want=0.0018767250905322825 desktop_snr=2.218 desktop_corr=0.634
+12-21 21:51:46.186  5095  5127 I SeparationRefTest: SEPREF channels ratio=1.0071552850334204 reference_ratio=1.0068870735587252 mean_abs_diff=3.462511035230064E-5 identical=false
+12-21 21:51:46.222  2930  5197 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-21 21:51:46.223  2930  5197 E libc    : Access denied finding property "service.adb.tls.port"
+12-21 21:51:46.208  2930  2930 W Binder:2930_8: type=1400 audit(0.0:196): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8606 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-21 21:51:46.220  2930  2930 W Binder:2930_8: type=1400 audit(0.0:197): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8466 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-21 21:51:46.310  1175  2490 W GLSUser : [AppCertManager] Failed to get security token.
+12-21 21:51:46.310  1175  2490 W GLSUser : java.io.IOException: Invalid scope
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at adac.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):23)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):11)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):16)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:51:46.310  1175  2490 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-21 21:51:46.338  1175  2490 W GLSUser : [AppCertManager] IOException while requesting key:
+12-21 21:51:46.338  1175  2490 W GLSUser : java.io.IOException: Invalid device key response.
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):46)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 21:51:46.338  1175  2490 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-21 21:51:46.550  1536  6857 I Vision  : Requesting optional module download of ocr.
+12-21 21:51:46.550  1536  6857 I Vision  : Checking for download completion for 356257 -- ocr
+12-21 21:51:47.795  5095  5142 I om.alfareed.ap: Explicit concurrent copying GC freed 395(58KB) AllocSpace objects, 15(41MB) LOS objects, 49% free, 14MB/29MB, paused 41us total 6.464ms
+12-21 21:51:48.963  5095  5127 I SeparationRefTest: SEPREF lag_search frames=529200 range=+-4096 best_lag_frames=0 best_corr=0.9999537278495151 snr_shifted=21.57110748204474 dB lag_ms=0.0
+12-21 21:51:48.988  5095  5127 I SeparationRefTest: SEPREF windows_20s_report snr=2.220959060492154 dB correlation=0.6343609068115333 samples=1058400 (report only)
+12-21 21:51:48.988  5095  5127 I TestRunner: finished: theAndroidVocalsMatchTheWindowsVocals(com.alfareed.app.SeparationReferenceAndroidTest)
