@@ -134,8 +134,10 @@ jobs:
             echo "== SINCSTREAM =="
             # The JVM copy of SincStreamTest is skipped on the host (no native library), so the
             # line only appears when the same check runs on the device: look in both places.
-            grep -rh "SINCSTREAM" project/app/build/test-results 2>/dev/null || echo "SINCSTREAM line not found in the JVM results"
-            grep -rh "SINCSTREAM" ci-results 2>/dev/null || echo "SINCSTREAM line not found in the device logs"
+            jvm_sinc=$(grep -rh "SINCSTREAM" project/app/build/test-results 2>/dev/null | head -5)
+            dev_sinc=$(grep -rh "SINCSTREAM" ci-results 2>/dev/null | head -5)
+            if [ -n "$jvm_sinc" ]; then echo "$jvm_sinc"; else echo "SINCSTREAM line not found in the JVM results"; fi
+            if [ -n "$dev_sinc" ]; then echo "$dev_sinc"; else echo "SINCSTREAM line not found in the device logs"; fi
             echo
             echo "== logcat =="
             ls ci-results || true
