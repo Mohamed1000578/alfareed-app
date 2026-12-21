@@ -1,0 +1,119 @@
+name: export-20s-raw
+
+# One job, one purpose: produce the raw 20 s fp32 graph and the torch reference for the real
+# mixture, and put both on the Hub. No onnxruntime here at all, so nothing can OOM and the
+# bytes survive for the next job. The attention map is dumped for the hand-built
+# MultiHeadAttention rewrite.
+
+on:
+  workflow_dispatch:
+    inputs:
+      length_samples:
+        description: "chunk length baked into the graph"
+        required: false
+        default: "881559"
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install huggingface_hub onnx onnxruntime einops pyyaml
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+
+      - name: Fetch the installer and extract the checkpoint
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe \
+            "models/vocal_extraction/bs_roformer_leap_voc.ckpt" \
+            "models/bs_leap_voc_conf.yaml" || true
+          if [ ! -f bs_roformer_leap_voc.ckpt ]; then 7z l alfareed.exe | head -20; exit 1; fi
+          if [ ! -f bs_leap_voc_conf.yaml ]; then cp onnx-export/conf/bs_leap_voc_conf.yaml .; fi
+          sha256sum bs_roformer_leap_voc.ckpt
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+
+      - name: Fetch the real mixture
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          sha256sum mix.wav
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+
+      - name: Export the raw 20 s fp32 graph
+        run: |
+          LEN="${{ github.event.inputs.length_samples }}"
+          /usr/bin/time -v python onnx-export/export_onnx.py \
+            --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --out model_20s.onnx --length-samples "$LEN" --no-constant-folding --no-verify
+          ls -l model_20s.onnx
+          sha256sum model_20s.onnx
+
+      - name: Rewrite the attention Einsums as MatMul
+        run: |
+          python onnx-export/einsum_to_matmul.py --input model_20s.onnx --output model_20s_mm.onnx
+          ls -l model_20s_mm.onnx
+          sha256sum model_20s_mm.onnx
+
+      - name: Map the attention blocks
+        run: |
+          python onnx-export/dump_attention.py --input model_20s_mm.onnx --out attention_map.txt
+          wc -l attention_map.txt
+
+      - name: Torch reference for the real mixture
+        run: |
+          python onnx-export/verify_against_windows.py \
+            --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --onnx model_20s.onnx --length ${{ github.event.inputs.length_samples }} \
+            --audio mix.wav --mode torch --ref windows_ref.npy
+          ls -l windows_ref.npy
+          sha256sum windows_ref.npy
+          python - <<'EOF'
+          import numpy as np
+          a = np.load("windows_ref.npy").astype(np.float64)
+          print("REF shape=%s rms=%.6e peak=%.6f" % (a.shape, float(np.sqrt((a**2).mean())), float(np.abs(a).max())))
+          EOF
+
+      - name: Upload the graphs and the reference
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: ""
+          HF_FILES: model_20s.onnx model_20s_mm.onnx windows_ref.npy
+        run: python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          mkdir -p ci-results-sep
+          cp attention_map.txt ci-results-sep/ 2>/dev/null || true
+          sha256sum model_20s*.onnx windows_ref.npy > ci-results-sep/sha256_20s.txt 2>/dev/null || true
+          ls -l model_20s*.onnx windows_ref.npy > ci-results-sep/sizes_20s.txt 2>/dev/null || true
+          cat ci-results-sep/sha256_20s.txt ci-results-sep/sizes_20s.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-sep
+          git commit -m "ci: raw 20 s graph + torch reference $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
