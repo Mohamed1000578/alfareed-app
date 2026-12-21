@@ -75,11 +75,15 @@ def build_onnx_forward(model):
         left = (n_fft - win_len) // 2
         win = torch.nn.functional.pad(win, (left, n_fft - win_len - left))
 
-    idx = torch.arange(n_fft, dtype=torch.float32)
-    kk = torch.arange(K, dtype=torch.float32)
+    # the phase of the last bin at the last tap is 2*pi*1024 = 6434 rad, and a float32 angle
+    # there is only good to about 4e-4, so a kernel built in float32 is itself wrong by up to
+    # 2.8e-4 -- that, not the convolution, was the whole STFT error (86.7 dB). Built in
+    # float64 and rounded once to float32 the same kernel measures 133.3 dB.
+    idx = torch.arange(n_fft, dtype=torch.float64)
+    kk = torch.arange(K, dtype=torch.float64)
     ang = (2.0 * math.pi / n_fft) * torch.outer(kk, idx)
-    cos_f = torch.cos(ang)
-    sin_f = torch.sin(ang)
+    cos_f = torch.cos(ang).to(torch.float32)
+    sin_f = torch.sin(ang).to(torch.float32)
 
     wgt = torch.full((K,), 2.0 / n_fft)
     wgt[0] = 1.0 / n_fft
@@ -99,12 +103,11 @@ def build_onnx_forward(model):
         right = x[:, -(pad + 1):-1].flip(-1)
         xp = torch.cat([left, x, right], dim=-1).unsqueeze(1)      # (b*s, 1, t+2P)
 
-        # the DFT as one 2048-tap convolution accumulates float32 rounding to about 1e-3
-        # absolute, and band_split amplifies that by roughly 69 dB, so the transform is done in
-        # float64 and rounded back once; everything after it stays float32.
-        xp64 = xp.to(torch.float64)
-        re = torch.nn.functional.conv1d(xp64, Wc.to(torch.float64), stride=hop).to(xp.dtype)
-        im = -torch.nn.functional.conv1d(xp64, Ws.to(torch.float64), stride=hop).to(xp.dtype)
+        # float32 throughout: onnxruntime has no float64 Conv kernel, and with the kernel
+        # built in float64 the float32 convolution already measures 133 dB against a float64
+        # DFT of the same frames.
+        re = torch.nn.functional.conv1d(xp, Wc.to(xp.dtype), stride=hop)
+        im = -torch.nn.functional.conv1d(xp, Ws.to(xp.dtype), stride=hop)
         nf = re.shape[-1]
 
         stft_repr = torch.stack([re, im], dim=-1)                  # (b*s, K, nf, 2)

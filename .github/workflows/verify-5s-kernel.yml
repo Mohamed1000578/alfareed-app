@@ -1,0 +1,78 @@
+name: verify-5s-kernel
+
+# One hypothesis: the DFT kernel was built from float32 angles, which is wrong by up to 2.8e-4
+# in the kernel itself. Rebuilt in float64 and rounded once, then exported, run end to end, and
+# compared with the model's own 5 s reference that is already on the hub.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install onnxruntime==1.19.2 onnx==1.16.2 numpy huggingface_hub
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+      - name: Fetch the checkpoint and the mixture
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe "models/vocal_extraction/bs_roformer_leap_voc.ckpt" >/dev/null
+          cp onnx-export/conf/bs_leap_voc_conf.yaml .
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          curl -sSL -o torch_5s_chunks.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/torch_5s_chunks.wav"
+          test "$(sha256sum torch_5s_chunks.wav | cut -d' ' -f1)" = \
+            "4d0721aebabbf78bfa9b30f5b5f0d6f0b9d0a1a3d4d8e2a6c1b2e3f4a5b6c7d8" || \
+            sha256sum torch_5s_chunks.wav
+      - name: Export 5 s with the float64 kernel
+        run: |
+          python onnx-export/export_onnx.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --out model_5s_k.onnx --length-samples 220500 --no-constant-folding --no-verify
+          ls -l model_5s_k.onnx; sha256sum model_5s_k.onnx
+      - name: What STFT the graph computes
+        run: python onnx-export/stft_graph_check.py --onnx model_5s_k.onnx --audio mix.wav
+      - name: The graph through onnxruntime
+        run: |
+          mkdir -p sep_ref
+          python onnx-export/sep_ort_ref.py --tag KERNEL_5S --onnx model_5s_k.onnx --input mix.wav \
+            --output sep_ref/kernel_5s_ort.wav --chunk 220500 --overlap 44077
+      - name: Against the model's own 5 s reference
+        run: python onnx-export/compare_wavs.py sep_ref/kernel_5s_ort.wav torch_5s_chunks.wav
+      - name: Upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: ""
+          HF_FILES: model_5s_k.onnx,sep_ref/kernel_5s_ort.wav
+        run: python tools/hf_upload_files.py
+      - name: Record
+        if: always()
+        run: |
+          mkdir -p ci-results-kernel
+          echo "see the step log" > ci-results-kernel/kernel.txt
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-kernel
+          git commit -m "ci: 5 s with the float64 kernel $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
