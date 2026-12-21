@@ -82,10 +82,30 @@ def main():
     print("TORCH out shape=%s" % (tuple(y.shape),), flush=True)
 
     f = Full(m).eval()
-    torch.onnx.export(
-        f, (mix,), OUT, input_names=["mix"], output_names=["stems"],
-        opset_version=17, do_constant_folding=True, dynamo=False,
-    )
+    # The legacy exporter cannot emit this graph: onnx::STFT refuses a complex result and
+    # ONNX has no inverse-STFT operator at all, so the traced istft has no symbolic.
+    # The dynamo exporter decomposes both transforms, so it is tried first and its exact
+    # error is reported if it fails too.
+    attempts = []
+    for label, kwargs in (("dynamo_opset17", {"dynamo": True, "opset_version": 17}),
+                          ("dynamo_opset18", {"dynamo": True, "opset_version": 18}),
+                          ("legacy_opset17", {"dynamo": False, "opset_version": 17,
+                                              "do_constant_folding": True})):
+        try:
+            torch.onnx.export(f, (mix,), OUT, input_names=["mix"], output_names=["stems"], **kwargs)
+            print("EXPORT-OK via %s" % label, flush=True)
+            attempts.append({"mode": label, "ok": True})
+            break
+        except Exception as e:
+            msg = str(e).replace("\n", " ")[:800]
+            print("EXPORT-FAILED via %s: %s: %s" % (label, type(e).__name__, msg), flush=True)
+            attempts.append({"mode": label, "ok": False, "error": "%s: %s" % (type(e).__name__, msg)})
+    else:
+        os.makedirs("ci-results-demucs", exist_ok=True)
+        json.dump({"checkpoint_sha256": ck_sha, "segment_samples": L, "attempts": attempts},
+                  open("ci-results-demucs/full_export.txt", "w"), indent=1)
+        print("ALL EXPORT MODES FAILED", flush=True)
+        raise SystemExit(1)
     size = os.path.getsize(OUT)
     sha = sha256(OUT)
     print("EXPORT %s bytes=%d sha256=%s" % (OUT, size, sha), flush=True)
@@ -128,6 +148,7 @@ def main():
                         "time branches are all inside the graph. The client does nothing but "
                         "feed a 352,800-sample stereo float32 mix and read six stems."),
         "upload_limit_bytes": 200 * 1024 * 1024,
+        "export_mode": attempts[-1],
     }
     os.makedirs("ci-results-demucs", exist_ok=True)
     json.dump(report, open("ci-results-demucs/full_export.txt", "w"), indent=1)
