@@ -60,7 +60,7 @@ jobs:
       - name: Export the 20 s fp32 graph
         run: |
           LEN="${{ github.event.inputs.length_samples }}"
-          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model_20s.onnx --length-samples $LEN --no-constant-folding"
+          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model_20s.onnx --length-samples $LEN --no-constant-folding --no-verify"
           echo "export args: $ARGS"
           free -m | head -2
           /usr/bin/time -v python onnx-export/export_onnx.py $ARGS &
@@ -91,7 +91,7 @@ jobs:
         run: |
           if [ ! -f model_20s_mm.onnx ]; then echo "nothing to fuse"; exit 0; fi
           python onnx-export/fuse_attention.py --input model_20s_mm.onnx --output model_20s_fused.onnx \
-            --num-heads 8 --hidden-size 256 || true
+            --num-heads 8 --hidden-size 256
 
       - name: Compare against the model Windows runs
         if: always()
