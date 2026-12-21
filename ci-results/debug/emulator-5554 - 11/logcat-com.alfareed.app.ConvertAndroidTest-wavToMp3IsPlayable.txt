@@ -1,201 +1,167 @@
-12-21 12:09:09.973  5355  5419 I TestRunner: started: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
-12-21 12:09:09.975   497   507 I system_server: Background young concurrent copying GC freed 414950(17MB) AllocSpace objects, 27(1740KB) LOS objects, 45% free, 22MB/41MB, paused 31us total 195.002ms
-12-21 12:09:09.988  5355  5427 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 12:09:09.989  5478  5478 I dex2oat32: dex2oat took 543.879ms (28.718ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=33KB (34600B) native alloc=1006KB (1030384B) free=1501KB (1537024B)
-12-21 12:09:09.991  5355  5427 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 12:09:09.994   429  5014 D MediaBufferGroup: creating MemoryDealer
-12-21 12:09:09.995  5355  5504 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 12:09:09.995   443   990 V C2Store : in init
-12-21 12:09:09.995   443   990 V C2Store : loading dll
-12-21 12:09:09.996  5355  5504 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 12:09:09.996  5355  5504 D CCodecConfig: read media type: audio/raw
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 12:09:09.996  5355  5504 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 12:09:09.997  5355  5504 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 12:09:09.997  5355  5504 D CCodecConfig: c2 config diff is Dict {
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 12:09:09.997  5355  5504 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 12:09:09.997  5355  5504 D CCodecConfig: }
-12-21 12:09:09.997  5355  5504 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 12:09:09.997  5355  5504 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 12:09:09.997  5355  5504 D CCodecConfig: no c2 equivalents for track-id
-12-21 12:09:09.997  5355  5504 D CCodecConfig: no c2 equivalents for durationUs
-12-21 12:09:09.997  5355  5504 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 12:09:09.997  5355  5504 D CCodecConfig: no c2 equivalents for flags
-12-21 12:09:09.997  5355  5504 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 12:09:09.997  5355  5504 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t channel-count = 2
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t max-input-size = 65536
-12-21 12:09:09.997  5355  5504 D CCodec  :   string mime = "audio/raw"
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t pcm-encoding = 2
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t sample-rate = 44100
-12-21 12:09:09.997  5355  5504 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t channel-count = 2
-12-21 12:09:09.997  5355  5504 D CCodec  :   string mime = "audio/raw"
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t pcm-encoding = 2
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t sample-rate = 44100
-12-21 12:09:09.997  5355  5504 D CCodec  :   int32_t channel-mask = 0
-12-21 12:09:09.997  5355  5504 D CCodec  : }
-12-21 12:09:10.003  5355  5504 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 12:09:10.003  5355  5504 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 12:09:10.003  5355  5504 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.003  5355  5504 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.003  5355  5504 D CCodecBufferChannel: [c2.android.raw.decoder#140] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
-12-21 12:09:10.003   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.003   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.003  5355  5504 I CCodecBufferChannel: [c2.android.raw.decoder#140] Created output block pool with allocatorID 16 => poolID 30 - OK
-12-21 12:09:10.003  5355  5504 D CCodecBufferChannel: [c2.android.raw.decoder#140] Configured output block pool ids 30 => OK
-12-21 12:09:10.021   443  5505 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
-12-21 12:09:10.026   425   433 V installd: DexInv: --- END '/apex/com.android.os.statsd/javalib/service-statsd.jar' (success) ---
-12-21 12:09:10.028   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.030   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 2 lines
-12-21 12:09:10.031   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.031  5355  5504 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.032   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.037   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.038   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 2 lines
-12-21 12:09:10.039   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.039  1596  3206 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 232 items in 25913ms, 228 inserts 4 updates 0 deletes
-12-21 12:09:10.043   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.043   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 1 line
-12-21 12:09:10.045   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.048  1596  3206 I MediaProvider: Using lower FS for /product/media/audio/ringtones/Ring_Synth_04.ogg
-12-21 12:09:10.051   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.060   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 1 line
-12-21 12:09:10.061   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.059  1596  3206 I MediaProvider: Using lower FS for /product/media/audio/notifications/pixiedust.ogg
-12-21 12:09:10.062   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.080   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 9 lines
-12-21 12:09:10.080   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.082  5108  5129 I ps.pixelmigrat: Waiting for a blocking GC ProfileSaver
-12-21 12:09:10.083  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 12:09:10.083  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 12:09:10.083  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 12:09:10.083   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.087   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.089  1900  5493 D DownloadManager: [7] Finished with status SUCCESS
-12-21 12:09:10.093  5108  5129 I ps.pixelmigrat: WaitForGcToComplete blocked ProfileSaver on RunEmptyCheckpoint for 10.291ms
-12-21 12:09:10.093   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.095  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 12:09:10.095  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 12:09:10.095  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 12:09:10.096   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.112   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 18 lines
-12-21 12:09:10.117   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.119  1596  3206 I MediaProvider: Using lower FS for /product/media/audio/alarms/Alarm_Classic.ogg
-12-21 12:09:10.124  1900  5496 D DownloadManager: [8] Finished with status SUCCESS
-12-21 12:09:10.124   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.128   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 3 lines
-12-21 12:09:10.128   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.131  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 12:09:10.131  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 12:09:10.132  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 12:09:10.134   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.141   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 4 lines
-12-21 12:09:10.142   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.143  5355  5504 D CCodecBufferChannel: [c2.android.raw.decoder#140] MediaCodec discarded an unknown buffer
-12-21 12:09:10.143  5355  5504 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 12:09:10.143  5355  5504 D CCodecBufferChannel: [c2.android.raw.decoder#140] MediaCodec discarded an unknown buffer
-12-21 12:09:10.144  5355  5504 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 12:09:10.144   443  1012 V C2Store : in ~ComponentModule
-12-21 12:09:10.144   443  1012 V C2Store : unloading dll
-12-21 12:09:10.144   443  1012 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71a9ef8ad9a8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 12:09:10.147   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.150   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 2 lines
-12-21 12:09:10.151   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.153  5355  5419 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
-12-21 12:09:10.154  5355  5419 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
-12-21 12:09:10.154   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.160   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.161  5355  5513 D CCodec  : allocate(c2.android.mp3.decoder)
-12-21 12:09:10.161   443   990 V C2Store : in init
-12-21 12:09:10.161   443   990 V C2Store : loading dll
-12-21 12:09:10.162  5355  5513 I CCodec  : Created component [c2.android.mp3.decoder]
-12-21 12:09:10.162  5355  5513 D CCodecConfig: read media type: audio/mpeg
-12-21 12:09:10.163  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 12:09:10.163  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 12:09:10.163  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 12:09:10.166  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 12:09:10.167  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 12:09:10.167  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 12:09:10.167  5355  5513 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 12:09:10.168  5355  5513 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
-12-21 12:09:10.168  5355  5513 D CCodecConfig: c2 config diff is Dict {
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 12:09:10.168  5355  5513 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 12:09:10.168  5355  5513 D CCodecConfig: }
-12-21 12:09:10.168  5355  5513 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
-12-21 12:09:10.168  5355  5513 D CCodecConfig: no c2 equivalents for track-id
-12-21 12:09:10.168  5355  5513 D CCodecConfig: no c2 equivalents for durationUs
-12-21 12:09:10.169  5355  5513 D CCodecConfig: no c2 equivalents for flags
-12-21 12:09:10.169  5355  5513 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 12:09:10.169  5355  5513 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 12:09:10.169  5355  5513 D CCodec  :   int32_t channel-count = 2
-12-21 12:09:10.169  5355  5513 D CCodec  :   int32_t max-input-size = 8192
-12-21 12:09:10.169  5355  5513 D CCodec  :   string mime = "audio/mpeg"
-12-21 12:09:10.169  5355  5513 D CCodec  :   int32_t sample-rate = 44100
-12-21 12:09:10.169  5355  5513 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 12:09:10.169  5355  5513 D CCodec  :   int32_t channel-count = 2
-12-21 12:09:10.169  5355  5513 D CCodec  :   string mime = "audio/raw"
-12-21 12:09:10.169  5355  5513 D CCodec  :   int32_t sample-rate = 44100
-12-21 12:09:10.169  5355  5513 D CCodec  : }
-12-21 12:09:10.177  5355  5513 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 12:09:10.177  5355  5513 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 12:09:10.177  5355  5513 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.177  5355  5513 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.177  5355  5513 D CCodecBufferChannel: [c2.android.mp3.decoder#836] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
-12-21 12:09:10.177   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.178   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.178  5355  5513 I CCodecBufferChannel: [c2.android.mp3.decoder#836] Created output block pool with allocatorID 16 => poolID 31 - OK
-12-21 12:09:10.178  5355  5513 D CCodecBufferChannel: [c2.android.mp3.decoder#836] Configured output block pool ids 31 => OK
-12-21 12:09:10.178   443  5514 D SimpleC2Component: Using output block pool with poolID 31 => got 31 - 0
-12-21 12:09:10.179   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.182   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.183  5355  5513 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.183   443   990 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.184   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.186   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 3 lines
-12-21 12:09:10.186   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.187   443  5514 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
-12-21 12:09:10.187   443  5514 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.188  5355  5436 E FMQ     : grantorIdx must be less than 3
-12-21 12:09:10.190   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.191   497  5414 I chatty  : uid=1000(system) BackgroundDexOp identical 2 lines
-12-21 12:09:10.192   497  5414 I system_server: The ClassLoaderContext is a special shared library.
-12-21 12:09:10.194   497  5414 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~bwQ7hL-RhBmCn1QI71xd4Q==/com.alfareed.app-1pUfqe5qEgoF3Y900Y6GRg==/base.apk pkg=com.alfareed.app isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~bwQ7hL-RhBmCn1QI71xd4Q==/com.alfareed.app-1pUfqe5qEgoF3Y900Y6GRg==/oat classLoaderContext=PCL[]{}
-12-21 12:09:10.195   425   433 V installd: DexInv: --- BEGIN '/data/app/~~bwQ7hL-RhBmCn1QI71xd4Q==/com.alfareed.app-1pUfqe5qEgoF3Y900Y6GRg==/base.apk' ---
-12-21 12:09:10.229  5142  5160 I id.apps.restor: Waiting for a blocking GC ProfileSaver
-12-21 12:09:10.255  5142  5160 I id.apps.restor: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 25.685ms
-12-21 12:09:10.293  1900  5515 D DownloadManager: [9] Starting
-12-21 12:09:10.306  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 12:09:10.306  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 12:09:10.310  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 12:09:10.354  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 12:09:10.354  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 12:09:10.354  1161  4907 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 12:09:10.447  1900  5515 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 12:09:10.447  1900  5515 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 12:09:10.511  1431  1441 I gle.android.gm: Background young concurrent copying GC freed 200875(10MB) AllocSpace objects, 50(2156KB) LOS objects, 38% free, 20MB/32MB, paused 14us total 342.698ms
-12-21 12:09:10.513  1431  1443 W System  : A resource failed to call close.
-12-21 12:09:10.521  5516  5516 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86_64
-12-21 12:09:10.521  5516  5516 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~bwQ7hL-RhBmCn1QI71xd4Q==/com.alfareed.app-1pUfqe5qEgoF3Y900Y6GRg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-21 12:09:10.522  5516  5516 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
-12-21 12:09:10.522  5355  5513 D CCodecBufferChannel: [c2.android.mp3.decoder#836] MediaCodec discarded an unknown buffer
-12-21 12:09:10.524  5355  5419 I ConvertAndroidTest: CONVERT target=MP3 mime=audio/mpeg rate=44100 ch=2 durationMs=2037 decodedSeconds=2.0375510204081633 rms=0.391594220293228 bytes=81502 ms=175
-12-21 12:09:10.524  5355  5419 I TestRunner: finished: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 13:27:24.150  5555  5623 I TestRunner: started: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 13:27:24.156   446   949 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 13:27:24.156   446   949 V C2Store : in ~ComponentModule
+12-21 13:27:24.156   446   949 V C2Store : unloading dll
+12-21 13:27:24.156  5555  5675 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 13:27:24.156  5555  5628 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 13:27:24.160  5555  5628 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 13:27:24.163   429  5642 D MediaBufferGroup: creating MemoryDealer
+12-21 13:27:24.166  5555  5676 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 13:27:24.166   446   949 V C2Store : in init
+12-21 13:27:24.166   446   949 V C2Store : loading dll
+12-21 13:27:24.177  5555  5676 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 13:27:24.177  5555  5676 D CCodecConfig: read media type: audio/raw
+12-21 13:27:24.178  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 13:27:24.178  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 13:27:24.178  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 13:27:24.179  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 13:27:24.179  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 13:27:24.179  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 13:27:24.179  5555  5676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 13:27:24.179  5555  5676 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 13:27:24.179  5555  5676 D CCodecConfig: c2 config diff is Dict {
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 13:27:24.179  5555  5676 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 13:27:24.179  5555  5676 D CCodecConfig: }
+12-21 13:27:24.180  5555  5676 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 13:27:24.180  5555  5676 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 13:27:24.180  5555  5676 D CCodecConfig: no c2 equivalents for track-id
+12-21 13:27:24.180  5555  5676 D CCodecConfig: no c2 equivalents for durationUs
+12-21 13:27:24.180  5555  5676 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 13:27:24.180  5555  5676 D CCodecConfig: no c2 equivalents for flags
+12-21 13:27:24.180  5555  5676 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 13:27:24.180  5555  5676 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t channel-count = 2
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t max-input-size = 65536
+12-21 13:27:24.180  5555  5676 D CCodec  :   string mime = "audio/raw"
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t pcm-encoding = 2
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t sample-rate = 44100
+12-21 13:27:24.180  5555  5676 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t channel-count = 2
+12-21 13:27:24.180  5555  5676 D CCodec  :   string mime = "audio/raw"
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t pcm-encoding = 2
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t sample-rate = 44100
+12-21 13:27:24.180  5555  5676 D CCodec  :   int32_t channel-mask = 0
+12-21 13:27:24.180  5555  5676 D CCodec  : }
+12-21 13:27:24.205  1156  5365 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.205  1156  5365 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.207  1419  3282 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 13:27:24.208  1419  5308 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 13:27:24.210  1419  4425 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 13:27:24.211  1156  5365 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.218  1156  4974 I PTCommittedOperation: Receive new configuration for com.google.android.gms.people
+12-21 13:27:24.231  1156  5027 I anjv    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-21 13:27:24.234  5555  5676 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 13:27:24.234  5555  5676 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 13:27:24.234  5555  5676 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.234  5555  5676 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.234  5555  5676 D CCodecBufferChannel: [c2.android.raw.decoder#864] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+12-21 13:27:24.235   446  1042 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.235   446  1042 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.235  5555  5676 I CCodecBufferChannel: [c2.android.raw.decoder#864] Created output block pool with allocatorID 16 => poolID 30 - OK
+12-21 13:27:24.235  5555  5676 D CCodecBufferChannel: [c2.android.raw.decoder#864] Configured output block pool ids 30 => OK
+12-21 13:27:24.236  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.236  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.237  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.250   446  5677 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
+12-21 13:27:24.258  5555  5676 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.258   446  1042 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.282  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.282  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.284  1156  5027 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.294  1156  5478 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.294  1156  5478 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.294  1156  5478 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.361  5555  5676 D CCodecBufferChannel: [c2.android.raw.decoder#864] MediaCodec discarded an unknown buffer
+12-21 13:27:24.361  5555  5676 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-21 13:27:24.361  5555  5676 D CCodecBufferChannel: [c2.android.raw.decoder#864] MediaCodec discarded an unknown buffer
+12-21 13:27:24.364  5555  5623 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
+12-21 13:27:24.367  5555  5623 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
+12-21 13:27:24.372  5555  5681 D CCodec  : allocate(c2.android.mp3.decoder)
+12-21 13:27:24.372   446   949 V C2Store : in init
+12-21 13:27:24.372   446   949 V C2Store : loading dll
+12-21 13:27:24.373  5555  5676 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 13:27:24.374   446  1042 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x74a7a2bae818 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 13:27:24.374   446  1042 V C2Store : in ~ComponentModule
+12-21 13:27:24.374   446  1042 V C2Store : unloading dll
+12-21 13:27:24.374  5555  5681 I CCodec  : Created component [c2.android.mp3.decoder]
+12-21 13:27:24.374  5555  5681 D CCodecConfig: read media type: audio/mpeg
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 13:27:24.375  5555  5681 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 13:27:24.375  5555  5681 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-21 13:27:24.375  5555  5681 D CCodecConfig: c2 config diff is Dict {
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 13:27:24.375  5555  5681 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 13:27:24.375  5555  5681 D CCodecConfig: }
+12-21 13:27:24.375  5555  5681 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-21 13:27:24.376  5555  5681 D CCodecConfig: no c2 equivalents for track-id
+12-21 13:27:24.376  5555  5681 D CCodecConfig: no c2 equivalents for durationUs
+12-21 13:27:24.376  5555  5681 D CCodecConfig: no c2 equivalents for flags
+12-21 13:27:24.376  5555  5681 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 13:27:24.376  5555  5681 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 13:27:24.376  5555  5681 D CCodec  :   int32_t channel-count = 2
+12-21 13:27:24.376  5555  5681 D CCodec  :   int32_t max-input-size = 8192
+12-21 13:27:24.376  5555  5681 D CCodec  :   string mime = "audio/mpeg"
+12-21 13:27:24.376  5555  5681 D CCodec  :   int32_t sample-rate = 44100
+12-21 13:27:24.376  5555  5681 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 13:27:24.376  5555  5681 D CCodec  :   int32_t channel-count = 2
+12-21 13:27:24.376  5555  5681 D CCodec  :   string mime = "audio/raw"
+12-21 13:27:24.376  5555  5681 D CCodec  :   int32_t sample-rate = 44100
+12-21 13:27:24.376  5555  5681 D CCodec  : }
+12-21 13:27:24.386  1419  4425 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 13:27:24.386  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.386  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.386  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.387  1419  4425 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 13:27:24.388  1419  5308 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 13:27:24.390  1156  5479 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_api_phone
+12-21 13:27:24.401  5555  5681 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 13:27:24.401  5555  5681 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 13:27:24.402  5555  5681 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.402  5555  5681 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.402  5555  5681 D CCodecBufferChannel: [c2.android.mp3.decoder#25] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+12-21 13:27:24.402   446   949 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.402   446   949 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.402  5555  5681 I CCodecBufferChannel: [c2.android.mp3.decoder#25] Created output block pool with allocatorID 16 => poolID 31 - OK
+12-21 13:27:24.402  5555  5681 D CCodecBufferChannel: [c2.android.mp3.decoder#25] Configured output block pool ids 31 => OK
+12-21 13:27:24.403   446  5682 D SimpleC2Component: Using output block pool with poolID 31 => got 31 - 0
+12-21 13:27:24.407  5555  5681 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.407   446   949 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.410   446  5682 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-21 13:27:24.411   446  5682 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.411  5555  5637 E FMQ     : grantorIdx must be less than 3
+12-21 13:27:24.476  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.476  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.476  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.553  1419  5695 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 13:27:24.555  1419  4425 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 13:27:24.557  1419  5693 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 13:27:24.608  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 13:27:24.608  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 13:27:24.611  1156  4426 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 13:27:24.622  1156  5679 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_api_proxy
+12-21 13:27:24.624  1156  1170 I .gms.persisten: Background young concurrent copying GC freed 105289(5502KB) AllocSpace objects, 15(548KB) LOS objects, 34% free, 10MB/16MB, paused 2.864ms total 145.819ms
+12-21 13:27:24.665  1419  5696 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 13:27:24.666  1419  5696 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 13:27:24.667  1419  5693 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 13:27:24.673  1156  5703 I PTCommittedOperation: Receive new configuration for com.google.android.gms.reminders
+12-21 13:27:24.715  5555  5681 D CCodecBufferChannel: [c2.android.mp3.decoder#25] MediaCodec discarded an unknown buffer
+12-21 13:27:24.715  5555  5681 D CCodecBufferChannel: [c2.android.mp3.decoder#25] MediaCodec discarded an unknown buffer
+12-21 13:27:24.716  5555  5623 I ConvertAndroidTest: CONVERT target=MP3 mime=audio/mpeg rate=44100 ch=2 durationMs=2037 decodedSeconds=2.0375510204081633 rms=0.391594220293228 bytes=81502 ms=209
+12-21 13:27:24.716  5555  5623 I TestRunner: finished: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
