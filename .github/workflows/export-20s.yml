@@ -100,13 +100,18 @@ jobs:
       - name: Compare against the model Windows runs
         if: always()
         run: |
+          python onnx-export/verify_against_windows.py \
+            --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --onnx model_20s.onnx --length ${{ github.event.inputs.length_samples }} \
+            --audio mix.wav --mode torch --ref windows_ref.npy || true
+          ls -l windows_ref.npy 2>/dev/null || true
           for g in model_20s.onnx model_20s_mm.onnx model_20s_fused.onnx; do
-            if [ -f "$g" ]; then
+            if [ -f "$g" ] && [ -f windows_ref.npy ]; then
               echo "===== $g ====="
               python onnx-export/verify_against_windows.py \
                 --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
-                --onnx "$g" --length ${{ github.event.inputs.length_samples }} --audio mix.wav || true
-              mv windows_vs_onnx.json "windows_vs_${g%.onnx}.json" 2>/dev/null || true
+                --onnx "$g" --length ${{ github.event.inputs.length_samples }} \
+                --audio mix.wav --mode onnx --ref windows_ref.npy || true
             fi
           done
 
