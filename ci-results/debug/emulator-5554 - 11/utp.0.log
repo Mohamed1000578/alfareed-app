@@ -22,6 +22,7 @@ INFO: Running Android Instrumentation driver.
 INFO: Stop logcat streaming.
 INFO: Uninstalling com.alfareed.app for device emulator-5554.
 INFO: Uninstalling com.alfareed.app.test for device emulator-5554.
+INFO: Execute com.alfareed.app.BotDeviceAndroidTest.theDeviceBlockCarriesMakerModelAndType: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToAiffWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToMp3IsPlayable: PASSED
@@ -31,6 +32,18 @@ INFO: Execute com.alfareed.app.DenoiseAndroidTest.modelDecryptsAndTheSessionRuns
 INFO: Execute com.alfareed.app.DenoiseAndroidTest.denoiseWritesSaneAudio: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogCopyReachesTheClipboard: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogIsWrittenInTheReferenceFormat: PASSED
+SEVERE: Execute com.alfareed.app.MenuScreensAndroidTest.everyMenuScreenIsPhotographed: FAILED
+java.lang.AssertionError: java.lang.AssertionError: the options menu button must be on the main screen
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at org.junit.Assert.assertNotNull(Assert.java:713)
+at com.alfareed.app.MenuScreensAndroidTest.everyMenuScreenIsPhotographed(MenuScreensAndroidTest.kt:115)
+
+java.lang.AssertionError: the options menu button must be on the main screen
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at org.junit.Assert.assertNotNull(Assert.java:713)
+at com.alfareed.app.MenuScreensAndroidTest.everyMenuScreenIsPhotographed(MenuScreensAndroidTest.kt:115)
 INFO: Execute com.alfareed.app.MossAndroidTest.theFrequencyToolMatchesTheProgramsStem: PASSED
 INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage: PASSED
 INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aFourSecondClipSeparatesWithTwoChannels: PASSED
