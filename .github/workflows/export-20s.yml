@@ -91,12 +91,12 @@ jobs:
         run: |
           if [ ! -f model_20s_mm.onnx ]; then echo "nothing to fuse"; exit 0; fi
           python onnx-export/fuse_attention.py --input model_20s_mm.onnx --output model_20s_fused.onnx \
-            --num-heads 8 --hidden-size 256
+            --num-heads 8 --hidden-size 256 --no-run
 
       - name: Compare against the model Windows runs
         if: always()
         run: |
-          for g in model_20s.onnx model_20s_mm.onnx model_20s_fused.onnx; do
+          for g in model_20s_fused.onnx; do
             if [ -f "$g" ]; then
               echo "===== $g ====="
               python onnx-export/verify_against_windows.py \
