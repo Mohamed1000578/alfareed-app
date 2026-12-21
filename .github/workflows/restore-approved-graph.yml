@@ -1,0 +1,75 @@
+name: restore-approved-tracks-graph
+
+# Puts the approved htdemucs_6s graph back on Hugging Face main.
+#
+# The graph the app ships is a7.alfm inside the CI bundle; the ONNX it wraps is
+# 110,637,443 bytes with sha256 95dde167b9045ca52a8ffe0a9383bca05a645285ca560e61bf33c8dac0c0da6d.
+# Re-exports overwrote demucs/htdemucs_6s_full.onnx on main, so this rebuilds the exact
+# bytes from the bundle the device tests already ran on and uploads them again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_sha:
+        description: "Hugging Face commit of alfareed-android-ci holding the approved a7.alfm"
+        required: true
+        default: "1878528868cd6b7b6d9971c6951c26862adb1fad"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install --quiet cryptography onnxruntime huggingface_hub numpy
+
+      - name: Rebuild the approved graph from the bundle asset
+        run: |
+          curl -sSL -o /tmp/bundle.zip "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${{ github.event.inputs.bundle_sha }}/alfareed-android-ci.zip"
+          ls -l /tmp/bundle.zip
+          unzip -o -j /tmp/bundle.zip 'app/src/main/assets/a7.alfm' -d /tmp/asset
+          python3 - <<'PY'
+import hashlib, hmac, zlib
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+OBF = [-83,-44,61,-54,-81,-39,-88,45,61,76,-25,-108,14,100,-97,-108,
+       108,91,52,114,-50,-84,69,-29,111,13,-39,22,74,27,-44,-66]
+MASK = [-97,82,94,-57,67,71,43,1,94,91,9,76,-92,-121,-66,-48,
+        -54,-10,69,-64,-50,58,-94,59,-3,-41,-86,-88,-97,-67,30,65]
+KEY = bytes(((a & 0xFF) ^ (b & 0xFF)) for a, b in zip(OBF, MASK))
+MAC_KEY = hashlib.sha256(KEY + b"alfareed-model-mac").digest()
+d = open('/tmp/asset/a7.alfm','rb').read()
+assert d[:4] == b'ALFM'
+iv, ct, tag = d[5:21], d[21:-32], d[-32:]
+assert hmac.new(MAC_KEY, ct, hashlib.sha256).digest() == tag, 'mac mismatch'
+dec = Cipher(algorithms.AES(KEY), modes.CTR(iv)).decryptor()
+plain = zlib.decompress(dec.update(ct) + dec.finalize(), 15)
+want = '95dde167b9045ca52a8ffe0a9383bca05a645285ca560e61bf33c8dac0c0da6d'
+got = hashlib.sha256(plain).hexdigest()
+print('restored bytes=%d sha256=%s' % (len(plain), got))
+assert got == want, 'the bundle does not hold the approved graph: %s' % got
+open('/tmp/htdemucs_6s_full.onnx','wb').write(plain)
+print('wrote /tmp/htdemucs_6s_full.onnx')
+PY
+
+      - name: Upload it back to main
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_full.onnx
+        run: |
+          ls -l /tmp/htdemucs_6s_full.onnx
+          sha256sum /tmp/htdemucs_6s_full.onnx
+          python tools/hf_upload_files.py
