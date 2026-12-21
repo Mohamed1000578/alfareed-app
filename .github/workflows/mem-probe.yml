@@ -1,0 +1,57 @@
+name: mem-probe
+
+# Where the 20 s peak goes. Four independent processes, each one variant.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: T1_20S, extra: "--threads 1 --arena off --mem-pattern off"}
+          - {tag: HALF_20S, extra: "--truncate-at m.layers.8. --arena off"}
+          - {tag: INT8_20S, extra: "--quantize --arena off"}
+          - {tag: INT8_8S, extra: "--quantize --arena off", len: 352800}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnxruntime==1.19.2 onnx==1.16.2 "numpy<2.0"
+      - name: Fetch the graph
+        run: |
+          curl -sSL -o model_20s.onnx "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/model_20s.onnx"
+          ls -l model_20s.onnx; free -m | head -2
+      - name: Probe
+        run: |
+          LEN=${{ matrix.len || 881559 }}
+          python onnx-export/mem_probe.py --tag ${{ matrix.tag }} --onnx model_20s.onnx --length $LEN ${{ matrix.extra }} || echo "PROBE FAILED exit $?"
+          free -m | head -2
+      - name: Record
+        if: always()
+        run: |
+          mkdir -p ci-results-probe-${{ matrix.tag }}
+          echo "see the step log" > ci-results-probe-${{ matrix.tag }}/p.txt
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-probe-${{ matrix.tag }}
+          git commit -m "ci: mem probe ${{ matrix.tag }} $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
