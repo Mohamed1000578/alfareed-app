@@ -69,12 +69,33 @@ mp3 = "/tmp/librivox128.mp3"
 if not os.path.exists(mp3):
     sh(["curl", "-sL", "--retry", "3", "-o", mp3, SRC_URL])
 print("MP3 bytes=%d" % os.path.getsize(mp3), flush=True)
+import soundfile as sf  # noqa: E402
+
 src_wav = "/tmp/src48.wav"
 if not os.path.exists(src_wav):
-    sh(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR),
-        "-c:a", "pcm_f32le", src_wav])
-
-import soundfile as sf  # noqa: E402
+    decoded = None
+    try:
+        data, sr0 = sf.read(mp3, dtype="float32", always_2d=False)
+        data = np.asarray(data, dtype=np.float32)
+        if data.ndim > 1:
+            data = data.mean(axis=1)
+        data = data.reshape(-1)
+        if sr0 != SR:
+            import librosa
+            data = librosa.resample(data, orig_sr=sr0, target_sr=SR)
+        sf.write(src_wav, data, SR, subtype="FLOAT")
+        decoded = "soundfile sr_in=%d" % sr0
+    except Exception as e:  # noqa: BLE001
+        print("DECODE soundfile failed: %s: %s" % (type(e).__name__, str(e)[:200]), flush=True)
+    if decoded is None:
+        if not shutil.which("ffmpeg"):
+            raise SystemExit("no mp3 decoder available")
+        r = sh(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", str(SR),
+                "-c:a", "pcm_f32le", src_wav])
+        if r.returncode != 0:
+            raise SystemExit("ffmpeg failed")
+        decoded = "ffmpeg"
+    print("DECODE %s" % decoded, flush=True)
 
 src, sr = sf.read(src_wav, dtype="float32")
 assert sr == SR, sr
