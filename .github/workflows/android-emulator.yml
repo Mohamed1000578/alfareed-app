@@ -68,6 +68,17 @@ jobs:
         working-directory: project
         run: ./gradlew --no-daemon -PalfareedX86 assembleDebug assembleDebugAndroidTest
 
+      - name: Build the minified release APK (R8 keep rules)
+        # R8 is on for the release build with a narrow keep list, so this is the build where a
+        # missing keep rule shows up. It is allowed to fail so the emulator result still lands;
+        # the outcome and the log tail are written into summary.txt.
+        id: release
+        continue-on-error: true
+        working-directory: project
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PalfareedX86 assembleRelease --console=plain 2>&1 | tee /tmp/release-build.log
+
       - name: Run the JVM unit tests
         # A failing unit test must not hide the emulator result, so this step is allowed to
         # fail and the job is failed at the end instead. The `|| echo` that used to be here
@@ -138,6 +149,14 @@ jobs:
             dev_sinc=$(grep -rh "SINCSTREAM" ci-results 2>/dev/null | head -5)
             if [ -n "$jvm_sinc" ]; then echo "$jvm_sinc"; else echo "SINCSTREAM line not found in the JVM results"; fi
             if [ -n "$dev_sinc" ]; then echo "$dev_sinc"; else echo "SINCSTREAM line not found in the device logs"; fi
+            echo
+            echo "== RELEASE BUILD =="
+            echo "release_step_outcome: ${{ steps.release.outcome }}"
+            tail -80 /tmp/release-build.log 2>/dev/null || echo "no release build log"
+            grep -nE "R8|Missing class|ERROR:|FAILURE:|Caused by" /tmp/release-build.log 2>/dev/null | head -40 || true
+            echo
+            echo "== MOSS =="
+            grep -rh "MOSS" ci-results project/app/build/test-results 2>/dev/null | head -20 || echo "MOSS line not found"
             echo
             echo "== logcat =="
             ls ci-results || true
