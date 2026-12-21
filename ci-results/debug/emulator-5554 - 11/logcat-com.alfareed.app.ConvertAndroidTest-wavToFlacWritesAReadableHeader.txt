@@ -1,64 +1,71 @@
-12-21 16:49:44.957  5405  5432 I TestRunner: started: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
-12-21 16:49:44.962  5405  5435 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 16:49:44.965  5405  5435 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 16:49:44.966   428  5472 D MediaBufferGroup: creating MemoryDealer
-12-21 16:49:44.967  5405  5476 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 16:49:44.967   436   971 V C2Store : in init
-12-21 16:49:44.967   436   971 V C2Store : loading dll
-12-21 16:49:44.968  5405  5476 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 16:49:44.968  5405  5476 D CCodecConfig: read media type: audio/raw
-12-21 16:49:44.969  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 16:49:44.969  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 16:49:44.969  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 16:49:44.970  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 16:49:44.970  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 16:49:44.970  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 16:49:44.970  5405  5476 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 16:49:44.971  5405  5476 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 16:49:44.971  5405  5476 D CCodecConfig: c2 config diff is Dict {
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 16:49:44.971  5405  5476 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 16:49:44.971  5405  5476 D CCodecConfig: }
-12-21 16:49:44.971  5405  5476 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 16:49:44.971  5405  5476 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 16:49:44.972  5405  5476 D CCodecConfig: no c2 equivalents for track-id
-12-21 16:49:44.972  5405  5476 D CCodecConfig: no c2 equivalents for durationUs
-12-21 16:49:44.972  5405  5476 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 16:49:44.972  5405  5476 D CCodecConfig: no c2 equivalents for flags
-12-21 16:49:44.972  5405  5476 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 16:49:44.972  5405  5476 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t channel-count = 2
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t max-input-size = 65536
-12-21 16:49:44.972  5405  5476 D CCodec  :   string mime = "audio/raw"
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t pcm-encoding = 2
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t sample-rate = 44100
-12-21 16:49:44.972  5405  5476 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t channel-count = 2
-12-21 16:49:44.972  5405  5476 D CCodec  :   string mime = "audio/raw"
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t pcm-encoding = 2
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t sample-rate = 44100
-12-21 16:49:44.972  5405  5476 D CCodec  :   int32_t channel-mask = 0
-12-21 16:49:44.972  5405  5476 D CCodec  : }
-12-21 16:49:44.973  5405  5476 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 16:49:44.973  5405  5476 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 16:49:44.973  5405  5476 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:44.973  5405  5476 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:44.973  5405  5476 D CCodecBufferChannel: [c2.android.raw.decoder#502] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
-12-21 16:49:44.973   436   971 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:44.973   436   971 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:44.974  5405  5476 I CCodecBufferChannel: [c2.android.raw.decoder#502] Created output block pool with allocatorID 16 => poolID 32 - OK
-12-21 16:49:44.974  5405  5476 D CCodecBufferChannel: [c2.android.raw.decoder#502] Configured output block pool ids 32 => OK
-12-21 16:49:44.992   436  5477 D SimpleC2Component: Using output block pool with poolID 32 => got 32 - 0
-12-21 16:49:44.998  5405  5476 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:44.998   436   971 E FMQ     : grantorIdx must be less than 3
-12-21 16:49:45.088  5405  5476 D CCodecBufferChannel: [c2.android.raw.decoder#502] MediaCodec discarded an unknown buffer
-12-21 16:49:45.088  5405  5476 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 16:49:45.088  5405  5476 D CCodecBufferChannel: [c2.android.raw.decoder#502] MediaCodec discarded an unknown buffer
-12-21 16:49:45.090  5405  5432 I ConvertAndroidTest: CONVERT target=FLAC bytes=50931 rate=44100 channels=2 bits=16 samples=88200
-12-21 16:49:45.090  5405  5432 I TestRunner: finished: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
+12-21 17:15:30.724  5674  5726 I TestRunner: started: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
+12-21 17:15:30.738  5674  5729 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 17:15:30.757  5674  5729 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 17:15:30.764   429  5762 D MediaBufferGroup: creating MemoryDealer
+12-21 17:15:30.784  5674  5774 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 17:15:30.784   452   960 V C2Store : in init
+12-21 17:15:30.784   452   960 V C2Store : loading dll
+12-21 17:15:30.785  5674  5774 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 17:15:30.785  5674  5774 D CCodecConfig: read media type: audio/raw
+12-21 17:15:30.787  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 17:15:30.787  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 17:15:30.787  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 17:15:30.787  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 17:15:30.787  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 17:15:30.788  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 17:15:30.788  5674  5774 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 17:15:30.788  5674  5774 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 17:15:30.788  5674  5774 D CCodecConfig: c2 config diff is Dict {
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 17:15:30.788  5674  5774 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 17:15:30.788  5674  5774 D CCodecConfig: }
+12-21 17:15:30.789  5674  5774 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 17:15:30.789  5674  5774 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 17:15:30.789  5674  5774 D CCodecConfig: no c2 equivalents for track-id
+12-21 17:15:30.789  5674  5774 D CCodecConfig: no c2 equivalents for durationUs
+12-21 17:15:30.789  5674  5774 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 17:15:30.789  5674  5774 D CCodecConfig: no c2 equivalents for flags
+12-21 17:15:30.789  5674  5774 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 17:15:30.789  5674  5774 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t channel-count = 2
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t max-input-size = 65536
+12-21 17:15:30.789  5674  5774 D CCodec  :   string mime = "audio/raw"
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t pcm-encoding = 2
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t sample-rate = 44100
+12-21 17:15:30.789  5674  5774 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t channel-count = 2
+12-21 17:15:30.789  5674  5774 D CCodec  :   string mime = "audio/raw"
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t pcm-encoding = 2
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t sample-rate = 44100
+12-21 17:15:30.789  5674  5774 D CCodec  :   int32_t channel-mask = 0
+12-21 17:15:30.789  5674  5774 D CCodec  : }
+12-21 17:15:30.789  5674  5774 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 17:15:30.789  5674  5774 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 17:15:30.790  5674  5774 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.790  5674  5774 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.790  5674  5774 D CCodecBufferChannel: [c2.android.raw.decoder#518] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
+12-21 17:15:30.790   452  1012 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.790   452  1012 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.790  5674  5774 I CCodecBufferChannel: [c2.android.raw.decoder#518] Created output block pool with allocatorID 16 => poolID 32 - OK
+12-21 17:15:30.790  5674  5774 D CCodecBufferChannel: [c2.android.raw.decoder#518] Configured output block pool ids 32 => OK
+12-21 17:15:30.790   452  5775 D SimpleC2Component: Using output block pool with poolID 32 => got 32 - 0
+12-21 17:15:30.791  5674  5689 I om.alfareed.ap: Background concurrent copying GC freed 1110(118KB) AllocSpace objects, 59(27MB) LOS objects, 49% free, 2324KB/4648KB, paused 62us total 113.097ms
+12-21 17:15:30.793  5674  5774 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.793   452  1012 E FMQ     : grantorIdx must be less than 3
+12-21 17:15:30.808  4210  5284 I ConfigUpdater: Update downloaded, starting installation
+12-21 17:15:30.809  4210  5284 I ConfigUpdater: doneInstall
+12-21 17:15:30.810  2090  5504 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt via provider delete
+12-21 17:15:30.818  1793  1855 W ModernMediaScanner: Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt
+12-21 17:15:30.819  1793  1855 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-21 17:15:30.829  2090  5504 V DownloadManager: Deleting /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt via provider delete
+12-21 17:15:30.830  5674  5774 D CCodecBufferChannel: [c2.android.raw.decoder#518] MediaCodec discarded an unknown buffer
+12-21 17:15:30.830  5674  5774 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-21 17:15:30.830  5674  5774 D CCodecBufferChannel: [c2.android.raw.decoder#518] MediaCodec discarded an unknown buffer
+12-21 17:15:30.832  5674  5726 I ConvertAndroidTest: CONVERT target=FLAC bytes=50931 rate=44100 channels=2 bits=16 samples=88200
+12-21 17:15:30.832  5674  5726 I TestRunner: finished: wavToFlacWritesAReadableHeader(com.alfareed.app.ConvertAndroidTest)
