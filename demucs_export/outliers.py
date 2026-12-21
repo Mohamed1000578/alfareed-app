@@ -18,7 +18,7 @@ _ns = {}
 exec(compile(_src.split("def main()")[0], "pfx", "exec"), _ns)
 Core, load, reference_clip = _ns["Core"], _ns["load"], _ns["reference_clip"]
 _ext_src = open(os.path.join(os.path.dirname(__file__), "norm_outside.py")).read()
-_ns2 = {}
+_ns2 = {"__file__": os.path.join(os.path.dirname(os.path.abspath(__file__)), "norm_outside.py")}
 exec(compile(_ext_src.split("\ndef main():")[0], "pfx2", "exec"), _ns2)
 CoreExt = _ns2["CoreExt"]
 
