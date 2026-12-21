@@ -24,11 +24,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet "numpy<2" onnx==1.16.2 onnxruntime==1.19.2 soundfile huggingface_hub
+          pip install --quiet torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "numpy<2" onnx==1.16.2 onnxruntime==1.19.2 soundfile huggingface_hub yamlargparse librosa
           python -c "import torch, onnx, onnxruntime; print('torch', torch.__version__, 'ort', onnxruntime.__version__)"
 
       - name: Export and verify
-        run: python moss_export/export_moss_dynamic.py /tmp/mossformer2_se_48k_dynamic.onnx
+        run: |
+          mkdir -p ci-results-moss
+          python moss_export/export_moss_dynamic.py /tmp/mossformer2_se_48k_dynamic.onnx
 
       - name: Fingerprints
         if: always()
