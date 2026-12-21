@@ -179,7 +179,15 @@ jobs:
           # 6 GB: the tracks graph needs more than the 2 GB a default pixel_5 AVD has
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 6144
           working-directory: project
-          script: bash ../ci/run_device_tests.sh
+          # the emulator only exists while this action runs, so the audio the test writes has to
+          # come off it here; the test's own exit code is kept
+          script: |
+            status=0
+            bash ../ci/run_device_tests.sh || status=$?
+            mkdir -p ../ci-results
+            adb pull /sdcard/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || true
+            ls -l ../ci-results/sep_out || true
+            exit $status
 
       - name: Fail the job if the JVM tests failed
         if: always()
