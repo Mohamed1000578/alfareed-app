@@ -1,81 +1,110 @@
-run_id: 50727550555
-sha: 27f43264e05fcde129a41751488e7f3ca012980d
-status: cancelled
-jvm_step_outcome: cancelled
+run_id: 50728412163
+sha: 290452c32a25c4315d8532caf31d870baa4ceffb
+status: failure
+jvm_step_outcome: success
 device_xml: 43
 jvm_xml: 42
 
-
+project/app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 11-_app-.xml
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="12" failures="1" errors="0" skipped="0" time="56.361" timestamp="2026-12-21T04:40:34" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.28" />
+  <testcase name="wavToOggIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.395">
+    <failure>java.lang.AssertionError: OGG sample rate expected:&lt;44100&gt; but was:&lt;48000&gt;
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.failNotEquals(Assert.java:835)
+at org.junit.Assert.assertEquals(Assert.java:120)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:118)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:173)
+</failure>
+  </testcase>
+  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.332" />
+  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.151" />
+  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.11" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.348" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.06" />
+  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="23.759" />
+  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.001" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.025" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="4.568" />
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="24.116" />
+</testsuite>
 == JVM unit tests ==
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.Uvr4BandTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.Uvr4BandTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.Uvr4BandTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:56" hostname="runnervmee2he" time="1.68">
+<testsuite name="com.alfareed.app.Uvr4BandTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:54" hostname="runnervmee2he" time="2.539">
   <properties/>
-  <testcase name="matchesTheRealPipeline" classname="com.alfareed.app.Uvr4BandTest" time="1.68"/>
+  <testcase name="matchesTheRealPipeline" classname="com.alfareed.app.Uvr4BandTest" time="2.539"/>
   <system-out><![CDATA[UVR4BAND frames=276 rows=673 maxErr=9.536743E-7
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossPipelineTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MossPipelineTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MossPipelineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.156">
+<testsuite name="com.alfareed.app.MossPipelineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.171">
   <properties/>
-  <testcase name="theMaskedSpectrumComesBackAsTorchSFrequencyResult" classname="com.alfareed.app.MossPipelineTest" time="0.156"/>
+  <testcase name="theMaskedSpectrumComesBackAsTorchSFrequencyResult" classname="com.alfareed.app.MossPipelineTest" time="0.171"/>
   <system-out><![CDATA[MOSSPIPE worst=5.466863512992859E-7 at=0 corr=1.0000000000734066
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnModelTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnModelTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnModelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.583">
+<testsuite name="com.alfareed.app.DfnModelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.786">
   <properties/>
-  <testcase name="matchesLibDfOutput" classname="com.alfareed.app.DfnModelTest" time="0.583"/>
+  <testcase name="matchesLibDfOutput" classname="com.alfareed.app.DfnModelTest" time="0.786"/>
   <system-out><![CDATA[DFNMODEL in_rms=0.09279914592103224 out_rms=0.08979708441891274 ref_rms=0.08978810461487832 corr=0.9999999876047373 ratio=1.0001000110657523
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnReferenceTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnReferenceTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnReferenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.197">
+<testsuite name="com.alfareed.app.DfnReferenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:55" hostname="runnervmee2he" time="0.296">
   <properties/>
-  <testcase name="spectrumAndFeaturesMatchLibDf" classname="com.alfareed.app.DfnReferenceTest" time="0.197"/>
+  <testcase name="spectrumAndFeaturesMatchLibDf" classname="com.alfareed.app.DfnReferenceTest" time="0.296"/>
   <testcase name="erbBandsMatchLibDf" classname="com.alfareed.app.DfnReferenceTest" time="0.0"/>
   <system-out><![CDATA[REFERR stft=7.4505806E-9 erb=1.9073486E-6 spec=1.1920929E-7
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ConvertEncodersTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ConvertEncodersTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.ConvertEncodersTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.031">
+<testsuite name="com.alfareed.app.ConvertEncodersTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.037">
   <properties/>
-  <testcase name="mp3IsWrittenAtThePromisedBitRate" classname="com.alfareed.app.ConvertEncodersTest" time="0.022"/>
-  <testcase name="aiffHeaderDescribesTheAudio" classname="com.alfareed.app.ConvertEncodersTest" time="0.009"/>
+  <testcase name="mp3IsWrittenAtThePromisedBitRate" classname="com.alfareed.app.ConvertEncodersTest" time="0.029"/>
+  <testcase name="aiffHeaderDescribesTheAudio" classname="com.alfareed.app.ConvertEncodersTest" time="0.008"/>
   <system-out><![CDATA[MP3TEST frames=40 seconds=1.0448979591836736 bytes=41796
 AIFFTEST bytes=176454 frames=44100 rate=44100
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.Uvr4BandStreamTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.Uvr4BandStreamTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.Uvr4BandStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:27" hostname="runnervmee2he" time="28.835">
+<testsuite name="com.alfareed.app.Uvr4BandStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:11" hostname="runnervmee2he" time="43.886">
   <properties/>
-  <testcase name="theResultDoesNotDependOnHowTheAudioArrives" classname="com.alfareed.app.Uvr4BandStreamTest" time="28.835"/>
+  <testcase name="theResultDoesNotDependOnHowTheAudioArrives" classname="com.alfareed.app.Uvr4BandStreamTest" time="43.886"/>
   <system-out><![CDATA[UPCONVERTER=libsoxr-hq
 UV4STREAM small=396480 large=396480
 UV4STREAM maxErr=0.0
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrResampleTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrResampleTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrResampleTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.01">
+<testsuite name="com.alfareed.app.UvrResampleTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.016">
   <properties/>
-  <testcase name="upsamplingMatchesScipy" classname="com.alfareed.app.UvrResampleTest" time="0.005"/>
-  <testcase name="matchesScipyResamplePoly" classname="com.alfareed.app.UvrResampleTest" time="0.001"/>
+  <testcase name="upsamplingMatchesScipy" classname="com.alfareed.app.UvrResampleTest" time="0.007"/>
+  <testcase name="matchesScipyResamplePoly" classname="com.alfareed.app.UvrResampleTest" time="0.002"/>
   <testcase name="theLongFilterMatchesScipyToo" classname="com.alfareed.app.UvrResampleTest" time="0.0">
     <skipped/>
   </testcase>
-  <testcase name="theResultDoesNotDependOnHowTheStreamIsFed" classname="com.alfareed.app.UvrResampleTest" time="0.003"/>
+  <testcase name="theResultDoesNotDependOnHowTheStreamIsFed" classname="com.alfareed.app.UvrResampleTest" time="0.007"/>
   <system-out><![CDATA[UVRRESAMPLE up=2 down=1 len=1366 maxErr=1.7881393E-7
 UVRRESAMPLE up=3 down=1 len=2049 maxErr=1.7881393E-7
 UVRRESAMPLE up=1 down=3 len=1366 maxErr=2.3841858E-7
@@ -83,11 +112,11 @@ UVRRESAMPLE up=1 down=2 len=683 maxErr=1.7881393E-7
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrStftTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrStftTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrStftTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.008">
+<testsuite name="com.alfareed.app.UvrStftTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.009">
   <properties/>
-  <testcase name="framesMatchLibrosa" classname="com.alfareed.app.UvrStftTest" time="0.002"/>
+  <testcase name="framesMatchLibrosa" classname="com.alfareed.app.UvrStftTest" time="0.003"/>
   <testcase name="roundTripReturnsTheSignal" classname="com.alfareed.app.UvrStftTest" time="0.006"/>
   <testcase name="theHopIsTheModelsOwn" classname="com.alfareed.app.UvrStftTest" time="0.0"/>
   <testcase name="thePreFilterMatchesUvr" classname="com.alfareed.app.UvrStftTest" time="0.0"/>
@@ -97,97 +126,542 @@ UVRFILTER ok
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrNormaliserTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrNormaliserTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrNormaliserTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.022">
+<testsuite name="com.alfareed.app.UvrNormaliserTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.033">
   <properties/>
-  <testcase name="theDivisorIsTheFilteredMagnitudePeak" classname="com.alfareed.app.UvrNormaliserTest" time="0.022"/>
+  <testcase name="theDivisorIsTheFilteredMagnitudePeak" classname="com.alfareed.app.UvrNormaliserTest" time="0.033"/>
   <system-out><![CDATA[UVRNORM magPeak=180.17307 timePeak=0.89
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ChannelLayoutTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ChannelLayoutTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.ChannelLayoutTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.002">
+<testsuite name="com.alfareed.app.ChannelLayoutTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.003">
   <properties/>
-  <testcase name="planarBecomesInterleaved" classname="com.alfareed.app.ChannelLayoutTest" time="0.001"/>
+  <testcase name="planarBecomesInterleaved" classname="com.alfareed.app.ChannelLayoutTest" time="0.002"/>
   <testcase name="shortInputIsPaddedNotDropped" classname="com.alfareed.app.ChannelLayoutTest" time="0.0"/>
   <testcase name="roundTripIsLossless" classname="com.alfareed.app.ChannelLayoutTest" time="0.0"/>
   <testcase name="interleavedBecomesPlanar" classname="com.alfareed.app.ChannelLayoutTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
-project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.EncryptedFileStoreTest.xml
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.EncryptedFileStoreTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.EncryptedFileStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.022">
+<testsuite name="com.alfareed.app.EncryptedFileStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.023">
   <properties/>
   <testcase name="tamperedFileIsRejected" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.003"/>
-  <testcase name="wrongFingerprintDeletesTheDownload" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.007"/>
-  <testcase name="encryptThenDecryptReturnsTheSameBytes" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.012"/>
+  <testcase name="wrongFingerprintDeletesTheDownload" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.006"/>
+  <testcase name="encryptThenDecryptReturnsTheSameBytes" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ChainTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.ChainTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.028">
+  <properties/>
+  <testcase name="trimThenResampleProducesExpectedDuration" classname="com.alfareed.app.ChainTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.FftMixedTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.FftMixedTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.048">
+  <properties/>
+  <testcase name="matchesTheDirectTransformFor960Points" classname="com.alfareed.app.FftMixedTest" time="0.041"/>
+  <testcase name="aPureTonePeaksInTheRightBin" classname="com.alfareed.app.FftMixedTest" time="0.003"/>
+  <testcase name="inverseRoundTrips" classname="com.alfareed.app.FftMixedTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnSinkTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:55" hostname="runnervmee2he" time="0.103">
+  <properties/>
+  <testcase name="stereoIsMixedToMono" classname="com.alfareed.app.DfnSinkTest" time="0.032"/>
+  <testcase name="outputHasExactlyAsManySamplesAsTheInput" classname="com.alfareed.app.DfnSinkTest" time="0.071"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.StreamingResamplerTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.StreamingResamplerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.006">
+  <properties/>
+  <testcase name="upsamplesToTargetRateAndKeepsShape" classname="com.alfareed.app.StreamingResamplerTest" time="0.006"/>
+  <testcase name="sameRateIsPassThroughFrameCount" classname="com.alfareed.app.StreamingResamplerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ChunkPlannerTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.ChunkPlannerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.021">
+  <properties/>
+  <testcase name="weightsFadeAtInternalBordersOnly" classname="com.alfareed.app.ChunkPlannerTest" time="0.001"/>
+  <testcase name="chunksCoverTheWholeSignal" classname="com.alfareed.app.ChunkPlannerTest" time="0.004"/>
+  <testcase name="identityModelReconstructsTheSignalExactly" classname="com.alfareed.app.ChunkPlannerTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MossSinkTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MossSinkTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:01" hostname="runnervmee2he" time="3.681">
+  <properties/>
+  <testcase name="theStreamedClipMatchesTheWholeClip" classname="com.alfareed.app.MossSinkTest" time="3.681"/>
+  <system-out><![CDATA[MOSSSINK worst=0.0 runs=13
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MossFeaturesTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MossFeaturesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.098">
+  <properties/>
+  <testcase name="theMelBankIsKaldiS" classname="com.alfareed.app.MossFeaturesTest" time="0.007"/>
+  <testcase name="theFeaturesMatchTheEngine" classname="com.alfareed.app.MossFeaturesTest" time="0.091"/>
+  <system-out><![CDATA[MOSSMEL worst=6.914139E-6
+MOSSWAV samples=144000
+MOSSMOSS frames=371 worst=3.2615662E-4 at=55859 mel=3.2615662E-4 delta=6.484985E-5 ddelta=2.6017427E-5
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrSeparatorTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrSeparatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.247">
+  <properties/>
+  <testcase name="maskOfOneReturnsTheInputInThePrimaryStem" classname="com.alfareed.app.UvrSeparatorTest" time="0.075"/>
+  <testcase name="theStemSurvivesTheWavSink" classname="com.alfareed.app.UvrSeparatorTest" time="0.032"/>
+  <testcase name="eachChannelKeepsItsOwnSignal" classname="com.alfareed.app.UvrSeparatorTest" time="0.034"/>
+  <testcase name="theStreamIsIndependentOfHowItIsFed" classname="com.alfareed.app.UvrSeparatorTest" time="0.106"/>
+  <system-out><![CDATA[UVRSEP primaryErr=1.1920929E-7 secondaryPeak=0.0 written=44032
+UVRSEP wavCh0Err=4.5776367E-5 wavCh1Err=5.26011E-5
+UVRSEP ch0Err=1.5899539E-5 ch1Err=6.28829E-6
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ChannelSinkTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.ChannelSinkTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="extraChannelsAreDropped" classname="com.alfareed.app.ChannelSinkTest" time="0.0"/>
+  <testcase name="monoIsDuplicatedToStereo" classname="com.alfareed.app.ChannelSinkTest" time="0.0"/>
+  <testcase name="collectSinkGrowsAndReturnsEverything" classname="com.alfareed.app.ChannelSinkTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrEchoReferenceTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrEchoReferenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:04" hostname="runnervmee2he" time="5.06">
+  <properties/>
+  <testcase name="theSynthesisMatchesTheReferenceChain" classname="com.alfareed.app.UvrEchoReferenceTest" time="5.06"/>
+  <system-out><![CDATA[UVRE REF len=132000 maxErr=0.0 interior=0.0 rms=0.08439836433389099 refRms=0.08439836433389099 mine=[0.15450005, 0.2151635, 0.21212797, 0.1884612, 0.11851354] ref=[0.15450005, 0.2151635, 0.21212797, 0.1884612, 0.11851354]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MossStftTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MossStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.102">
+  <properties/>
+  <testcase name="theSpectrumMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.054"/>
+  <testcase name="theSynthesisMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.048"/>
+  <system-out><![CDATA[MOSSSPEC frames=371
+MOSSSPEC worst=0.5 scale=6144597.0 rel=8.1372301552079E-8
+MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 refFirst=-521.0012 last=-480.99725 refLast=-480.99274
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.StftTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.StftTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.017">
+  <properties/>
+  <testcase name="stftBinsAndFramesAreAsExpected" classname="com.alfareed.app.StftTest" time="0.003"/>
+  <testcase name="fftOfImpulseIsFlat" classname="com.alfareed.app.StftTest" time="0.0"/>
+  <testcase name="roundTripRebuildsTheSignal" classname="com.alfareed.app.StftTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrEchoStemTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrEchoStemTest" tests="2" skipped="2" failures="0" errors="0" timestamp="2026-12-21T04:37:09" hostname="runnervmee2he" time="2.603">
+  <properties/>
+  <testcase name="theStemMatchesTheWindowsOutput" classname="com.alfareed.app.UvrEchoStemTest" time="2.602">
+    <skipped/>
+  </testcase>
+  <testcase name="theStreamingPathMatchesTheSameStem" classname="com.alfareed.app.UvrEchoStemTest" time="0.001">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[ECHOSTEM magnitudePeak=49.43165 expected=49.431648
+ECHOSTEM wrote /tmp/echo_mag.f32 688128 floats frames=276 peak=0.89
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrBandOlaTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrBandOlaTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:57" hostname="runnervmee2he" time="6.972">
+  <properties/>
+  <testcase name="oneBandRoundTripsLikeLibrosa" classname="com.alfareed.app.UvrBandOlaTest" time="6.972"/>
+  <system-out><![CDATA[UVROLA frames=1654 written=132240 maxErr=2.3841858E-7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnPostTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnPostTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:55" hostname="runnervmee2he" time="0.002">
+  <properties/>
+  <testcase name="zeroTapsSilenceTheLowBins" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
+  <testcase name="missingNeighbourFramesCountAsSilence" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
+  <testcase name="tapZeroPassesTheCurrentFrame" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
+  <testcase name="maskLeavesTheLowBinsAlone" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
+  <testcase name="tapOneReadsThePreviousFrame" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.FftNaiveTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.FftNaiveTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.034">
+  <properties/>
+  <testcase name="matchesNaiveDft2048" classname="com.alfareed.app.FftNaiveTest" time="0.007"/>
+  <testcase name="matchesNaiveDft" classname="com.alfareed.app.FftNaiveTest" time="0.027"/>
+  <system-out><![CDATA[FFT2048 ms=1.088076 maxErr=8.806586E-6
+NAIVE firstBad=-1 maxErr=1.5258789E-5
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.EmbeddedModelTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.EmbeddedModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:57" hostname="runnervmee2he" time="0.97">
+  <properties/>
+  <testcase name="theShippedAssetIsPresentWithTheExpectedSize" classname="com.alfareed.app.EmbeddedModelTest" time="0.0"/>
+  <testcase name="theShippedAssetDecryptsToTheCatalogHash" classname="com.alfareed.app.EmbeddedModelTest" time="0.967"/>
+  <testcase name="assetFormatDecryptsWithTheShippedKey" classname="com.alfareed.app.EmbeddedModelTest" time="0.002"/>
+  <testcase name="obfuscatedKeyReconstructsTheModelKey" classname="com.alfareed.app.EmbeddedModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnStreamTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnStreamTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:56" hostname="runnervmee2he" time="1.28">
+  <properties/>
+  <testcase name="zeroMaskSilencesTheOutput" classname="com.alfareed.app.DfnStreamTest" time="0.106"/>
+  <testcase name="silenceStaysSilent" classname="com.alfareed.app.DfnStreamTest" time="0.112"/>
+  <testcase name="constantInputStaysConstant" classname="com.alfareed.app.DfnStreamTest" time="0.116"/>
+  <testcase name="streamingInOddBlocksMatchesTheWholeClip" classname="com.alfareed.app.DfnStreamTest" time="0.531"/>
+  <testcase name="passthroughModelGivesTheInputBack" classname="com.alfareed.app.DfnStreamTest" time="0.415"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MemoryPolicyTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MemoryPolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="sixGigabytesIsTheFloor" classname="com.alfareed.app.MemoryPolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.MossSeparatorTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MossSeparatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:58" hostname="runnervmee2he" time="2.327">
+  <properties/>
+  <testcase name="aShortClipIsOnePassAndAMaskOfOnesReturnsTheInput" classname="com.alfareed.app.MossSeparatorTest" time="0.133"/>
+  <testcase name="aLongClipIsCutIntoThirtySecondPieces" classname="com.alfareed.app.MossSeparatorTest" time="2.076"/>
+  <testcase name="theRealMaskMatchesTheProgramsOwnOutput" classname="com.alfareed.app.MossSeparatorTest" time="0.118"/>
+  <system-out><![CDATA[MOSSUMITY worst=2.9802322387695312E-8
+MOSSLONG runs=13 worst=7.450580596923828E-8 at=1919949
+MOSSSEP worst=5.466863512992859E-7 corr=0.9999999999999063
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.SoxrTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.SoxrTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.027">
+  <properties/>
+  <testcase name="theResamplerMatchesLibrosaSoxrHq" classname="com.alfareed.app.SoxrTest" time="0.013"/>
+  <testcase name="theStreamMatchesTheOneShotCall" classname="com.alfareed.app.SoxrTest" time="0.013"/>
+  <system-out><![CDATA[SOXRLEN in=132300 out=144000 ref=144000
+SOXRHQ worst=3.5762786865234375E-7
+SOXRSTREAM one=144000 streamed=144000
+SOXRSTREAM worst=0.0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.SilenceGateTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.SilenceGateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.017">
+  <properties/>
+  <testcase name="shortPausesBetweenWordsAreKept" classname="com.alfareed.app.SilenceGateTest" time="0.007"/>
+  <testcase name="longSilenceAroundSpeechIsRemovedKeepingPads" classname="com.alfareed.app.SilenceGateTest" time="0.002"/>
+  <testcase name="outputContainsNoLongSilenceRun" classname="com.alfareed.app.SilenceGateTest" time="0.006"/>
+  <testcase name="allSilentInputKeepsOnlyTheStartPad" classname="com.alfareed.app.SilenceGateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrReferenceTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrReferenceTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.0">
+  <properties/>
+  <testcase name="breathStemsMatchTheWindowsOutput" classname="com.alfareed.app.UvrReferenceTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrModelRunTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrModelRunTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.0">
+  <properties/>
+  <testcase name="breathGraphRunsAndTheStemsAddBackToTheInput" classname="com.alfareed.app.UvrModelRunTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.Uvr4BandEdgeTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.Uvr4BandEdgeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="6.157">
+  <properties/>
+  <testcase name="thePaddedWindowAnalysesTheSameAsTheClip" classname="com.alfareed.app.Uvr4BandEdgeTest" time="6.157"/>
+  <system-out><![CDATA[UV4EDGE clipFrames=276 windowFrames=340 worst=0.070639186 atFrame=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.SilenceToWavTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.SilenceToWavTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.013">
+  <properties/>
+  <testcase name="writesAShorterFileWithTheSpeechKept" classname="com.alfareed.app.SilenceToWavTest" time="0.008"/>
+  <testcase name="stereoIsPreserved" classname="com.alfareed.app.SilenceToWavTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.DfnFrontendTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnFrontendTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.022">
+  <properties/>
+  <testcase name="windowIsSymmetricAndPeaksInTheMiddle" classname="com.alfareed.app.DfnFrontendTest" time="0.001"/>
+  <testcase name="silenceGivesNoBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.012"/>
+  <testcase name="louderInputRaisesEveryBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.005"/>
+  <testcase name="specFeatureHasTwoNumbersPerBin" classname="com.alfareed.app.DfnFrontendTest" time="0.002"/>
+  <testcase name="erbBandsCoverEveryBinExactly" classname="com.alfareed.app.DfnFrontendTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.WavSinkTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.WavSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:12" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="roundTripKeepsFormatLengthAndSignal" classname="com.alfareed.app.WavSinkTest" time="0.007"/>
+  <testcase name="emptyStreamStillProducesValidFile" classname="com.alfareed.app.WavSinkTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.TrimSinkTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.TrimSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.0">
+  <properties/>
+  <testcase name="keepsExactlyTheRequestedFrames" classname="com.alfareed.app.TrimSinkTest" time="0.0"/>
+  <testcase name="endBeyondStreamIsClamped" classname="com.alfareed.app.TrimSinkTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.UvrBandStftTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrBandStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:37:04" hostname="runnervmee2he" time="0.007">
+  <properties/>
+  <testcase name="theWindowIsLibrosasHann" classname="com.alfareed.app.UvrBandStftTest" time="0.001"/>
+  <testcase name="matchesTheBreathFrontEnd" classname="com.alfareed.app.UvrBandStftTest" time="0.006"/>
+  <system-out><![CDATA[UVRSBAND window ok w1=1.0709168E-5 w959=1.0709168E-5
+UVRSBAND spectrum maxErr=0.0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.SincStreamTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.SincStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:36:04" hostname="runnervmee2he" time="0.024">
+  <properties/>
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamTest" time="0.024"/>
+  <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.Uvr4BandTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.Uvr4BandTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:36" hostname="runnervmee2he" time="2.535">
+  <properties/>
+  <testcase name="matchesTheRealPipeline" classname="com.alfareed.app.Uvr4BandTest" time="2.535"/>
+  <system-out><![CDATA[UVR4BAND frames=276 rows=673 maxErr=9.536743E-7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossPipelineTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.MossPipelineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.147">
+  <properties/>
+  <testcase name="theMaskedSpectrumComesBackAsTorchSFrequencyResult" classname="com.alfareed.app.MossPipelineTest" time="0.147"/>
+  <system-out><![CDATA[MOSSPIPE worst=5.466863512992859E-7 at=0 corr=1.0000000000734066
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnModelTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnModelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.792">
+  <properties/>
+  <testcase name="matchesLibDfOutput" classname="com.alfareed.app.DfnModelTest" time="0.792"/>
+  <system-out><![CDATA[DFNMODEL in_rms=0.09279914592103224 out_rms=0.08979708441891274 ref_rms=0.08978810461487832 corr=0.9999999876047373 ratio=1.0001000110657523
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnReferenceTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.DfnReferenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:37" hostname="runnervmee2he" time="0.296">
+  <properties/>
+  <testcase name="spectrumAndFeaturesMatchLibDf" classname="com.alfareed.app.DfnReferenceTest" time="0.295"/>
+  <testcase name="erbBandsMatchLibDf" classname="com.alfareed.app.DfnReferenceTest" time="0.001"/>
+  <system-out><![CDATA[REFERR stft=7.4505806E-9 erb=1.9073486E-6 spec=1.1920929E-7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ConvertEncodersTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.ConvertEncodersTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.038">
+  <properties/>
+  <testcase name="mp3IsWrittenAtThePromisedBitRate" classname="com.alfareed.app.ConvertEncodersTest" time="0.03"/>
+  <testcase name="aiffHeaderDescribesTheAudio" classname="com.alfareed.app.ConvertEncodersTest" time="0.008"/>
+  <system-out><![CDATA[MP3TEST frames=40 seconds=1.0448979591836736 bytes=41796
+AIFFTEST bytes=176454 frames=44100 rate=44100
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.Uvr4BandStreamTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.Uvr4BandStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:52" hostname="runnervmee2he" time="43.548">
+  <properties/>
+  <testcase name="theResultDoesNotDependOnHowTheAudioArrives" classname="com.alfareed.app.Uvr4BandStreamTest" time="43.548"/>
+  <system-out><![CDATA[UPCONVERTER=libsoxr-hq
+UV4STREAM small=396480 large=396480
+UV4STREAM maxErr=0.0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrResampleTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrResampleTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:35:53" hostname="runnervmee2he" time="0.013">
+  <properties/>
+  <testcase name="upsamplingMatchesScipy" classname="com.alfareed.app.UvrResampleTest" time="0.005"/>
+  <testcase name="matchesScipyResamplePoly" classname="com.alfareed.app.UvrResampleTest" time="0.003"/>
+  <testcase name="theLongFilterMatchesScipyToo" classname="com.alfareed.app.UvrResampleTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <testcase name="theResultDoesNotDependOnHowTheStreamIsFed" classname="com.alfareed.app.UvrResampleTest" time="0.005"/>
+  <system-out><![CDATA[UVRRESAMPLE up=2 down=1 len=1366 maxErr=1.7881393E-7
+UVRRESAMPLE up=3 down=1 len=2049 maxErr=1.7881393E-7
+UVRRESAMPLE up=1 down=3 len=1366 maxErr=2.3841858E-7
+UVRRESAMPLE up=1 down=2 len=683 maxErr=1.7881393E-7
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrStftTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrStftTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="framesMatchLibrosa" classname="com.alfareed.app.UvrStftTest" time="0.002"/>
+  <testcase name="roundTripReturnsTheSignal" classname="com.alfareed.app.UvrStftTest" time="0.005"/>
+  <testcase name="theHopIsTheModelsOwn" classname="com.alfareed.app.UvrStftTest" time="0.001"/>
+  <testcase name="thePreFilterMatchesUvr" classname="com.alfareed.app.UvrStftTest" time="0.0"/>
+  <system-out><![CDATA[UVRSTFT max err 1.5258789E-5
+UVRSTFT roundtrip err 1.7881393E-7 refErr 2.3841858E-7 worst=778 y=-0.58444405 x=-0.5844442 ymax=0.59950536 xmax=0.5995054
+UVRFILTER ok
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrNormaliserTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.UvrNormaliserTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:53" hostname="runnervmee2he" time="0.025">
+  <properties/>
+  <testcase name="theDivisorIsTheFilteredMagnitudePeak" classname="com.alfareed.app.UvrNormaliserTest" time="0.025"/>
+  <system-out><![CDATA[UVRNORM magPeak=180.17307 timePeak=0.89
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ChannelLayoutTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.ChannelLayoutTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.002">
+  <properties/>
+  <testcase name="planarBecomesInterleaved" classname="com.alfareed.app.ChannelLayoutTest" time="0.001"/>
+  <testcase name="shortInputIsPaddedNotDropped" classname="com.alfareed.app.ChannelLayoutTest" time="0.0"/>
+  <testcase name="roundTripIsLossless" classname="com.alfareed.app.ChannelLayoutTest" time="0.001"/>
+  <testcase name="interleavedBecomesPlanar" classname="com.alfareed.app.ChannelLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.EncryptedFileStoreTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.alfareed.app.EncryptedFileStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.027">
+  <properties/>
+  <testcase name="tamperedFileIsRejected" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.005"/>
+  <testcase name="wrongFingerprintDeletesTheDownload" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.008"/>
+  <testcase name="encryptThenDecryptReturnsTheSameBytes" classname="com.alfareed.app.EncryptedFileStoreTest" time="0.014"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ChainTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.ChainTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.022">
+<testsuite name="com.alfareed.app.ChainTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.03">
   <properties/>
-  <testcase name="trimThenResampleProducesExpectedDuration" classname="com.alfareed.app.ChainTest" time="0.022"/>
+  <testcase name="trimThenResampleProducesExpectedDuration" classname="com.alfareed.app.ChainTest" time="0.03"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.FftMixedTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.FftMixedTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.038">
+<testsuite name="com.alfareed.app.FftMixedTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.053">
   <properties/>
-  <testcase name="matchesTheDirectTransformFor960Points" classname="com.alfareed.app.FftMixedTest" time="0.033"/>
-  <testcase name="aPureTonePeaksInTheRightBin" classname="com.alfareed.app.FftMixedTest" time="0.002"/>
-  <testcase name="inverseRoundTrips" classname="com.alfareed.app.FftMixedTest" time="0.003"/>
+  <testcase name="matchesTheDirectTransformFor960Points" classname="com.alfareed.app.FftMixedTest" time="0.046"/>
+  <testcase name="aPureTonePeaksInTheRightBin" classname="com.alfareed.app.FftMixedTest" time="0.003"/>
+  <testcase name="inverseRoundTrips" classname="com.alfareed.app.FftMixedTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnSinkTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:17" hostname="runnervmee2he" time="0.071">
+<testsuite name="com.alfareed.app.DfnSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:37" hostname="runnervmee2he" time="0.101">
   <properties/>
-  <testcase name="stereoIsMixedToMono" classname="com.alfareed.app.DfnSinkTest" time="0.024"/>
-  <testcase name="outputHasExactlyAsManySamplesAsTheInput" classname="com.alfareed.app.DfnSinkTest" time="0.046"/>
+  <testcase name="stereoIsMixedToMono" classname="com.alfareed.app.DfnSinkTest" time="0.03"/>
+  <testcase name="outputHasExactlyAsManySamplesAsTheInput" classname="com.alfareed.app.DfnSinkTest" time="0.071"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.StreamingResamplerTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.StreamingResamplerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.007">
+<testsuite name="com.alfareed.app.StreamingResamplerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.006">
   <properties/>
   <testcase name="upsamplesToTargetRateAndKeepsShape" classname="com.alfareed.app.StreamingResamplerTest" time="0.006"/>
-  <testcase name="sameRateIsPassThroughFrameCount" classname="com.alfareed.app.StreamingResamplerTest" time="0.001"/>
+  <testcase name="sameRateIsPassThroughFrameCount" classname="com.alfareed.app.StreamingResamplerTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ChunkPlannerTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.ChunkPlannerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.017">
+<testsuite name="com.alfareed.app.ChunkPlannerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.02">
   <properties/>
-  <testcase name="weightsFadeAtInternalBordersOnly" classname="com.alfareed.app.ChunkPlannerTest" time="0.0"/>
-  <testcase name="chunksCoverTheWholeSignal" classname="com.alfareed.app.ChunkPlannerTest" time="0.003"/>
-  <testcase name="identityModelReconstructsTheSignalExactly" classname="com.alfareed.app.ChunkPlannerTest" time="0.013"/>
+  <testcase name="weightsFadeAtInternalBordersOnly" classname="com.alfareed.app.ChunkPlannerTest" time="0.001"/>
+  <testcase name="chunksCoverTheWholeSignal" classname="com.alfareed.app.ChunkPlannerTest" time="0.005"/>
+  <testcase name="identityModelReconstructsTheSignalExactly" classname="com.alfareed.app.ChunkPlannerTest" time="0.014"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossSinkTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MossSinkTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:20" hostname="runnervmee2he" time="2.35">
+<testsuite name="com.alfareed.app.MossSinkTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:43" hostname="runnervmee2he" time="3.689">
   <properties/>
-  <testcase name="theStreamedClipMatchesTheWholeClip" classname="com.alfareed.app.MossSinkTest" time="2.35"/>
+  <testcase name="theStreamedClipMatchesTheWholeClip" classname="com.alfareed.app.MossSinkTest" time="3.689"/>
   <system-out><![CDATA[MOSSSINK worst=0.0 runs=13
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossFeaturesTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MossFeaturesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.086">
+<testsuite name="com.alfareed.app.MossFeaturesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.094">
   <properties/>
-  <testcase name="theMelBankIsKaldiS" classname="com.alfareed.app.MossFeaturesTest" time="0.008"/>
-  <testcase name="theFeaturesMatchTheEngine" classname="com.alfareed.app.MossFeaturesTest" time="0.078"/>
+  <testcase name="theMelBankIsKaldiS" classname="com.alfareed.app.MossFeaturesTest" time="0.01"/>
+  <testcase name="theFeaturesMatchTheEngine" classname="com.alfareed.app.MossFeaturesTest" time="0.084"/>
   <system-out><![CDATA[MOSSMEL worst=6.914139E-6
 MOSSWAV samples=144000
 MOSSMOSS frames=371 worst=3.2615662E-4 at=55859 mel=3.2615662E-4 delta=6.484985E-5 ddelta=2.6017427E-5
@@ -196,12 +670,12 @@ MOSSMOSS frames=371 worst=3.2615662E-4 at=55859 mel=3.2615662E-4 delta=6.484985E
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrSeparatorTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrSeparatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.137">
+<testsuite name="com.alfareed.app.UvrSeparatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:53" hostname="runnervmee2he" time="0.218">
   <properties/>
-  <testcase name="maskOfOneReturnsTheInputInThePrimaryStem" classname="com.alfareed.app.UvrSeparatorTest" time="0.039"/>
-  <testcase name="theStemSurvivesTheWavSink" classname="com.alfareed.app.UvrSeparatorTest" time="0.016"/>
-  <testcase name="eachChannelKeepsItsOwnSignal" classname="com.alfareed.app.UvrSeparatorTest" time="0.017"/>
-  <testcase name="theStreamIsIndependentOfHowItIsFed" classname="com.alfareed.app.UvrSeparatorTest" time="0.064"/>
+  <testcase name="maskOfOneReturnsTheInputInThePrimaryStem" classname="com.alfareed.app.UvrSeparatorTest" time="0.054"/>
+  <testcase name="theStemSurvivesTheWavSink" classname="com.alfareed.app.UvrSeparatorTest" time="0.025"/>
+  <testcase name="eachChannelKeepsItsOwnSignal" classname="com.alfareed.app.UvrSeparatorTest" time="0.027"/>
+  <testcase name="theStreamIsIndependentOfHowItIsFed" classname="com.alfareed.app.UvrSeparatorTest" time="0.112"/>
   <system-out><![CDATA[UVRSEP primaryErr=1.1920929E-7 secondaryPeak=0.0 written=44032
 UVRSEP wavCh0Err=4.5776367E-5 wavCh1Err=5.26011E-5
 UVRSEP ch0Err=1.5899539E-5 ch1Err=6.28829E-6
@@ -210,29 +684,29 @@ UVRSEP ch0Err=1.5899539E-5 ch1Err=6.28829E-6
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.ChannelSinkTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.ChannelSinkTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.001">
+<testsuite name="com.alfareed.app.ChannelSinkTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.002">
   <properties/>
   <testcase name="extraChannelsAreDropped" classname="com.alfareed.app.ChannelSinkTest" time="0.0"/>
   <testcase name="monoIsDuplicatedToStereo" classname="com.alfareed.app.ChannelSinkTest" time="0.0"/>
-  <testcase name="collectSinkGrowsAndReturnsEverything" classname="com.alfareed.app.ChannelSinkTest" time="0.001"/>
+  <testcase name="collectSinkGrowsAndReturnsEverything" classname="com.alfareed.app.ChannelSinkTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrEchoReferenceTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrEchoReferenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:02" hostname="runnervmee2he" time="3.396">
+<testsuite name="com.alfareed.app.UvrEchoReferenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:45" hostname="runnervmee2he" time="5.392">
   <properties/>
-  <testcase name="theSynthesisMatchesTheReferenceChain" classname="com.alfareed.app.UvrEchoReferenceTest" time="3.396"/>
+  <testcase name="theSynthesisMatchesTheReferenceChain" classname="com.alfareed.app.UvrEchoReferenceTest" time="5.392"/>
   <system-out><![CDATA[UVRE REF len=132000 maxErr=0.0 interior=0.0 rms=0.08439836433389099 refRms=0.08439836433389099 mine=[0.15450005, 0.2151635, 0.21212797, 0.1884612, 0.11851354] ref=[0.15450005, 0.2151635, 0.21212797, 0.1884612, 0.11851354]
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossStftTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MossStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.077">
+<testsuite name="com.alfareed.app.MossStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:46" hostname="runnervmee2he" time="0.103">
   <properties/>
-  <testcase name="theSpectrumMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.044"/>
-  <testcase name="theSynthesisMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.033"/>
+  <testcase name="theSpectrumMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.055"/>
+  <testcase name="theSynthesisMatchesTorch" classname="com.alfareed.app.MossStftTest" time="0.048"/>
   <system-out><![CDATA[MOSSSPEC frames=371
 MOSSSPEC worst=0.5 scale=6144597.0 rel=8.1372301552079E-8
 MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 refFirst=-521.0012 last=-480.99725 refLast=-480.99274
@@ -241,19 +715,19 @@ MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 r
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.StftTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.StftTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.015">
+<testsuite name="com.alfareed.app.StftTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.016">
   <properties/>
   <testcase name="stftBinsAndFramesAreAsExpected" classname="com.alfareed.app.StftTest" time="0.003"/>
   <testcase name="fftOfImpulseIsFlat" classname="com.alfareed.app.StftTest" time="0.0"/>
-  <testcase name="roundTripRebuildsTheSignal" classname="com.alfareed.app.StftTest" time="0.012"/>
+  <testcase name="roundTripRebuildsTheSignal" classname="com.alfareed.app.StftTest" time="0.013"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrEchoStemTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrEchoStemTest" tests="2" skipped="2" failures="0" errors="0" timestamp="2026-12-21T04:28:06" hostname="runnervmee2he" time="1.735">
+<testsuite name="com.alfareed.app.UvrEchoStemTest" tests="2" skipped="2" failures="0" errors="0" timestamp="2026-12-21T04:35:51" hostname="runnervmee2he" time="2.592">
   <properties/>
-  <testcase name="theStemMatchesTheWindowsOutput" classname="com.alfareed.app.UvrEchoStemTest" time="1.734">
+  <testcase name="theStemMatchesTheWindowsOutput" classname="com.alfareed.app.UvrEchoStemTest" time="2.591">
     <skipped/>
   </testcase>
   <testcase name="theStreamingPathMatchesTheSameStem" classname="com.alfareed.app.UvrEchoStemTest" time="0.0">
@@ -266,74 +740,74 @@ ECHOSTEM wrote /tmp/echo_mag.f32 688128 floats frames=276 peak=0.89
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrBandOlaTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrBandOlaTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:57" hostname="runnervmee2he" time="4.756">
+<testsuite name="com.alfareed.app.UvrBandOlaTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:38" hostname="runnervmee2he" time="6.973">
   <properties/>
-  <testcase name="oneBandRoundTripsLikeLibrosa" classname="com.alfareed.app.UvrBandOlaTest" time="4.756"/>
+  <testcase name="oneBandRoundTripsLikeLibrosa" classname="com.alfareed.app.UvrBandOlaTest" time="6.973"/>
   <system-out><![CDATA[UVROLA frames=1654 written=132240 maxErr=2.3841858E-7
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnPostTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnPostTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.002">
+<testsuite name="com.alfareed.app.DfnPostTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:37" hostname="runnervmee2he" time="0.003">
   <properties/>
   <testcase name="zeroTapsSilenceTheLowBins" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
-  <testcase name="missingNeighbourFramesCountAsSilence" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
-  <testcase name="tapZeroPassesTheCurrentFrame" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
-  <testcase name="maskLeavesTheLowBinsAlone" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
+  <testcase name="missingNeighbourFramesCountAsSilence" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
+  <testcase name="tapZeroPassesTheCurrentFrame" classname="com.alfareed.app.DfnPostTest" time="0.0"/>
+  <testcase name="maskLeavesTheLowBinsAlone" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
   <testcase name="tapOneReadsThePreviousFrame" classname="com.alfareed.app.DfnPostTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.FftNaiveTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.FftNaiveTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.026">
+<testsuite name="com.alfareed.app.FftNaiveTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.036">
   <properties/>
   <testcase name="matchesNaiveDft2048" classname="com.alfareed.app.FftNaiveTest" time="0.007"/>
-  <testcase name="matchesNaiveDft" classname="com.alfareed.app.FftNaiveTest" time="0.019"/>
-  <system-out><![CDATA[FFT2048 ms=0.917828 maxErr=8.806586E-6
+  <testcase name="matchesNaiveDft" classname="com.alfareed.app.FftNaiveTest" time="0.029"/>
+  <system-out><![CDATA[FFT2048 ms=1.033139 maxErr=8.806586E-6
 NAIVE firstBad=-1 maxErr=1.5258789E-5
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.EmbeddedModelTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.EmbeddedModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:17" hostname="runnervmee2he" time="1.069">
+<testsuite name="com.alfareed.app.EmbeddedModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:39" hostname="runnervmee2he" time="1.138">
   <properties/>
   <testcase name="theShippedAssetIsPresentWithTheExpectedSize" classname="com.alfareed.app.EmbeddedModelTest" time="0.0"/>
-  <testcase name="theShippedAssetDecryptsToTheCatalogHash" classname="com.alfareed.app.EmbeddedModelTest" time="1.066"/>
+  <testcase name="theShippedAssetDecryptsToTheCatalogHash" classname="com.alfareed.app.EmbeddedModelTest" time="1.134"/>
   <testcase name="assetFormatDecryptsWithTheShippedKey" classname="com.alfareed.app.EmbeddedModelTest" time="0.002"/>
-  <testcase name="obfuscatedKeyReconstructsTheModelKey" classname="com.alfareed.app.EmbeddedModelTest" time="0.001"/>
+  <testcase name="obfuscatedKeyReconstructsTheModelKey" classname="com.alfareed.app.EmbeddedModelTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnStreamTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnStreamTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:17" hostname="runnervmee2he" time="0.848">
+<testsuite name="com.alfareed.app.DfnStreamTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:38" hostname="runnervmee2he" time="1.268">
   <properties/>
-  <testcase name="zeroMaskSilencesTheOutput" classname="com.alfareed.app.DfnStreamTest" time="0.071"/>
-  <testcase name="silenceStaysSilent" classname="com.alfareed.app.DfnStreamTest" time="0.077"/>
-  <testcase name="constantInputStaysConstant" classname="com.alfareed.app.DfnStreamTest" time="0.081"/>
-  <testcase name="streamingInOddBlocksMatchesTheWholeClip" classname="com.alfareed.app.DfnStreamTest" time="0.354"/>
-  <testcase name="passthroughModelGivesTheInputBack" classname="com.alfareed.app.DfnStreamTest" time="0.264"/>
+  <testcase name="zeroMaskSilencesTheOutput" classname="com.alfareed.app.DfnStreamTest" time="0.105"/>
+  <testcase name="silenceStaysSilent" classname="com.alfareed.app.DfnStreamTest" time="0.112"/>
+  <testcase name="constantInputStaysConstant" classname="com.alfareed.app.DfnStreamTest" time="0.116"/>
+  <testcase name="streamingInOddBlocksMatchesTheWholeClip" classname="com.alfareed.app.DfnStreamTest" time="0.53"/>
+  <testcase name="passthroughModelGivesTheInputBack" classname="com.alfareed.app.DfnStreamTest" time="0.405"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MemoryPolicyTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MemoryPolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="0.001">
+<testsuite name="com.alfareed.app.MemoryPolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="0.0">
   <properties/>
-  <testcase name="sixGigabytesIsTheFloor" classname="com.alfareed.app.MemoryPolicyTest" time="0.001"/>
+  <testcase name="sixGigabytesIsTheFloor" classname="com.alfareed.app.MemoryPolicyTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.MossSeparatorTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.MossSeparatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:19" hostname="runnervmee2he" time="1.491">
+<testsuite name="com.alfareed.app.MossSeparatorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:40" hostname="runnervmee2he" time="2.324">
   <properties/>
-  <testcase name="aShortClipIsOnePassAndAMaskOfOnesReturnsTheInput" classname="com.alfareed.app.MossSeparatorTest" time="0.091"/>
-  <testcase name="aLongClipIsCutIntoThirtySecondPieces" classname="com.alfareed.app.MossSeparatorTest" time="1.318"/>
-  <testcase name="theRealMaskMatchesTheProgramsOwnOutput" classname="com.alfareed.app.MossSeparatorTest" time="0.081"/>
+  <testcase name="aShortClipIsOnePassAndAMaskOfOnesReturnsTheInput" classname="com.alfareed.app.MossSeparatorTest" time="0.118"/>
+  <testcase name="aLongClipIsCutIntoThirtySecondPieces" classname="com.alfareed.app.MossSeparatorTest" time="2.087"/>
+  <testcase name="theRealMaskMatchesTheProgramsOwnOutput" classname="com.alfareed.app.MossSeparatorTest" time="0.118"/>
   <system-out><![CDATA[MOSSUMITY worst=2.9802322387695312E-8
 MOSSLONG runs=13 worst=7.450580596923828E-8 at=1919949
 MOSSSEP worst=5.466863512992859E-7 corr=0.9999999999999063
@@ -342,10 +816,10 @@ MOSSSEP worst=5.466863512992859E-7 corr=0.9999999999999063
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.SoxrTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.SoxrTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.022">
+<testsuite name="com.alfareed.app.SoxrTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.024">
   <properties/>
   <testcase name="theResamplerMatchesLibrosaSoxrHq" classname="com.alfareed.app.SoxrTest" time="0.012"/>
-  <testcase name="theStreamMatchesTheOneShotCall" classname="com.alfareed.app.SoxrTest" time="0.01"/>
+  <testcase name="theStreamMatchesTheOneShotCall" classname="com.alfareed.app.SoxrTest" time="0.011"/>
   <system-out><![CDATA[SOXRLEN in=132300 out=144000 ref=144000
 SOXRHQ worst=3.5762786865234375E-7
 SOXRSTREAM one=144000 streamed=144000
@@ -355,18 +829,18 @@ SOXRSTREAM worst=0.0
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.SilenceGateTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.SilenceGateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.022">
+<testsuite name="com.alfareed.app.SilenceGateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:46" hostname="runnervmee2he" time="0.017">
   <properties/>
-  <testcase name="shortPausesBetweenWordsAreKept" classname="com.alfareed.app.SilenceGateTest" time="0.009"/>
+  <testcase name="shortPausesBetweenWordsAreKept" classname="com.alfareed.app.SilenceGateTest" time="0.007"/>
   <testcase name="longSilenceAroundSpeechIsRemovedKeepingPads" classname="com.alfareed.app.SilenceGateTest" time="0.003"/>
-  <testcase name="outputContainsNoLongSilenceRun" classname="com.alfareed.app.SilenceGateTest" time="0.01"/>
-  <testcase name="allSilentInputKeepsOnlyTheStartPad" classname="com.alfareed.app.SilenceGateTest" time="0.0"/>
+  <testcase name="outputContainsNoLongSilenceRun" classname="com.alfareed.app.SilenceGateTest" time="0.006"/>
+  <testcase name="allSilentInputKeepsOnlyTheStartPad" classname="com.alfareed.app.SilenceGateTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrReferenceTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrReferenceTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.001">
+<testsuite name="com.alfareed.app.UvrReferenceTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:35:53" hostname="runnervmee2he" time="0.001">
   <properties/>
   <testcase name="breathStemsMatchTheWindowsOutput" classname="com.alfareed.app.UvrReferenceTest" time="0.001">
     <skipped/>
@@ -376,7 +850,7 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrRefere
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrModelRunTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrModelRunTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.0">
+<testsuite name="com.alfareed.app.UvrModelRunTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-21T04:35:53" hostname="runnervmee2he" time="0.0">
   <properties/>
   <testcase name="breathGraphRunsAndTheStemsAddBackToTheInput" classname="com.alfareed.app.UvrModelRunTest" time="0.0">
     <skipped/>
@@ -386,29 +860,29 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrModelR
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.Uvr4BandEdgeTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.Uvr4BandEdgeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="3.78">
+<testsuite name="com.alfareed.app.Uvr4BandEdgeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="5.706">
   <properties/>
-  <testcase name="thePaddedWindowAnalysesTheSameAsTheClip" classname="com.alfareed.app.Uvr4BandEdgeTest" time="3.78"/>
+  <testcase name="thePaddedWindowAnalysesTheSameAsTheClip" classname="com.alfareed.app.Uvr4BandEdgeTest" time="5.706"/>
   <system-out><![CDATA[UV4EDGE clipFrames=276 windowFrames=340 worst=0.070639186 atFrame=0
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.SilenceToWavTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.SilenceToWavTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.224">
+<testsuite name="com.alfareed.app.SilenceToWavTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.011">
   <properties/>
-  <testcase name="writesAShorterFileWithTheSpeechKept" classname="com.alfareed.app.SilenceToWavTest" time="0.125"/>
-  <testcase name="stereoIsPreserved" classname="com.alfareed.app.SilenceToWavTest" time="0.099"/>
+  <testcase name="writesAShorterFileWithTheSpeechKept" classname="com.alfareed.app.SilenceToWavTest" time="0.007"/>
+  <testcase name="stereoIsPreserved" classname="com.alfareed.app.SilenceToWavTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnFrontendTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.DfnFrontendTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:16" hostname="runnervmee2he" time="0.02">
+<testsuite name="com.alfareed.app.DfnFrontendTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:36" hostname="runnervmee2he" time="0.024">
   <properties/>
   <testcase name="windowIsSymmetricAndPeaksInTheMiddle" classname="com.alfareed.app.DfnFrontendTest" time="0.001"/>
-  <testcase name="silenceGivesNoBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.012"/>
-  <testcase name="louderInputRaisesEveryBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.004"/>
+  <testcase name="silenceGivesNoBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.015"/>
+  <testcase name="louderInputRaisesEveryBandLevel" classname="com.alfareed.app.DfnFrontendTest" time="0.005"/>
   <testcase name="specFeatureHasTwoNumbersPerBin" classname="com.alfareed.app.DfnFrontendTest" time="0.003"/>
   <testcase name="erbBandsCoverEveryBinExactly" classname="com.alfareed.app.DfnFrontendTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
@@ -416,25 +890,25 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.DfnFronte
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.WavSinkTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.WavSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:07" hostname="runnervmee2he" time="0.008">
+<testsuite name="com.alfareed.app.WavSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:54" hostname="runnervmee2he" time="0.011">
   <properties/>
-  <testcase name="roundTripKeepsFormatLengthAndSignal" classname="com.alfareed.app.WavSinkTest" time="0.007"/>
-  <testcase name="emptyStreamStillProducesValidFile" classname="com.alfareed.app.WavSinkTest" time="0.001"/>
+  <testcase name="roundTripKeepsFormatLengthAndSignal" classname="com.alfareed.app.WavSinkTest" time="0.008"/>
+  <testcase name="emptyStreamStillProducesValidFile" classname="com.alfareed.app.WavSinkTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.TrimSinkTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.TrimSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.001">
+<testsuite name="com.alfareed.app.TrimSinkTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.001">
   <properties/>
-  <testcase name="keepsExactlyTheRequestedFrames" classname="com.alfareed.app.TrimSinkTest" time="0.001"/>
+  <testcase name="keepsExactlyTheRequestedFrames" classname="com.alfareed.app.TrimSinkTest" time="0.0"/>
   <testcase name="endBeyondStreamIsClamped" classname="com.alfareed.app.TrimSinkTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.UvrBandStftTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.UvrBandStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:28:02" hostname="runnervmee2he" time="0.006">
+<testsuite name="com.alfareed.app.UvrBandStftTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:35:45" hostname="runnervmee2he" time="0.006">
   <properties/>
   <testcase name="theWindowIsLibrosasHann" classname="com.alfareed.app.UvrBandStftTest" time="0.001"/>
   <testcase name="matchesTheBreathFrontEnd" classname="com.alfareed.app.UvrBandStftTest" time="0.005"/>
@@ -445,27 +919,31 @@ UVRSBAND spectrum maxErr=0.0
 </testsuite>
 project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.SincStreamTest.xml
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.alfareed.app.SincStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:27:23" hostname="runnervmee2he" time="0.021">
+<testsuite name="com.alfareed.app.SincStreamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T04:34:47" hostname="runnervmee2he" time="0.024">
   <properties/>
-  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamTest" time="0.021"/>
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamTest" time="0.024"/>
   <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
 
 == bundle ==
-bundle_ref: 9e539fee886d50181df58522653068bb4c19db03
-bundle_repo_commit: 9e539fee886d50181df58522653068bb4c19db03
-bundle_bytes: 654550719
-bundle_sha256: abeca1ade7101cd4f44f185382c8cc0fd93f19d76c11dbdd9dcbbd86a3719385
+bundle_ref: baa36783578c53e716dd23f9efb0b854395e7e13
+bundle_repo_commit: baa36783578c53e716dd23f9efb0b854395e7e13
+bundle_bytes: 654552273
+bundle_sha256: 3cb2e231c1c61dc30785fcd20c5bb438d0bae865df57a9a06b0f87af05f13dd5
 
 == DFNMODEL ==
+  <system-out><![CDATA[DFNMODEL in_rms=0.09279914592103224 out_rms=0.08979708441891274 ref_rms=0.08978810461487832 corr=0.9999999876047373 ratio=1.0001000110657523
   <system-out><![CDATA[DFNMODEL in_rms=0.09279914592103224 out_rms=0.08979708441891274 ref_rms=0.08978810461487832 corr=0.9999999876047373 ratio=1.0001000110657523
 
 == SINCSTREAM ==
 VU2SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
   <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
-12-21 03:36:36.436  5664  5693 I SincStreamTest: SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
+VU2SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
+  <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
+12-21 04:40:03.882  5667  5704 I SincStreamTest: SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
+  <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
   <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
 == SINCSTREAM ==
   <system-out><![CDATA[SINCSTREAM whole=120000 chunked=120000 maxErr=0.0
@@ -536,6 +1014,7 @@ w: file:///home/runner/work/alfareed-app/alfareed-app/project/app/src/main/java/
 > Task :app:processReleaseJavaRes
 > Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:extractReleaseVersionControlInfo
@@ -544,87 +1023,38 @@ w: file:///home/runner/work/alfareed-app/alfareed-app/project/app/src/main/java/
 > Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:minifyReleaseWithR8
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
 
-BUILD SUCCESSFUL in 1m 40s
+BUILD SUCCESSFUL in 1m 48s
 52 actionable tasks: 48 executed, 4 from cache
-640:> Task :app:minifyReleaseWithR8
+632:> Task :app:minifyReleaseWithR8
 
 == RELEASE NAMES ==
-found: 3 apk(s) with matches
-app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
-  apk:      35 DFN
-     37 DFn
-     33 DfN
-     31 Dfn
-     40 UVR
-     41 UVr
-     51 UvR
-     41 Uvr
-     33 dFN
-     35 dFn
-     36 dfN
-     29 dfn
-      1 mOsS
-      1 mOss
-     43 uVR
-     51 uVr
-     37 uvR
-     41 uvr
-app/build/outputs/apk/release/app-armeabi-v7a-release-unsigned.apk
-  apk:      35 DFN
-     38 DFn
-     34 DfN
-     31 Dfn
-     40 UVR
-     42 UVr
-     51 UvR
-     42 Uvr
-     33 dFN
-     35 dFn
-     37 dfN
-     30 dfn
-      1 mOsS
-      1 mOss
-     44 uVR
-     52 uVr
-     37 uvR
-     42 uvr
-app/build/outputs/apk/release/app-x86_64-release-unsigned.apk
-  apk:      35 DFN
-     37 DFn
-     33 DfN
-     32 Dfn
-     41 UVR
-     41 UVr
-     54 UvR
-     42 Uvr
-     34 dFN
-     35 dFn
-     36 dfN
-     29 dfn
-      1 mOsS
-      1 mOss
-     44 uVR
-     51 uVr
-     37 uvR
-     42 uvr
+clean 0/18 patterns in dex, resources.arsc, asset paths, or the long patterns in the APK bytes
 
 == CONVERT ==
-12-21 03:37:03.135  5664  5696 I System.out: UPCONVERTER=libsoxr-hq
+12-21 04:39:38.674  5667  5704 I ConvertAndroidTest: CONVERT target=WAV mime=audio/raw rate=44100 ch=2 durationMs=2000 decodedSeconds=2.0 rms=0.3952333963683571 bytes=352844 ms=50
+12-21 04:40:31.166  5667  5730 I System.out: UPCONVERTER=libsoxr-hq
+12-21 04:39:38.048  5667  5704 I ConvertAndroidTest: CONVERT target=OGG mime=audio/opus rate=48000 ch=2 durationMs=2013 decodedSeconds=2.0135 rms=0.39366094617530556 bytes=35768 ms=232
+12-21 04:39:38.570  5667  5704 I ConvertAndroidTest: CONVERT target=MP3 mime=audio/mpeg rate=44100 ch=2 durationMs=2037 decodedSeconds=2.0375510204081633 rms=0.391594220293228 bytes=81502 ms=54
+12-21 04:39:37.654  5667  5704 I ConvertAndroidTest: CONVERT target=AIFF bytes=352854 frames=88200
+12-21 04:39:38.416  5667  5704 I ConvertAndroidTest: CONVERT target=M4A mime=audio/mp4a-latm rate=44100 ch=2 durationMs=1996 decodedSeconds=1.9969160997732427 rms=0.3900413648574395 bytes=35182 ms=209
+  <system-out><![CDATA[UPCONVERTER=libsoxr-hq
   <system-out><![CDATA[UPCONVERTER=libsoxr-hq
 == CONVERT ==
   <system-out><![CDATA[UPCONVERTER=libsoxr-hq
   <system-out><![CDATA[UPCONVERTER=libsoxr-hq
 gfUPCONVERTER=libsoxr-hq
+  <system-out><![CDATA[UPCONVERTER=libsoxr-hq
+gfUPCONVERTER=libsoxr-hq
 
 == MOSS ==
-12-21 04:21:36.864  5178  5337 I MossAndroidTest: MOSSDEV model ready 229486445 bytes
-12-21 04:21:46.587  5178  5337 I MossAndroidTest: MOSSDEV exact maxErr=5.671754479408264E-7 corr=0.9999999999999137
+12-21 04:39:45.031  5667  5704 I MossAndroidTest: MOSSDEV model ready 229486445 bytes
+12-21 04:39:54.363  5667  5704 I MossAndroidTest: MOSSDEV exact maxErr=5.671754479408264E-7 corr=0.9999999999999137
+12-21 04:40:03.835  5667  5704 I MossAndroidTest: MOSSDEV tool maxErr=0.011458033230155706 corr=0.9999914305806473 ms=9460
   <system-out><![CDATA[MOSSPIPE worst=5.466863512992859E-7 at=0 corr=1.0000000000734066
   <system-out><![CDATA[MOSSSINK worst=0.0 runs=13
   <system-out><![CDATA[MOSSMEL worst=6.914139E-6
@@ -636,7 +1066,6 @@ MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 r
   <system-out><![CDATA[MOSSUMITY worst=2.9802322387695312E-8
 MOSSLONG runs=13 worst=7.450580596923828E-8 at=1919949
 MOSSSEP worst=5.466863512992859E-7 corr=0.9999999999999063
-== MOSS ==
   <system-out><![CDATA[MOSSPIPE worst=5.466863512992859E-7 at=0 corr=1.0000000000734066
   <system-out><![CDATA[MOSSSINK worst=0.0 runs=13
   <system-out><![CDATA[MOSSMEL worst=6.914139E-6
