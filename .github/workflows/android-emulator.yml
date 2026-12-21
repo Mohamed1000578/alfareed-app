@@ -79,6 +79,45 @@ jobs:
           set -o pipefail
           ./gradlew --no-daemon -PalfareedX86 assembleRelease --console=plain 2>&1 | tee /tmp/release-build.log
 
+      - name: Check the release APK for model and engine names
+        # Name hiding is a standing requirement, so this is evidence rather than the absence of
+        # a build error: the minified release APK must not carry the model names or the engine
+        # class names in clear. Scans classes.dex, every asset filename, and the whole APK.
+        id: names
+        if: always()
+        working-directory: project
+        run: |
+          set -uo pipefail
+          apk=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)
+          if [ -z "$apk" ]; then
+            echo "NO_RELEASE_APK: the release build produced no APK, so nothing could be checked"
+            exit 1
+          fi
+          echo "release apk: $apk ($(stat -c%s "$apk") bytes)"
+          rm -rf /tmp/relapk && mkdir -p /tmp/relapk
+          unzip -o -q "$apk" 'classes*.dex' -d /tmp/relapk || true
+          ls -l /tmp/relapk
+          : > /tmp/names-found.txt
+          found=0
+          total=0
+          for pat in de-breathe deecho dereverb mossformer deepfilter htdemucs roformer DfnEngine UvrEngine MossEngine DemucsEngine RoformerEngine; do
+            total=$((total+1))
+            dex=$(grep -a -o -i -- "$pat" /tmp/relapk/classes*.dex 2>/dev/null | wc -l)
+            whole=$(grep -a -o -i -- "$pat" "$apk" 2>/dev/null | wc -l)
+            assets=$(unzip -l "$apk" 2>/dev/null | grep -i -c -- "$pat" || true)
+            echo "NAME $pat dex=$dex apk=$whole asset_paths=$assets"
+            if [ "$dex" -gt 0 ] || [ "$whole" -gt 0 ] || [ "$assets" -gt 0 ]; then
+              echo "$pat dex=$dex apk=$whole asset_paths=$assets" >> /tmp/names-found.txt
+              found=$((found+1))
+            fi
+          done
+          if [ "$found" -gt 0 ]; then
+            echo "NAMES found $found of $total in the release APK"
+            cat /tmp/names-found.txt
+          else
+            echo "NAMES clean: 0 of $total found in the release APK"
+          fi
+
       - name: Run the JVM unit tests
         # A failing unit test must not hide the emulator result, so this step is allowed to
         # fail and the job is failed at the end instead. The `|| echo` that used to be here
@@ -154,6 +193,9 @@ jobs:
             echo "release_step_outcome: ${{ steps.release.outcome }}"
             tail -80 /tmp/release-build.log 2>/dev/null || echo "no release build log"
             grep -nE "R8|Missing class|ERROR:|FAILURE:|Caused by" /tmp/release-build.log 2>/dev/null | head -40 || true
+            echo
+            echo "== RELEASE NAMES =="
+            if [ -s /tmp/names-found.txt ]; then echo "found:"; cat /tmp/names-found.txt; else echo "clean: no model or engine name found in the release APK"; fi
             echo
             echo "== MOSS =="
             grep -rh "MOSS" ci-results project/app/build/test-results 2>/dev/null | head -20 || echo "MOSS line not found"
