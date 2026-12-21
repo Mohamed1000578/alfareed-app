@@ -26,7 +26,7 @@ jobs:
           pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet "numpy<2" onnx==1.16.2 onnxruntime==1.19.2 soundfile huggingface_hub \
-            yamlargparse librosa einops rotary-embedding-torch
+            yamlargparse librosa einops rotary-embedding-torch torchinfo
           python -c "import torch, onnx, onnxruntime; print('torch', torch.__version__, 'ort', onnxruntime.__version__)"
 
       - name: Export and verify
