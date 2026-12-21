@@ -11,6 +11,10 @@ on:
         description: "samples for the memory probe (blank = the 352,800 segment)"
         required: false
         default: ""
+      probe_curve:
+        description: "1 = also probe the graph depth by depth"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -47,20 +51,35 @@ jobs:
           python demucs_export/onnx_full_graph.py selftest /tmp/htdemucs_6s.th
           python demucs_export/onnx_full_graph.py export /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
 
+      - name: Export the two halves and verify the pair through onnxruntime
+        if: success()
+        run: |
+          if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph"; exit 0; fi
+          python demucs_export/onnx_full_graph.py split /tmp/htdemucs_6s.th
+
       - name: Measure the peak memory of one call, per part of the graph
         if: success()
         run: |
           if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph, nothing to measure"; exit 0; fi
           LEN="${{ github.event.inputs.probe_length }}"
+          export PROBE_CURVE="${{ github.event.inputs.probe_curve }}"
           python demucs_export/onnx_full_graph.py memprobe /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx ${LEN:-} | tee /tmp/memprobe.log
           n=$(grep '^PROBELEN' /tmp/memprobe.log | awk '{print $2}')
           mkdir -p ci-results-demucs
           : > ci-results-demucs/memprobe.txt
-          for part in full net encoder synth; do
-            path=$(grep "^PROBEPATH $part " /tmp/memprobe.log | awk '{print $3}')
-            [ -n "$path" ] || continue
+          grep '^PROBEPATH ' /tmp/memprobe.log | while read -r _ part path; do
             python3 /tmp/probe_run.py "$path" "$n" | tee -a ci-results-demucs/memprobe.txt
           done
+          if [ -f /tmp/probe_net.onnx ] && [ -f /tmp/probe_synth.onnx ]; then
+            echo "PAIR network-then-synthesis" | tee -a ci-results-demucs/memprobe.txt
+            python3 /tmp/probe_run.py /tmp/probe_net.onnx /tmp/probe_synth.onnx "$n" | tee -a ci-results-demucs/memprobe.txt
+          fi
+          if [ -f /tmp/htdemucs_6s_full.onnx ]; then
+            for combo in "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=1"; do
+              echo "OPTS $combo" | tee -a ci-results-demucs/memprobe.txt
+              env $combo python3 /tmp/probe_run.py /tmp/htdemucs_6s_full.onnx "$n" | tee -a ci-results-demucs/memprobe.txt
+            done
+          fi
 
       - name: Upload to Hugging Face when it is under 200 MB
         id: upload
@@ -85,6 +104,29 @@ jobs:
             echo "not uploading: onnxruntime SNR $snr dB is below the 55 dB gate"
             exit 0
           fi
+          python tools/hf_upload_files.py
+
+      - name: Upload the two halves when the pair clears the gate
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_net.onnx,/tmp/htdemucs_6s_synth.onnx
+        run: |
+          if [ ! -f ci-results-demucs/split.txt ]; then echo "no split report"; exit 0; fi
+          snr=$(python3 -c "import json;d=json.load(open('ci-results-demucs/split.txt'));print('%.3f' % d['verify']['snr_db'])")
+          ok=$(python3 -c "import json;d=json.load(open('ci-results-demucs/split.txt'));print('yes' if d['verify']['snr_db'] >= 55 else 'no')")
+          echo "split_snr_db=$snr"
+          if [ "$ok" != "yes" ]; then
+            echo "not uploading: the pair SNR $snr dB is below the 55 dB gate"
+            exit 0
+          fi
+          for f in /tmp/htdemucs_6s_net.onnx /tmp/htdemucs_6s_synth.onnx; do
+            s=$(stat -c%s "$f")
+            echo "$f $s bytes"
+            if [ "$s" -gt 209715200 ]; then echo "not uploading $f: over the 200 MB budget"; exit 0; fi
+          done
           python tools/hf_upload_files.py
 
       - name: Commit the report
