@@ -167,6 +167,7 @@ on_main() { grep -q 'VISIBLE:.*اختر ملف\|VISIBLE:.*Choose a file' "$1" 2>
 
 echo "== install"
 adb install -r "$APK" || { echo "INSTALL FAILED"; exit 1; }
+bash "$HERE/offline.sh"
 adb shell settings put global window_animation_scale 0 || true
 adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
@@ -176,6 +177,15 @@ adb shell dumpsys package $PKG | grep -m2 versionName || true
 
 echo "== phase A: settings in Arabic, top to bottom"
 start_app || echo "  APP NOT RUNNING AFTER START"
+echo "== did the app reach the bot?"
+adb shell "run-as $PKG cat files/log/alfareed.log 2>/dev/null | grep -a 'بوت' | tail -8" > "$OUT/bot.txt" 2>&1 || true
+sed 's/^/  /' "$OUT/bot.txt"
+if grep -q 'تم التسجيل' "$OUT/bot.txt"; then
+  echo "  BOT REGISTERED - THE DEVICE REACHED THE REAL BOT"
+else
+  echo "  BOT DID NOT REGISTER"
+fi
+if grep -q 'HTTP 200' "$OUT/bot.txt"; then echo "  BOT RETURNED 200 - ONLINE"; else echo "  NO 200 FROM THE BOT"; fi
 open_settings || { shot A0_no_settings; record A0_no_settings; }
 shot A1_settings_ar_top
 record A1_settings_ar_top
@@ -327,6 +337,9 @@ echo "== stored preferences"
   done
 } > "$OUT/prefs.txt" 2>&1
 sed 's/^/  /' "$OUT/prefs.txt" | head -40
+
+echo "== clearing the app data so the install id is never reused"
+adb shell pm clear $PKG 2>&1 || true
 
 echo "== done"
 ls -l "$OUT"
