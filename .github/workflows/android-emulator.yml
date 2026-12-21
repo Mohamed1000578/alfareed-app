@@ -94,7 +94,10 @@ jobs:
             echo "NO_RELEASE_APK: the release build produced no APK, so nothing could be checked"
             exit 1
           fi
-          pat='de-breathe|deecho|dereverb|mossformer|deepfilter|htdemucs|roformer|DfnEngine|UvrEngine|MossEngine|DemucsEngine|RoformerEngine'
+          # Short tokens (dfn, moss, uvr) can match inside unrelated binary data, so every hit is
+          # printed with its surrounding bytes: the verdict lists what was found, and the context
+          # says whether it is a real identifier or incidental bytes.
+          pat='de-breathe|deecho|dereverb|mossformer|deepfilter|htdemucs|roformer|demucs|dfn|deepfilternet|moss|uvr|librosa|DfnEngine|UvrEngine|MossEngine|DemucsEngine|RoformerEngine'
           : > /tmp/names-found.txt
           for apk in "${apks[@]}"; do
             echo "release apk: $apk ($(stat -c%s "$apk") bytes)"
@@ -105,6 +108,10 @@ jobs:
             dexhits=$(grep -a -o -i -E "$pat" /tmp/relapk/classes*.dex 2>/dev/null | sort | uniq -c)
             apkhits=$(grep -a -o -i -E "$pat" "$apk" 2>/dev/null | sort | uniq -c)
             assets=$(unzip -l "$apk" 2>/dev/null | grep -i -E "$pat")
+            for pat1 in de-breathe deecho dereverb mossformer deepfilter htdemucs roformer demucs dfn deepfilternet moss uvr librosa DfnEngine UvrEngine MossEngine DemucsEngine RoformerEngine; do
+              ctx=$(grep -a -o -i -E ".{0,20}${pat1}.{0,20}" /tmp/relapk/classes*.dex 2>/dev/null | tr -cd "[:print:]\n" | head -3)
+              if [ -n "$ctx" ]; then echo "  ctx $pat1: $ctx" | tr "\n" " "; echo; fi
+            done
             echo "-- dex matches --"
             echo "${dexhits:-none}"
             echo "-- whole-apk matches --"
@@ -125,7 +132,7 @@ jobs:
             { echo "found: $(grep -c '^app/' /tmp/names-found.txt) apk(s) with matches"; cat /tmp/names-found.txt; } > /tmp/names-verdict.txt
           else
             echo "NAMES clean: 0 of 12 patterns found in the release APK"
-            echo "clean 0/12 patterns in the release APK" > /tmp/names-verdict.txt
+            echo "clean 0/18 patterns in the release APK" > /tmp/names-verdict.txt
           fi
           # The verdict file is written only when the whole scan ran. A summary that finds no
           # verdict must say the check did not complete, never that the APK is clean.
