@@ -222,7 +222,9 @@ class Full(torch.nn.Module):
         x = x.view(b, s, -1, nfq, nt)
         x = x * std[:, None] + mean[:, None]
         if self.stop == "net":
-            return x
+            xt_out = xt.view(b, s, -1, length)
+            xt_out = xt_out * stdt[:, None] + meant[:, None]
+            return x, xt_out
 
         wave = synth_stems(x, length, per_stem=self.per_stem)
 
@@ -276,8 +278,9 @@ class Synth(torch.nn.Module):
         self.length = length
         self.per_stem = per_stem
 
-    def forward(self, x):
-        return synth_stems(x, self.length, per_stem=self.per_stem)
+    def forward(self, x, time=None):
+        wave = synth_stems(x, self.length, per_stem=self.per_stem)
+        return wave if time is None else wave + time
 
 
 def sha256(path):
@@ -527,11 +530,13 @@ def split(ckpt, net_path="/tmp/htdemucs_6s_net.onnx", synth_path="/tmp/htdemucs_
 
     net = Full(m, n, stop="net").eval()
     with torch.no_grad():
-        spec = net(mix)
-    torch.onnx.export(net, (mix,), net_path, input_names=["mix"], output_names=["spec"],
+        spec, time = net(mix)
+    torch.onnx.export(net, (mix,), net_path, input_names=["mix"],
+                      output_names=["spec", "time"],
                       opset_version=17, do_constant_folding=True, dynamo=False)
     synth = Synth(n).eval()
-    torch.onnx.export(synth, (spec,), synth_path, input_names=["spec"], output_names=["stems"],
+    torch.onnx.export(synth, (spec, time), synth_path, input_names=["spec", "time"],
+                      output_names=["stems"],
                       opset_version=17, do_constant_folding=True, dynamo=False)
 
     import onnxruntime as ort
@@ -539,8 +544,8 @@ def split(ckpt, net_path="/tmp/htdemucs_6s_net.onnx", synth_path="/tmp/htdemucs_
     so.intra_op_num_threads = 1
     s_net = ort.InferenceSession(net_path, so, providers=["CPUExecutionProvider"])
     s_syn = ort.InferenceSession(synth_path, so, providers=["CPUExecutionProvider"])
-    spec_o = s_net.run(None, {"mix": mix.numpy()})[0]
-    stems_o = s_syn.run(None, {"spec": spec_o})[0]
+    spec_o, time_o = s_net.run(None, {"mix": mix.numpy()})
+    stems_o = s_syn.run(None, {"spec": spec_o, "time": time_o})[0]
 
     a = y_ref.numpy().astype(np.float64)
     b = stems_o.astype(np.float64)
