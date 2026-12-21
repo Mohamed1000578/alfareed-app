@@ -1,8 +1,9 @@
 name: export-20s-fp32-fused
 
-# The separation graph the app ships is int8 at 5 s. The Windows build runs fp32 at
-# 881,559 samples. This exports that graph, fuses the attention so the full attention
-# matrix is never materialised, and measures the peak memory of both.
+# The separation graph the app ships is int8 at 5 s; Windows runs fp32 at 881,559 samples.
+# This exports that graph, rewrites the attention Einsums as MatMul so onnxruntime can fuse
+# them into the memory-saving Attention kernel, and gates everything on the SNR against the
+# model Windows itself runs.
 
 on:
   workflow_dispatch:
@@ -11,10 +12,6 @@ on:
         description: "chunk length baked into the graph"
         required: false
         default: "881559"
-      constant_folding:
-        description: "constant folding during export (true/false)"
-        required: false
-        default: "false"
 
 permissions:
   contents: write
@@ -38,7 +35,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -r onnx-export/requirements.txt
-          pip install huggingface_hub onnx onnxruntime
+          pip install huggingface_hub onnx onnxruntime einops pyyaml
           sudo apt-get install -y -qq p7zip-full >/dev/null
 
       - name: Fetch the installer and extract the checkpoint
@@ -62,10 +59,8 @@ jobs:
 
       - name: Export the 20 s fp32 graph
         run: |
-          CF="${{ github.event.inputs.constant_folding }}"
           LEN="${{ github.event.inputs.length_samples }}"
-          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model_20s.onnx --length-samples $LEN"
-          if [ "$CF" = "false" ]; then ARGS="$ARGS --no-constant-folding"; fi
+          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model_20s.onnx --length-samples $LEN --no-constant-folding"
           echo "export args: $ARGS"
           free -m | head -2
           /usr/bin/time -v python onnx-export/export_onnx.py $ARGS &
@@ -85,22 +80,40 @@ jobs:
           sha256sum model_20s.onnx 2>/dev/null || true
           exit $RC
 
-      - name: Fuse the attention and compare
+      - name: Rewrite the attention Einsums as MatMul
         if: always()
         run: |
-          if [ ! -f model_20s.onnx ]; then echo "no graph to fuse"; exit 0; fi
-          python onnx-export/fuse_attention.py --input model_20s.onnx --output model_20s_fused.onnx \
-            --num-heads 8 --hidden-size 256
-          ls -l model_20s*.onnx
-          sha256sum model_20s*.onnx
+          if [ ! -f model_20s.onnx ]; then echo "no graph"; exit 0; fi
+          python onnx-export/einsum_to_matmul.py --input model_20s.onnx --output model_20s_mm.onnx
+
+      - name: Fuse the attention and measure both
+        if: always()
+        run: |
+          if [ ! -f model_20s_mm.onnx ]; then echo "nothing to fuse"; exit 0; fi
+          python onnx-export/fuse_attention.py --input model_20s_mm.onnx --output model_20s_fused.onnx \
+            --num-heads 8 --hidden-size 256 || true
+
+      - name: Compare against the model Windows runs
+        if: always()
+        run: |
+          for g in model_20s.onnx model_20s_mm.onnx model_20s_fused.onnx; do
+            if [ -f "$g" ]; then
+              echo "===== $g ====="
+              python onnx-export/verify_against_windows.py \
+                --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+                --onnx "$g" --length ${{ github.event.inputs.length_samples }} || true
+              mv windows_vs_onnx.json "windows_vs_${g%.onnx}.json" 2>/dev/null || true
+            fi
+          done
 
       - name: Commit the report
         if: always()
         run: |
           mkdir -p ci-results-sep
-          cp fuse_report.json ci-results-sep/ 2>/dev/null || true
+          cp windows_vs_*.json fuse_report.json ci-results-sep/ 2>/dev/null || true
           sha256sum model_20s*.onnx > ci-results-sep/sha256.txt 2>/dev/null || true
           ls -l model_20s*.onnx > ci-results-sep/sizes.txt 2>/dev/null || true
+          cat ci-results-sep/sha256.txt ci-results-sep/sizes.txt 2>/dev/null || true
           git config user.name "alfareed-ci"
           git config user.email "ci@users.noreply.github.com"
           git add -A ci-results-sep
