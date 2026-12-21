@@ -48,10 +48,7 @@ jobs:
           ls -l model_${{ matrix.samples }}.onnx
       - name: One inference, peak memory
         run: |
-          python -c "
-import numpy as np
-np.save('/tmp/zeros.npy', np.zeros((1,1,2,${{ matrix.samples }}), dtype=np.float32))
-"
+          python -c "import numpy as np; np.save('/tmp/zeros.npy', np.zeros((1,1,2,${{ matrix.samples }}), dtype=np.float32))"
           free -m | head -2
           python onnx-export/ort_verify.py --tag L${{ matrix.samples }} --onnx model_${{ matrix.samples }}.onnx \
             --ref /tmp/zeros.npy --audio mix.wav --arena on || echo "RUN FAILED exit $?"
