@@ -64,6 +64,10 @@ jobs:
           grep '^PROBEPATH ' /tmp/memprobe.log | while read -r _ part path; do
             python3 /tmp/probe_run.py "$path" "$n" | tee -a ci-results-demucs/memprobe.txt
           done
+          if [ -f /tmp/probe_net.onnx ] && [ -f /tmp/probe_synth.onnx ]; then
+            echo "PAIR network-then-synthesis" | tee -a ci-results-demucs/memprobe.txt
+            python3 /tmp/probe_run.py /tmp/probe_net.onnx /tmp/probe_synth.onnx "$n" | tee -a ci-results-demucs/memprobe.txt
+          fi
           if [ -f /tmp/htdemucs_6s_full.onnx ]; then
             for combo in "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=1"; do
               echo "OPTS $combo" | tee -a ci-results-demucs/memprobe.txt
