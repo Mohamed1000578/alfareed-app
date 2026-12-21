@@ -81,8 +81,10 @@ jobs:
 
       - name: Check the release APK for model and engine names
         # Name hiding is a standing requirement, so this is evidence rather than the absence of
-        # a build error: the minified release APK must not carry the model names or the engine
-        # class names in clear. Scans classes.dex, every asset path, and the whole APK.
+        # a build error. A model name can only reach a user through the dex, the resource table
+        # or an asset path, so those three decide the verdict. The whole-APK byte scan is kept
+        # for the long patterns only: three-letter tokens like dfn and uvr occur by chance in
+        # hundreds of megabytes of native libraries and encrypted assets.
         id: names
         if: always()
         working-directory: project
@@ -94,45 +96,44 @@ jobs:
             echo "NO_RELEASE_APK: the release build produced no APK, so nothing could be checked"
             exit 1
           fi
-          # Short tokens (dfn, moss, uvr) can match inside unrelated binary data, so every hit is
-          # printed with its surrounding bytes: the verdict lists what was found, and the context
-          # says whether it is a real identifier or incidental bytes.
-          pat='de-breathe|deecho|dereverb|mossformer|deepfilter|htdemucs|roformer|demucs|dfn|deepfilternet|moss|uvr|librosa|DfnEngine|UvrEngine|MossEngine|DemucsEngine|RoformerEngine'
+          all='de-breathe|deecho|dereverb|mossformer|deepfilter|htdemucs|roformer|demucs|dfn|deepfilternet|moss|uvr|librosa|DfnEngine|UvrEngine|MossEngine|DemucsEngine|RoformerEngine'
+          long='dereverb|demucs|mossformer|roformer|deepfilter|htdemucs|de-breathe|deecho'
           : > /tmp/names-found.txt
           for apk in "${apks[@]}"; do
             echo "release apk: $apk ($(stat -c%s "$apk") bytes)"
             rm -rf /tmp/relapk
             mkdir -p /tmp/relapk
-            unzip -o -q "$apk" 'classes*.dex' -d /tmp/relapk
-            echo "dex files: $(ls /tmp/relapk | tr '\n' ' ')"
-            dexhits=$(grep -a -o -i -E "$pat" /tmp/relapk/classes*.dex 2>/dev/null | sort | uniq -c)
-            apkhits=$(grep -a -o -i -E "$pat" "$apk" 2>/dev/null | sort | uniq -c)
-            assets=$(unzip -l "$apk" 2>/dev/null | grep -i -E "$pat")
-            for pat1 in de-breathe deecho dereverb mossformer deepfilter htdemucs roformer demucs dfn deepfilternet moss uvr librosa DfnEngine UvrEngine MossEngine DemucsEngine RoformerEngine; do
-              ctx=$(grep -a -o -i -E ".{0,20}${pat1}.{0,20}" /tmp/relapk/classes*.dex 2>/dev/null | tr -cd "[:print:]\n" | head -3)
-              if [ -n "$ctx" ]; then echo "  ctx $pat1: $ctx" | tr "\n" " "; echo; fi
-            done
-            echo "-- dex matches --"
+            unzip -o -q "$apk" 'classes*.dex' 'resources.arsc' -d /tmp/relapk
+            echo "scanned surfaces: $(ls /tmp/relapk | tr '\n' ' ')"
+            surf=$(find /tmp/relapk -maxdepth 1 -type f | tr '\n' ' ')
+            dexhits=$(grep -a -o -i -E "$all" $surf 2>/dev/null | sort | uniq -c)
+            apkhits=$(grep -a -o -i -E "$long" "$apk" 2>/dev/null | sort | uniq -c)
+            assets=$(unzip -l "$apk" 2>/dev/null | grep -i -E "$all")
+            echo "-- dex and resources.arsc matches --"
             echo "${dexhits:-none}"
-            echo "-- whole-apk matches --"
-            echo "${apkhits:-none}"
-            echo "-- asset paths --"
+            echo "-- asset path matches --"
             echo "${assets:-none}"
-            if [ -n "$dexhits" ] || [ -n "$apkhits" ] || [ -n "$assets" ]; then
+            echo "-- whole-apk matches (long patterns only) --"
+            echo "${apkhits:-none}"
+            for pat1 in de-breathe deecho dereverb mossformer deepfilter htdemucs roformer demucs dfn deepfilternet moss uvr librosa DfnEngine UvrEngine MossEngine DemucsEngine RoformerEngine; do
+              ctx=$(grep -a -o -i -E ".{0,20}${pat1}.{0,20}" $surf 2>/dev/null | tr -cd "[:print:]\n" | head -3)
+              if [ -n "$ctx" ]; then echo "  ctx $pat1: $ctx" | tr '\n' ' '; echo; fi
+            done
+            if [ -n "$dexhits" ] || [ -n "$assets" ] || [ -n "$apkhits" ]; then
               { echo "$apk"
-                [ -n "$dexhits" ] && echo "  dex: $dexhits"
-                [ -n "$apkhits" ] && echo "  apk: $apkhits"
-                [ -n "$assets" ] && echo "  assets: $assets"; } >> /tmp/names-found.txt
+                [ -n "$dexhits" ] && echo "  dex/arsc: $dexhits"
+                [ -n "$assets" ] && echo "  asset paths: $assets"
+                [ -n "$apkhits" ] && echo "  whole-apk (long): $apkhits"; } >> /tmp/names-found.txt
             fi
           done
           rm -f /tmp/names-verdict.txt
           if [ -s /tmp/names-found.txt ]; then
             echo "NAMES found in the release APK"
             cat /tmp/names-found.txt
-            { echo "found: $(grep -c '^app/' /tmp/names-found.txt) apk(s) with matches"; cat /tmp/names-found.txt; } > /tmp/names-verdict.txt
+            { echo "found in dex/resources.arsc/asset paths, or as a long pattern in the APK bytes"; cat /tmp/names-found.txt; } > /tmp/names-verdict.txt
           else
-            echo "NAMES clean: 0 of 12 patterns found in the release APK"
-            echo "clean 0/18 patterns in the release APK" > /tmp/names-verdict.txt
+            echo "NAMES clean: 0 of 18 patterns in dex, resources.arsc, asset paths, or the long patterns in the APK bytes"
+            echo "clean 0/18 patterns in dex, resources.arsc, asset paths, or the long patterns in the APK bytes" > /tmp/names-verdict.txt
           fi
           # The verdict file is written only when the whole scan ran. A summary that finds no
           # verdict must say the check did not complete, never that the APK is clean.
