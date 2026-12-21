@@ -48,6 +48,21 @@ jobs:
           HF_FILES: /tmp/ref/mix.wav,/tmp/ref/drums.wav,/tmp/ref/bass.wav,/tmp/ref/other.wav,/tmp/ref/vocals.wav,/tmp/ref/guitar.wav,/tmp/ref/piano.wav
         run: python tools/hf_upload_files.py
 
+      - name: Build the balanced reference
+        id: refb
+        continue-on-error: true
+        run: python demucs_export/make_reference_balanced.py /tmp/htdemucs_6s.th
+
+      - name: Upload the balanced reference
+        id: uploadb
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs/ref-balanced
+          HF_FILES: /tmp/refb/mix.wav,/tmp/refb/drums.wav,/tmp/refb/bass.wav,/tmp/refb/other.wav,/tmp/refb/vocals.wav,/tmp/refb/guitar.wav,/tmp/refb/piano.wav
+        run: python tools/hf_upload_files.py
+
       - name: Commit the report
         if: always()
         run: |
