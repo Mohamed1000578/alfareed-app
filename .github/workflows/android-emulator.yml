@@ -117,5 +117,12 @@ jobs:
           git config user.email "ci@users.noreply.github.com"
           git add -A ci-results
           git commit -m "ci: emulator results for run $GITHUB_RUN_ID" || echo "nothing to commit"
-          # another run may have pushed first: rebase and try again before giving up
-          git push || (git pull --rebase --autostash origin main && git push) || echo "push failed"
+          # Another run may have pushed first. A rebase dies on a conflict in these generated
+          # files and the results are lost, so merge instead, keeping this run's results
+          # (ours) and retrying a few times.
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done
+          git log --oneline -1
