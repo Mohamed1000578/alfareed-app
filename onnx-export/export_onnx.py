@@ -99,10 +99,12 @@ def build_onnx_forward(model):
         right = x[:, -(pad + 1):-1].flip(-1)
         xp = torch.cat([left, x, right], dim=-1).unsqueeze(1)      # (b*s, 1, t+2P)
 
-        wc = Wc.to(xp.dtype)
-        ws = Ws.to(xp.dtype)
-        re = torch.nn.functional.conv1d(xp, wc, stride=hop)        # (b*s, K, nf)
-        im = -torch.nn.functional.conv1d(xp, ws, stride=hop)
+        # the DFT as one 2048-tap convolution accumulates float32 rounding to about 1e-3
+        # absolute, and band_split amplifies that by roughly 69 dB, so the transform is done in
+        # float64 and rounded back once; everything after it stays float32.
+        xp64 = xp.to(torch.float64)
+        re = torch.nn.functional.conv1d(xp64, Wc.to(torch.float64), stride=hop).to(xp.dtype)
+        im = -torch.nn.functional.conv1d(xp64, Ws.to(torch.float64), stride=hop).to(xp.dtype)
         nf = re.shape[-1]
 
         stft_repr = torch.stack([re, im], dim=-1)                  # (b*s, K, nf, 2)
