@@ -6,9 +6,16 @@
 # script says which one and stops; it never substitutes a guess for a picture.
 set -uo pipefail
 
-OUT="${OUT:-../ci-results/screens}"
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROOT=$(dirname "$HERE")
+cd "$ROOT/project" 2>/dev/null || cd "$ROOT"
+echo "PWD=$(pwd)"
+echo "APK candidates:"
+find . -path '*outputs/apk/debug/*' -name '*.apk' 2>/dev/null | head -10
 PKG=com.alfareed.app
-APK="${APK:-app/build/outputs/apk/debug/app-debug.apk}"
+APK="${APK:-$(find . -path '*outputs/apk/debug/*' -name '*.apk' ! -name '*androidTest*' | head -1)}"
+echo "APK=${APK:-none}"
+OUT="${OUT:-$ROOT/ci-results/screens}"
 mkdir -p "$OUT"
 
 shot() {

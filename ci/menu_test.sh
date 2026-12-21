@@ -3,10 +3,15 @@
 # The class name is discovered from the built test APK, so a rename in the bundle does not break this.
 set -uo pipefail
 
-OUT="${OUT:-../ci-results/screens}"
-mkdir -p "$OUT"
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROOT=$(dirname "$HERE")
+cd "$ROOT/project" 2>/dev/null || cd "$ROOT"
+echo "PWD=$(pwd)"
 PKG=com.alfareed.app
-APK="${APK:-app/build/outputs/apk/debug/app-debug.apk}"
+APK="${APK:-$(find . -path '*outputs/apk/debug/*' -name '*.apk' ! -name '*androidTest*' | head -1)}"
+echo "APK=${APK:-none}"
+OUT="${OUT:-$ROOT/ci-results/screens}"
+mkdir -p "$OUT"
 
 adb install -r "$APK" || echo "INSTALL FAILED (continuing)"
 
@@ -16,13 +21,21 @@ TAPK=$(find app/build/outputs/apk/androidTest -name '*.apk' 2>/dev/null | head -
 echo "TEST APK: ${TAPK:-none}"
 if [ -z "${TAPK:-}" ]; then echo "NO TEST APK"; exit 1; fi
 
-CLASSES=$(unzip -l "$TAPK" 2>/dev/null | grep -o 'com/[A-Za-z0-9_/]*MenuScreens[A-Za-z0-9_]*\.class' | sed 's#/#.#g; s#\.class$##' | sort -u)
+echo "== androidTest sources in this bundle"
+find app/src/androidTest -type f \( -name '*.kt' -o -name '*.java' \) 2>/dev/null | sort
+
+# the class name is read from the source, not guessed: APKs hold dex, not .class files
+CLASSES=""
+for f in $(grep -rl 'MenuScreens' app/src/androidTest 2>/dev/null); do
+  pkg=$(grep -m1 -oP '^\s*package\s+\K[A-Za-z0-9_.]+' "$f")
+  cls=$(basename "$f" | sed 's/\.[a-z]*$//')
+  CLASSES="$CLASSES $pkg.$cls"
+done
+CLASSES=$(echo "$CLASSES" | tr ' ' '\n' | sed '/^$/d' | sort -u)
 echo "MENUSCREEN CLASSES:"
 echo "$CLASSES"
 if [ -z "$CLASSES" ]; then
-  echo "MENUSHOT missing=MenuScreensAndroidTest-not-in-bundle"
-  echo "all test classes in the APK:"
-  unzip -l "$TAPK" 2>/dev/null | grep -o 'com/[A-Za-z0-9_/]*Test\.class' | sed 's#/#.#g; s#\.class$##' | sort -u | head -40
+  echo "MENUSHOT missing=no MenuScreens test source in this bundle"
 fi
 
 for C in $CLASSES; do
