@@ -39,6 +39,29 @@ jobs:
         continue-on-error: true
         run: python demucs_export/determinism_and_stages.py /tmp/htdemucs_6s.th
 
+      - name: Normalisation outside the graph
+        id: normout
+        continue-on-error: true
+        run: python demucs_export/norm_outside.py /tmp/htdemucs_6s.th
+
+      - name: Upload to Hugging Face when the gap is closed
+        id: upload
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_normout.onnx
+        run: |
+          if [ ! -f ci-results-demucs/norm_outside.txt ]; then echo "no measurement, not uploading"; exit 0; fi
+          closed=$(python3 -c "import json;d=json.load(open('ci-results-demucs/norm_outside.txt'));a=d['fixed_vs_torch_same_norm']['max'];b=d['fixed_vs_original_torch']['max'];print('yes' if (a<1e-4 and b<1e-4) else 'no')")
+          echo "gap_closed=$closed"
+          if [ "$closed" = "yes" ]; then
+            python tools/hf_upload_files.py
+          else
+            echo "not uploading: the gap is not closed, see ci-results-demucs/norm_outside.txt"
+          fi
+
       - name: Commit the report
         if: always()
         run: |
