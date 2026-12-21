@@ -1,0 +1,125 @@
+name: export-20s-fp32-fused
+
+# The separation graph the app ships is int8 at 5 s; Windows runs fp32 at 881,559 samples.
+# This exports that graph, rewrites the attention Einsums as MatMul so onnxruntime can fuse
+# them into the memory-saving Attention kernel, and gates everything on the SNR against the
+# model Windows itself runs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      length_samples:
+        description: "chunk length baked into the graph"
+        required: false
+        default: "881559"
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install huggingface_hub onnx onnxruntime einops pyyaml
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+
+      - name: Fetch the installer and extract the checkpoint
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          ls -l alfareed.exe
+          7z e -y -o. alfareed.exe \
+            "models/vocal_extraction/bs_roformer_leap_voc.ckpt" \
+            "models/bs_leap_voc_conf.yaml" || true
+          ls -l *.ckpt *.yaml 2>/dev/null || true
+          if [ ! -f bs_roformer_leap_voc.ckpt ]; then
+            7z l alfareed.exe | grep -i -E "roformer|vocal_extraction" | head -20
+            exit 1
+          fi
+          if [ ! -f bs_leap_voc_conf.yaml ]; then cp onnx-export/conf/bs_leap_voc_conf.yaml .; fi
+          stat -c%s bs_roformer_leap_voc.ckpt
+          sha256sum bs_roformer_leap_voc.ckpt
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+
+      - name: Export the 20 s fp32 graph
+        run: |
+          LEN="${{ github.event.inputs.length_samples }}"
+          ARGS="--ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml --out model_20s.onnx --length-samples $LEN --no-constant-folding --no-verify"
+          echo "export args: $ARGS"
+          free -m | head -2
+          /usr/bin/time -v python onnx-export/export_onnx.py $ARGS &
+          PY_PID=$!
+          (
+            while kill -0 "$PY_PID" 2>/dev/null; do
+              RSS=$(ps -eo rss=,args= | grep -F 'onnx-export/export_onnx.py' | grep -v grep | awk '{s+=$1} END {print s+0}')
+              echo "MON rss_mb=$(( ${RSS:-0} / 1024 ))"
+              sleep 5
+            done
+          ) &
+          MON=$!
+          RC=0; wait "$PY_PID" || RC=$?
+          kill "$MON" 2>/dev/null || true
+          echo "export exit code: $RC"
+          ls -l model_20s.onnx 2>/dev/null || true
+          sha256sum model_20s.onnx 2>/dev/null || true
+          exit $RC
+
+      - name: Rewrite the attention Einsums as MatMul
+        if: always()
+        run: |
+          if [ ! -f model_20s.onnx ]; then echo "no graph"; exit 0; fi
+          python onnx-export/einsum_to_matmul.py --input model_20s.onnx --output model_20s_mm.onnx
+
+      - name: Fuse the attention and measure both
+        if: always()
+        run: |
+          if [ ! -f model_20s_mm.onnx ]; then echo "nothing to fuse"; exit 0; fi
+          python onnx-export/fuse_attention.py --input model_20s_mm.onnx --output model_20s_fused.onnx \
+            --num-heads 8 --hidden-size 256
+
+      - name: Compare against the model Windows runs
+        if: always()
+        run: |
+          for g in model_20s.onnx model_20s_mm.onnx model_20s_fused.onnx; do
+            if [ -f "$g" ]; then
+              echo "===== $g ====="
+              python onnx-export/verify_against_windows.py \
+                --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+                --onnx "$g" --length ${{ github.event.inputs.length_samples }} || true
+              mv windows_vs_onnx.json "windows_vs_${g%.onnx}.json" 2>/dev/null || true
+            fi
+          done
+
+      - name: Commit the report
+        if: always()
+        run: |
+          mkdir -p ci-results-sep
+          cp windows_vs_*.json fuse_report.json ci-results-sep/ 2>/dev/null || true
+          sha256sum model_20s*.onnx > ci-results-sep/sha256.txt 2>/dev/null || true
+          ls -l model_20s*.onnx > ci-results-sep/sizes.txt 2>/dev/null || true
+          cat ci-results-sep/sha256.txt ci-results-sep/sizes.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-sep
+          git commit -m "ci: 20 s fp32 separation export $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true

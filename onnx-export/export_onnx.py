@@ -177,6 +177,9 @@ def main():
     ap.add_argument("--out", required=True, help="output .onnx path")
     ap.add_argument("--chunk-seconds", type=float, default=5.0,
                     help="fixed chunk length baked into the graph (default 5 s)")
+    ap.add_argument("--length-samples", type=int, default=0,
+                    help="exact chunk length in samples; overrides --chunk-seconds (the Windows "
+                         "model uses 881,559 from its config)")
     ap.add_argument("--sample-rate", type=int, default=44100)
     ap.add_argument("--threads", type=int, default=0, help="torch threads, 0 = all")
     ap.add_argument("--opset", type=int, default=17)
@@ -232,7 +235,7 @@ def main():
         print("VERIFY OK" if len(missing) == 0 and len(unexpected) == 0 else "VERIFY FAILED", flush=True)
         return
 
-    length = int(round(args.chunk_seconds * args.sample_rate))
+    length = args.length_samples or int(round(args.chunk_seconds * args.sample_rate))
 
     class Wrap(torch.nn.Module):
         def __init__(self, m):
