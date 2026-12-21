@@ -9,6 +9,11 @@ name: android-emulator
 
 on:
   workflow_dispatch:
+    inputs:
+      bundle_sha:
+        description: "Hugging Face commit of alfareed-android-ci to test (blank = main)"
+        required: false
+        default: ""
   push:
     paths:
       - '.github/workflows/android-emulator.yml'
@@ -37,10 +42,22 @@ jobs:
           java-version: '17'
 
       - name: Fetch Android sources
+        env:
+          BUNDLE_REF: ${{ inputs.bundle_sha }}
         run: |
           set -eux
-          curl -sSL -o src.zip \
-            https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/main/alfareed-android-ci.zip
+          ref="${BUNDLE_REF:-main}"
+          # Pin by commit, never by branch: a run that fetches `main` can silently test an older
+          # tree than the one the caller believes it is testing.
+          curl -sSL -D /tmp/hf-headers.txt -o src.zip \
+            "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${ref}/alfareed-android-ci.zip"
+          repo_commit=$(grep -i '^x-repo-commit:' /tmp/hf-headers.txt | tail -1 | tr -d '\r' | awk '{print $2}')
+          {
+            echo "bundle_ref: ${ref}"
+            echo "bundle_repo_commit: ${repo_commit:-unknown}"
+            echo "bundle_bytes: $(stat -c%s src.zip)"
+            echo "bundle_sha256: $(sha256sum src.zip | cut -d' ' -f1)"
+          } | tee bundle-info.txt
           mkdir -p project
           cd project
           unzip -q ../src.zip
@@ -108,8 +125,14 @@ jobs:
             echo "== JVM unit tests =="
             find project/app/build/test-results -name '*.xml' -print -exec cat {} \; 2>/dev/null || true
             echo
+            echo "== bundle =="
+            cat bundle-info.txt 2>/dev/null || echo "bundle-info.txt missing"
+            echo
             echo "== DFNMODEL =="
             grep -rh "DFNMODEL" project/app/build/test-results 2>/dev/null || echo "DFNMODEL line not found"
+            echo
+            echo "== SINCSTREAM =="
+            grep -rh "SINCSTREAM" project/app/build/test-results 2>/dev/null || echo "SINCSTREAM line not found"
             echo
             echo "== logcat =="
             ls ci-results || true
