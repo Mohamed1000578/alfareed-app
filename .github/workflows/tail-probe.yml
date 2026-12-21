@@ -75,7 +75,7 @@ jobs:
         run: |
           python onnx-export/tail_probe.py --backend torch --ckpt bs_roformer_leap_voc.ckpt \
             --config bs_leap_voc_conf.yaml --input mix.wav \
-            --seconds 21 --window 881559 --overlap 44077 --tag WINDOWS21 || echo "WINDOWS FAILED $?"
+            --seconds 21 --window 881559 --overlap 44077 --roll-seconds 7 --tag WINDOWS21V || echo "WINDOWS FAILED $?"
           free -m | head -2
       - name: Record
         if: always()
