@@ -62,7 +62,10 @@ def main():
     name = sess.get_inputs()[0].name
     print("%s session ready arena=%s mem_pattern=%s peak_mb=%.0f" % (a.tag, a.arena, a.mem_pattern, peak_mb()), flush=True)
 
+    import time
+    t0 = time.time()
     y = sess.run(None, {name: x})[0].astype(np.float64)
+    infer = time.time() - t0
     r = ref.ravel()
     o = y.ravel()
     d = r - o
@@ -70,8 +73,8 @@ def main():
     rmsd = float(np.sqrt((d ** 2).mean()))
     snr = float(20 * np.log10(rms / max(rmsd, 1e-20)))
     corr = float(np.corrcoef(r, o)[0, 1])
-    print("%s RESULT snr=%.3f dB maxdiff=%.3e corr=%.12f rms_ref=%.6e rms_onnx=%.6e peak_mb=%.0f"
-          % (a.tag, snr, float(np.abs(d).max()), corr, rms, float(np.sqrt((o ** 2).mean())), peak_mb()), flush=True)
+    print("%s RESULT snr=%.3f dB maxdiff=%.3e corr=%.12f rms_ref=%.6e rms_onnx=%.6e peak_mb=%.0f seconds=%.1f"
+          % (a.tag, snr, float(np.abs(d).max()), corr, rms, float(np.sqrt((o ** 2).mean())), peak_mb(), infer), flush=True)
     if snr < 55.0:
         print("%s BELOW THE 55 dB GATE" % a.tag, flush=True)
 

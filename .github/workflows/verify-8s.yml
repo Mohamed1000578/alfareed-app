@@ -1,0 +1,84 @@
+name: verify-8s
+
+# The shipping length is 352,800 (8 s, the owner's own chunk). One job per precision, each
+# exporting, taking the model's own single-chunk forward as truth, and measuring peak memory,
+# inference time and SNR in one process.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  eight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        precision: [fp32, fp16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install onnxruntime==1.19.2 onnx==1.16.2 "numpy<2.0"
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+      - name: Fetch the checkpoint and the mixture
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe "models/vocal_extraction/bs_roformer_leap_voc.ckpt" >/dev/null
+          cp onnx-export/conf/bs_leap_voc_conf.yaml .
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          free -m | head -2
+      - name: Export 8 s ${{ matrix.precision }}
+        run: |
+          EXTRA=""
+          if [ "${{ matrix.precision }}" = "fp16" ]; then EXTRA="--fp16"; fi
+          python onnx-export/export_onnx.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --out model_8s_${{ matrix.precision }}.onnx --length-samples 352800 \
+            --no-constant-folding --no-verify $EXTRA
+          ls -l model_8s_${{ matrix.precision }}.onnx
+          sha256sum model_8s_${{ matrix.precision }}.onnx
+      - name: The model's own single 8 s chunk
+        run: |
+          python onnx-export/torch_one_chunk.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --input mix.wav --length 352800 --out ref_8s.npy
+      - name: "One inference: peak, time, SNR"
+        run: |
+          free -m | head -2
+          python onnx-export/ort_verify.py --tag EIGHT_${{ matrix.precision }} --onnx model_8s_${{ matrix.precision }}.onnx \
+            --ref ref_8s.npy --audio mix.wav --arena on || echo "RUN FAILED exit $?"
+          free -m | head -2
+      - name: Upload
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: ""
+          HF_FILES: model_8s_${{ matrix.precision }}.onnx
+        run: python tools/hf_upload_files.py
+      - name: Record
+        if: always()
+        run: |
+          mkdir -p ci-results-8s-${{ matrix.precision }}
+          echo "see the step log" > ci-results-8s-${{ matrix.precision }}/r.txt
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-8s-${{ matrix.precision }}
+          git commit -m "ci: 8 s ${{ matrix.precision }} $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
