@@ -1,35 +1,42 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="21" failures="1" errors="0" skipped="0" time="362.716" timestamp="2026-12-21T15:15:14" hostname="localhost">
+<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="22" failures="2" errors="0" skipped="0" time="400.11" timestamp="2026-12-21T15:38:26" hostname="localhost">
   <properties>
     <property name="device" value="emulator-5554 - 11" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.092" />
-  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.45" />
-  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.356" />
-  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.053" />
-  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.135" />
-  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.326" />
-  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="0.858" />
-  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.024" />
-  <testcase name="theLogIsWrittenInTheReferenceFormat" classname="com.alfareed.app.LogAndroidTest" time="0.001" />
-  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="20.377" />
-  <testcase name="theToneStaysOnItsOwnChannel" classname="com.alfareed.app.SeparationChannelAndroidTest" time="42.335">
+  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.112" />
+  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.318" />
+  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.302" />
+  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.076" />
+  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.206" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.277" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="0.905" />
+  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.056" />
+  <testcase name="theLogIsWrittenInTheReferenceFormat" classname="com.alfareed.app.LogAndroidTest" time="0.01" />
+  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="26.118" />
+  <testcase name="theToneStaysOnItsOwnChannel" classname="com.alfareed.app.SeparationChannelAndroidTest" time="43.451">
     <failure>java.lang.AssertionError: the vocals must not be silent: rms_left=0.0
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:193)
+at com.alfareed.app.SeparationChannelAndroidTest.theToneStaysOnItsOwnChannel(SeparationChannelAndroidTest.kt:223)
 </failure>
   </testcase>
-  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="34.795" />
-  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="133.573" />
+  <testcase name="aShortStereoClipStillReturnsAudio" classname="com.alfareed.app.SeparationChannelAndroidTest" time="34.409">
+    <failure>java.lang.AssertionError: a three second stereo clip must not come back silent: rms=0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationChannelAndroidTest.aShortStereoClipStillReturnsAudio(SeparationChannelAndroidTest.kt:280)
+</failure>
+  </testcase>
+  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="34.395" />
+  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="130.618" />
   <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.001" />
-  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.049" />
-  <testcase name="theSixStemsAddBackUpToTheMixture" classname="com.alfareed.app.TracksAndroidTest" time="8.885" />
-  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="52.237" />
-  <testcase name="theTenSecondClipReconstructsAndKeepsStems" classname="com.alfareed.app.TracksAndroidTest" time="21.03" />
-  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="20.297" />
-  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="4.266" />
-  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="21.774" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.028" />
+  <testcase name="theSixStemsAddBackUpToTheMixture" classname="com.alfareed.app.TracksAndroidTest" time="9.159" />
+  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="52.023" />
+  <testcase name="theTenSecondClipReconstructsAndKeepsStems" classname="com.alfareed.app.TracksAndroidTest" time="20.524" />
+  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="19.99" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="4.493" />
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="21.67" />
 </testsuite>
