@@ -155,8 +155,11 @@ scroll_down() { adb shell input swipe 540 1900 540 700 350; sleep 2; }
 scroll_top() { for i in 1 2 3; do adb shell input swipe 540 700 540 1900 200; done; sleep 2; }
 
 open_settings() {
-  tap_any "قائمة الخيارات" "Options menu" "Options" || return 1
-  tap_any "الإعدادات" "Settings" || return 1
+  # «إلغاء» leaves the options menu open, so the settings entry may already be on the glass.
+  if ! tap_any "الإعدادات" "Settings"; then
+    tap_any "قائمة الخيارات" "Options menu" "Options" || return 1
+    tap_any "الإعدادات" "Settings" || return 1
+  fi
   sleep 2
   return 0
 }
