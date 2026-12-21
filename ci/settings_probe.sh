@@ -209,10 +209,12 @@ open_settings || true
 scroll_top
 shot E4_reopened_after_cancel
 record E4_reopened_after_cancel
-if grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
+if ! grep -q 'VISIBLE:.*اختر صيغة الحفظ' "$OUT/E4_reopened_after_cancel.txt"; then
+  echo "  SETTINGS DID NOT REOPEN - the cancel result is unproven"
+elif grep -q 'VISIBLE:.*FLAC' "$OUT/E4_reopened_after_cancel.txt"; then
   echo "  CANCEL KEPT THE CHANGE (FLAC still selected)"
 else
-  echo "  CANCEL DISCARDED THE CHANGE"
+  echo "  CANCEL DISCARDED THE CHANGE (WAV still selected)"
 fi
 
 echo "== phase B: switch the language to English"
@@ -257,6 +259,8 @@ if grep -q 'VISIBLE:.*بدون ضغط' "$OUT/C1_settings_en_top.txt" "$OUT/C2_se
 if grep -q 'VISIBLE:.*Run in the background' "$OUT/C1_settings_en_top.txt" "$OUT/C2_settings_en_bottom.txt"; then echo "  BACKGROUND ROW IN ENGLISH"; else echo "  BACKGROUND ROW NOT IN ENGLISH"; fi
 scroll_top
 
+echo "== phase D: skipped unless PROBE_FOLDER=1 (the SAF picker does not take synthetic taps here)"
+if [ "${PROBE_FOLDER:-0}" = "1" ]; then
 echo "== phase D: choose the save folder and save"
 if tap_any "اختر مجلد الحفظ" "Choose the save folder"; then
   sleep 3
@@ -322,6 +326,28 @@ else
   echo "  NO SAVE-FOLDER CONTROL IN THIS BUILD"
   shot D0_no_folder_control
   record D0_no_folder_control
+fi
+fi
+
+echo "== phase F: does English survive a full close and reopen"
+adb shell am force-stop $PKG >/dev/null 2>&1
+sleep 2
+adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1
+sleep 9
+shot F1_after_force_stop
+record F1_after_force_stop
+if open_settings; then
+  shot F2_settings_after_force_stop
+  record F2_settings_after_force_stop
+  if grep -q 'VISIBLE:.*Settings' "$OUT/F2_settings_after_force_stop.txt"; then
+    echo "  ENGLISH SURVIVED THE RESTART"
+  else
+    echo "  ENGLISH WAS LOST AFTER THE RESTART"
+  fi
+else
+  echo "  SETTINGS DID NOT OPEN AFTER THE RESTART"
+  shot F2_settings_after_force_stop
+  record F2_settings_after_force_stop
 fi
 
 echo "== stored preferences"
