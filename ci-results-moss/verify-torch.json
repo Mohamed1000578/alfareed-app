@@ -1,0 +1,93 @@
+{
+ "commit": "6b3774dc79c46ae8bed2a4fa5f706f0ac8c75c61",
+ "dynamic": {
+  "path": "/tmp/moss_dynamic_verify.onnx",
+  "bytes": 229486445,
+  "sha256": "6f0937d5bb9b1d5c5f31206dabf2cf7dae53dad46e0fa2569f13a27f17e249c3"
+ },
+ "static": {
+  "path": "/tmp/moss_static_verify.onnx",
+  "bytes": 227418161,
+  "sha256": "aae40fc53171d0f35f3b433283a58c1ee03d8a51ba330490d8961b8c7143e7c1"
+ },
+ "runs": {
+  "T100": {
+   "torch_shape": [
+    1,
+    100,
+    961
+   ],
+   "dyn_shape": [
+    1,
+    100,
+    961
+   ],
+   "torch_vs_dynamic": {
+    "max_abs": 4.887580871582031e-05,
+    "mean_abs": 1.7432610743701396e-06,
+    "max_rel": 6.072987953917338e-06,
+    "ref_max": 8.048066139221191,
+    "bitwise_equal": false
+   },
+   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices"
+  },
+  "T371": {
+   "torch_shape": [
+    1,
+    371,
+    961
+   ],
+   "dyn_shape": [
+    1,
+    371,
+    961
+   ],
+   "torch_vs_dynamic": {
+    "max_abs": 0.000125885009765625,
+    "mean_abs": 4.551928854208848e-06,
+    "max_rel": 1.1237742878910511e-05,
+    "ref_max": 11.201983451843262,
+    "bitwise_equal": false
+   },
+   "static_error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: features for the following indices"
+  },
+  "T1871": {
+   "torch_shape": [
+    1,
+    1871,
+    961
+   ],
+   "dyn_shape": [
+    1,
+    1871,
+    961
+   ],
+   "torch_vs_dynamic": {
+    "max_abs": 0.0014237165451049805,
+    "mean_abs": 4.2630998053012574e-05,
+    "max_rel": 0.0001369763404711353,
+    "ref_max": 10.39388656616211,
+    "bitwise_equal": false
+   },
+   "static_shape": [
+    1,
+    1871,
+    961
+   ],
+   "torch_vs_static": {
+    "max_abs": 6.580352783203125e-05,
+    "mean_abs": 1.4641122195901379e-06,
+    "max_rel": 6.330983834887942e-06,
+    "ref_max": 10.39388656616211,
+    "bitwise_equal": false
+   },
+   "dynamic_vs_static": {
+    "max_abs": 0.0014535188674926758,
+    "mean_abs": 4.263995799633314e-05,
+    "max_rel": 0.000139846700581298,
+    "ref_max": 10.393658638000488,
+    "bitwise_equal": false
+   }
+  }
+ }
+}
