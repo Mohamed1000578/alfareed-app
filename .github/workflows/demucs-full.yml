@@ -56,7 +56,7 @@ jobs:
           n=$(grep '^PROBELEN' /tmp/memprobe.log | awk '{print $2}')
           mkdir -p ci-results-demucs
           : > ci-results-demucs/memprobe.txt
-          for part in full net encoder; do
+          for part in full net encoder synth; do
             path=$(grep "^PROBEPATH $part " /tmp/memprobe.log | awk '{print $3}')
             [ -n "$path" ] || continue
             python3 /tmp/probe_run.py "$path" "$n" | tee -a ci-results-demucs/memprobe.txt
