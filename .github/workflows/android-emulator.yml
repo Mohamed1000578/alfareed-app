@@ -187,7 +187,10 @@ jobs:
             mkdir -p ../ci-results
             # the app writes to /storage/emulated/0/Android/data/<pkg>/files/sep_out; the /sdcard
             # alias does not stat over adb on API 30, so pull the real path and fall back
-            adb pull /storage/emulated/0/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || adb pull /sdcard/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || true
+            # gradle uninstalls the app after connectedDebugAndroidTest, which deletes
+            # /Android/data/<pkg>, so the test publishes the stems through MediaStore into the
+            # public Download folder; that survives the uninstall
+            adb pull /sdcard/Download/alfareed-sep ../ci-results/sep_out || adb pull /storage/emulated/0/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || true
             ls -l ../ci-results/sep_out || true
             exit $status
 
