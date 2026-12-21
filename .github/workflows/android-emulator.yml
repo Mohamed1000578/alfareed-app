@@ -185,7 +185,10 @@ jobs:
             status=0
             bash ../ci/run_device_tests.sh || status=$?
             mkdir -p ../ci-results
-            adb pull /sdcard/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || true
+            # the app writes to /storage/emulated/0/Android/data/<pkg>/files/sep_out; the /sdcard
+            # alias does not stat over adb on API 30, so pull the real path and fall back
+            adb pull /storage/emulated/0/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out \
+              || adb pull /sdcard/Android/data/com.alfareed.app/files/sep_out ../ci-results/sep_out || true
             ls -l ../ci-results/sep_out || true
             exit $status
 
