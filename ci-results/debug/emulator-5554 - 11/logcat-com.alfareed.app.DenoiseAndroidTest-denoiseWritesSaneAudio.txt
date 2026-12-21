@@ -1,170 +1,196 @@
-12-21 08:45:40.257  5606  5691 I TestRunner: started: denoiseWritesSaneAudio(com.alfareed.app.DenoiseAndroidTest)
-12-21 08:45:40.293  1225  1487 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction android.location.PROVIDERS_CHANGED
-12-21 08:45:40.297  1225  2854 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
-12-21 08:45:40.313  1225  1487 I GCoreUlr: WorldUpdater:android.location.PROVIDERS_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
-12-21 08:45:40.320  1108  1120 I m.android.phon: Background young concurrent copying GC freed 78993(5250KB) AllocSpace objects, 0(0B) LOS objects, 36% free, 5998KB/9473KB, paused 12us total 104.742ms
-12-21 08:45:40.324  5644  5728 I FA      : App measurement initialized, version: 26016
-12-21 08:45:40.324  5644  5728 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
-12-21 08:45:40.324  5644  5728 I FA      : To enable faster debug mode event logging run:
-12-21 08:45:40.324  5644  5728 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.maps
-12-21 08:45:40.329  1225  1487 I GCoreUlr: Unbound from all signal providers.
-12-21 08:45:40.396  1449  2683 I Icing   : updateResources: need to parse abvr{com.google.android.gms} [CONTEXT service_id=21 ]
-12-21 08:45:40.417  1225  2848 W NetworkScheduler: The Firebase Job Dispatcher and GmsTaskScheduler are deprecated for apps targeting API 30 or newer. Application com.google.android.apps.maps has targetSdkVersion 30. Please migrate to the WorkManager or JobScheduler.
-12-21 08:45:40.432  1225  1487 I GCoreUlr: DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x4000010 (has extras) } because ULR inactive
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=0, duration=12956, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=pdx, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1721854889, writer=null, composer=null, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=96000, cd_track_number=0, xmp=[], year=null, _data=/product/media/audio/ringtones/URSAMINOR.ogg, _size=144112, album=Unknown, genre=Unknown, is_alarm=0, title=Ursa Minor, track=0, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:938)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:88)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:457)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:597)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:561)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1$SQLiteQueryBuilder(Unknown Source:0)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.-$$Lambda$SQLiteQueryBuilder$YklJ51_aF7j8568p4VYgJs-CWNI.apply(Unknown Source:6)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:564)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:560)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14(MediaProvider.java:3076)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14$MediaProvider(Unknown Source:0)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.-$$Lambda$MediaProvider$FjHWs2-fjgG761OzVFzdTX4EWZg.apply(Unknown Source:13)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:564)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:3066)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:3048)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:3486)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:3208)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2422)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:3538)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2413)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2186)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:700)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:690)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:650)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:273)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:367)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:330)
-12-21 08:45:40.475  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:227)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1111)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:148)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:117)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:108)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:71)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:391)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:382)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 08:45:40.477  1971  3339 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:923)
-12-21 08:45:40.539  1225  1487 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction android.location.PROVIDERS_CHANGED
-12-21 08:45:40.540  1225  1487 I GCoreUlr: WorldUpdater:android.location.PROVIDERS_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
-12-21 08:45:40.551  1225  2848 W NetworkScheduler: Running in whitelist mode. Ignoring task: com.google.android.apps.maps/com.google.android.apps.gmm.shared.cache.glide.GlideDiskCacheExpirationService{u=0 tag="glide.cache.periodic" trigger=window{period=86400s,flex=900s,earliest=82077s,latest=86397s} requirements=[NET_CONNECTED] attributes=[PERSISTED,RECURRING] scheduled=-2s last_run=N/A jid=N/A status=UNKNOWN retries=0 client_lib=MANCHEGO_GCM-202210000}
-12-21 08:45:40.552  1225  2848 W NetworkScheduler: The Firebase Job Dispatcher and GmsTaskScheduler are deprecated for apps targeting API 30 or newer. Application com.google.android.apps.maps has targetSdkVersion 30. Please migrate to the WorkManager or JobScheduler.
-12-21 08:45:40.552  1225  2848 W NetworkScheduler: Running in whitelist mode. Ignoring task: com.google.android.apps.maps/com.google.android.apps.gmm.offline.update.OfflineAutoUpdateMaintenanceGcmService{u=0 tag="default-tag" trigger=window{period=86400s,flex=1800s,earliest=82078s,latest=86398s} requirements=[NET_ANY,CHARGING] attributes=[PERSISTED,RECURRING] scheduled=-1s last_run=N/A jid=N/A status=UNKNOWN retries=0 client_lib=MANCHEGO_GCM-202210000}
-12-21 08:45:40.555  1225  2615 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.gms.checkin.binary) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-12-21 08:45:40.567  1225  1487 I GCoreUlr: Unbound from all signal providers.
-12-21 08:45:40.697  5606  5622 I om.alfareed.ap: Background concurrent copying GC freed 2312(538KB) AllocSpace objects, 7(444KB) LOS objects, 49% free, 19MB/39MB, paused 13us total 222.012ms
-12-21 08:45:40.721   286   286 D Zygote  : Forked child process 5820
-12-21 08:45:40.758  1225  3193 W .gms.persisten: Long monitor contention with owner lowpool[6] (2848) at int apkp.c(aphr)(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5) waiters=0 in int apkp.a(apki, aamz) for 206ms
-12-21 08:45:40.768  5820  5820 W id.apps.restor: Unexpected CPU variant for X86 using defaults: x86_64
-12-21 08:45:40.773   402   418 I adbd    : jdwp connection from 5820
-12-21 08:45:40.785  1225  1225 I GCoreUlr: Unbound from all signal providers.
-12-21 08:45:40.785  1225  1225 I GCoreUlr: Stopping handler for UlrDispSvcFast
-12-21 08:45:40.791  5777  5817 I DynamiteModule: Considering local module com.google.android.gms.flags:3 and remote module com.google.android.gms.flags:3
-12-21 08:45:40.791  5777  5817 I DynamiteModule: Selected local version of com.google.android.gms.flags
-12-21 08:45:40.804  5820  5820 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-21 08:45:40.805  5820  5820 I id.apps.restor: The ClassLoaderContext is a special shared library.
-12-21 08:45:40.805  5820  5820 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/GoogleRestorePrebuilt/lib/x86_64:/product/lib64:/system/product/lib64
-12-21 08:45:40.815  5820  5820 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 08:45:40.815  5820  5820 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-21 08:45:40.818  5777  5817 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
-12-21 08:45:40.821  5777  5817 I DynamiteModule: Considering local module com.google.android.gms.crash:0 and remote module com.google.android.gms.crash:215
-12-21 08:45:40.821  5777  5817 I DynamiteModule: Selected remote version of com.google.android.gms.crash, version >= 215
-12-21 08:45:40.821  5777  5817 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
-12-21 08:45:40.831  5466  5487 W d.process.medi: Suspending all threads took: 97.775ms
-12-21 08:45:40.858  5777  5817 I DynamiteLoaderV2: [71] Dynamitemodulesc
-12-21 08:45:40.864  1449  2683 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
-12-21 08:45:40.878  1225  2837 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-21 08:45:40.878  1225  2837 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
-12-21 08:45:40.878  1225  2837 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 08:45:40.903  5777  5817 W ps.pixelmigrat: Unsupported class loader
-12-21 08:45:40.931  5777  5817 W ps.pixelmigrat: Unsupported class loader
-12-21 08:45:40.931   503  2467 E system_server: Invalid class loader spec: =UnsupportedClassLoaderContext=
-12-21 08:45:40.936  1449  2683 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
-12-21 08:45:40.950  5777  5812 V Pixelmigrate: [PhenotypeSyncHelper] Waiting for task(s) to complete (timeout: 5000 ms).
-12-21 08:45:40.954  1449  2683 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
-12-21 08:45:40.959  1225  1240 I .gms.persisten: Background young concurrent copying GC freed 84694(4131KB) AllocSpace objects, 4(208KB) LOS objects, 6% free, 21MB/23MB, paused 842us total 489.493ms
-12-21 08:45:40.963  5777  5817 I FirebaseCrashApiImpl: FirebaseCrashApiImpl created by ClassLoader ax[DexPathList[[zip file "/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk"],nativeLibraryDirectories=[/data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/x86_64, /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/n/arm64-v8a, /system/lib64, /system_ext/lib64]]]
-12-21 08:45:40.963  5777  5817 I FirebaseCrash: FirebaseCrash reporting loaded - esr@33ea3b1
-12-21 08:45:40.981  5777  5818 I DynamiteModule: Considering local module com.google.android.gms.flags:3 and remote module com.google.android.gms.flags:3
-12-21 08:45:40.981  5777  5818 I DynamiteModule: Selected local version of com.google.android.gms.flags
-12-21 08:45:40.986  5777  5818 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
-12-21 08:45:40.991  5777  5818 I TetheringManager: registerTetheringEventCallback:com.google.android.apps.pixelmigrate
-12-21 08:45:41.081   286   286 I Zygote  : Process 4484 exited due to signal 9 (Killed)
-12-21 08:45:41.089   766   766 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-21 08:45:41.091  1108  1108 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-21 08:45:41.091  1108  1108 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-21 08:45:41.092   766   766 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@9a2b7c7 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-21 08:45:41.095  1225  2837 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
-12-21 08:45:41.095  1225  2837 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
-12-21 08:45:41.095  1225  2837 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
-12-21 08:45:41.096   503   554 I libprocessgroup: Successfully killed process cgroup uid 10138 pid 4484 in 382ms
-12-21 08:45:41.133  5777  5818 I FirebaseCrashApiImpl: FirebaseCrash reporting API initialized
-12-21 08:45:41.133  5777  5818 I FirebaseCrash: FirebaseCrash reporting initialized esr@33ea3b1
-12-21 08:45:41.133  5777  5818 W FirebaseCrashAnalytics: Unable to log event, missing Google Analytics for Firebase library
-12-21 08:45:41.220  5466  5752 D DownloadManager: [4] Finished with status SUCCESS
-12-21 08:45:41.259  1225  2848 W .gms.persisten: Long monitor contention with owner netscheduler-queue-handler (3193) at void apkp.b(int)(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7) waiters=0 in void apkp.a(aphr, int) for 276ms
-12-21 08:45:41.311  1225  3193 I NetworkScheduler: ignoring stale queue check message
-12-21 08:45:41.353  5606  5622 I om.alfareed.ap: Background young concurrent copying GC freed 319245(20MB) AllocSpace objects, 3(156KB) LOS objects, 49% free, 20MB/39MB, paused 22us total 109.237ms
-12-21 08:45:41.408   286   286 I Zygote  : Process 4679 exited due to signal 9 (Killed)
-12-21 08:45:41.421  5820  5855 I DynamiteModule: Considering local module com.google.android.gms.flags:3 and remote module com.google.android.gms.flags:3
-12-21 08:45:41.421  5820  5855 I DynamiteModule: Selected local version of com.google.android.gms.flags
-12-21 08:45:41.441  5820  5855 W DynamiteModule: Local module descriptor class for com.google.android.gms.crash not found.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
-12-21 08:45:41.443  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
-12-21 08:45:41.444  2194  2563 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
-12-21 08:45:41.449   503   554 I libprocessgroup: Successfully killed process cgroup uid 10128 pid 4679 in 43ms
-12-21 08:45:41.508  1225  1225 I .gms.persisten: IncrementDisableThreadFlip blocked for 31.846ms
-12-21 08:45:41.510  1225  1498 I .gms.persisten: IncrementDisableThreadFlip blocked for 67.870ms
-12-21 08:45:41.510  1225  2848 I .gms.persisten: IncrementDisableThreadFlip blocked for 53.885ms
-12-21 08:45:41.511  1225  3318 I .gms.persisten: IncrementDisableThreadFlip blocked for 33.243ms
-12-21 08:45:41.513  1225  2952 I .gms.persisten: IncrementDisableThreadFlip blocked for 35.581ms
-12-21 08:45:41.518  5820  5855 I DynamiteModule: Considering local module com.google.android.gms.crash:0 and remote module com.google.android.gms.crash:215
-12-21 08:45:41.518  5820  5855 I DynamiteModule: Selected remote version of com.google.android.gms.crash, version >= 215
-12-21 08:45:41.518  5820  5855 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
-12-21 08:45:41.534  2921  2990 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging" ]
-12-21 08:45:41.547  5820  5855 I DynamiteLoaderV2: [71] Dynamitemodulesc
-12-21 08:45:41.548  5820  5855 W id.apps.restor: Unsupported class loader
-12-21 08:45:41.557  2921  2921 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.apps.messaging
-12-21 08:45:41.564  1225  5331 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
-12-21 08:45:41.564  1225  5331 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
-12-21 08:45:41.564  1225  5331 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
-12-21 08:45:41.572  2921  2992 I BuglePhenotype: onReceive for cslib package [CONTEXT package_name="com.google.android.ims.library" ]
-12-21 08:45:41.574  2921  2921 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.ims.library
-12-21 08:45:41.587  5820  5849 V Pixelmigrate: [PhenotypeSyncHelper] Waiting for task(s) to complete (timeout: 5000 ms).
-12-21 08:45:41.623  5820  5855 W id.apps.restor: Unsupported class loader
-12-21 08:45:41.623   503  2467 E system_server: Invalid class loader spec: =UnsupportedClassLoaderContext=
-12-21 08:45:41.638  5606  5691 I DenoiseAndroidTest: denoise ms=1286 in_rms=0.09279914592103224 out_rms=0.08978412527088298 samples=72000
-12-21 08:45:41.639  5606  5691 I TestRunner: finished: denoiseWritesSaneAudio(com.alfareed.app.DenoiseAndroidTest)
+12-21 09:03:42.180  5488  5528 I TestRunner: started: denoiseWritesSaneAudio(com.alfareed.app.DenoiseAndroidTest)
+12-21 09:03:42.206  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.206  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.206  1367  5331 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.207  1367  5331 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.208  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.208  1367  5320 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.210  1129  5309 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ads
+12-21 09:03:42.266  1566  1566 I PhenotypeModule: PhenotypeModule.receiveBroadcast():356 onReceive() urgent = false
+12-21 09:03:42.266  1566  1566 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():167 maybeFetchAndUpdate: forceRefresh=false
+12-21 09:03:42.274  1129  4722 I anhw    : Scheduling adaptive one off task with window [14400, 604800] in seconds [CONTEXT service_id=51 ]
+12-21 09:03:42.278  1967  1967 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-21 09:03:42.295  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.295  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.295  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.308  1566  1934 E PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():246 Get empty configurations.
+12-21 09:03:42.317  1566  1934 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$3():215 fetchAndUpdate() : Success, hasFlags=true, flagCount=447, lastFetchStatus=December 21, 9:03 AM {reason=2, isFullFetch=false, success=true, isEmpty=true, isDelta=false, updatedFlagsCount=0, deletedFlagsCount=0, totalTime=40}
+12-21 09:03:42.333  1367  5325 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.334  1367  5325 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.334  1367  5325 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.336  1129  3055 I PTCommittedOperation: Receive new configuration for com.google.android.gms.car
+12-21 09:03:42.346  3158  3228 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging" ]
+12-21 09:03:42.347  3158  3158 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.apps.messaging
+12-21 09:03:42.409  1129  1147 I .gms.persisten: Background concurrent copying GC freed 629448(23MB) AllocSpace objects, 20(1228KB) LOS objects, 49% free, 13MB/27MB, paused 1.997ms total 196.511ms
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: Exception thrown while unbinding
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: java.lang.IllegalArgumentException: Service not registered: lbw@5b7cf2
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at kcy.b(PG:30)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at kcy.a(PG:26)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at lbx.q(PG:48)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at lbi.a(PG:5)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at ksz.run(PG:5)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 09:03:42.420  5200  5245 W ConnectionTracker: 	at kyl.run(PG:26)
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-21 09:03:42.481  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-21 09:03:42.482  1967  2222 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-21 09:03:42.489  1367  3423 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.490  1367  3423 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.490  1367  5333 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.493  1129  3975 I PTCommittedOperation: Receive new configuration for com.google.android.gms.gcm
+12-21 09:03:42.494  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.494  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.495  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] eav.a: JibeService is running, passing event to provisioning engine.
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] dtf.b: Bugle ContentProvider is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getBugleHasRequiredPermission()
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] dtf.b: Bugle has minimum required RCS permissions: true
+12-21 09:03:42.515  3046  3107 W CarrierServices: [58] dvk.a: No config URL. RCS will be disabled!
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-21 09:03:42.515  3046  3107 I CarrierServices: [58] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-21 09:03:42.524  1367  5333 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.525  1367  3423 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.526  1367  5330 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.528  1129  3055 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ipa
+12-21 09:03:42.529  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.529  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.530  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.552  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.552  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.552  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.555  1367  3423 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.555  1367  3423 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.556  1367  5336 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.557   417   893 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10121 pid=1367
+12-21 09:03:42.557   417   893 I chatty  : uid=1047(cameraserver) Binder:417_3 identical 2 lines
+12-21 09:03:42.557   417   893 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10121 pid=1367
+12-21 09:03:42.558  1367  3423 I OcrModelUpStIntentOp: Updating ocr activity enabled=true (phenotypeFlag=true, lowRamDevice=false, prereqCheck=true)
+12-21 09:03:42.558  1367  3423 I OcrModelUpStIntentOp: Downloading text recognizer
+12-21 09:03:42.561  1129  3975 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ocr
+12-21 09:03:42.564  1367  3423 I Vision  : Requesting optional module download of ocr.
+12-21 09:03:42.564  1367  3423 I Vision  : Checking for download completion for 75852 -- ocr
+12-21 09:03:42.618  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.618  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.618  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.622  1367  5333 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.622  1367  5333 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.623  1367  2932 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.625  1367  5333 W PayUpdateIntentOperatio: Dropping unexpected action: com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=198 ]
+12-21 09:03:42.626  1129  5093 I PTCommittedOperation: Receive new configuration for com.google.android.gms.pay
+12-21 09:03:42.641  1367  3423 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.641  1367  3423 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.641  1367  5335 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.642  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.642  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.642  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.644  1129  3055 I PTCommittedOperation: Receive new configuration for com.google.android.gms.rcs
+12-21 09:03:42.655  1635  2636 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 232 items in 7142ms, 0 inserts 226 updates 0 deletes
+12-21 09:03:42.659  1967  2278 I EngineIdGenerator: Refusing EXCLUSIVE task 24, it is already pending. Try again in 347 seconds.
+12-21 09:03:42.659  1967  2278 I ModelDownloadListener: Schdedule model download
+12-21 09:03:42.660  1967  2277 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-21 09:03:42.660  1967  2277 I FedAssExpListener: Successfully processed experiments changed.
+12-21 09:03:42.661  1967  1967 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-21 09:03:42.663  1967  2278 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-21 09:03:42.667  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.667  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.667  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.678  1635  2636 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 16 items in 6ms, 2 inserts 0 updates 0 deletes
+12-21 09:03:42.684  1367  5333 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.684  1367  5333 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.685  1367  5329 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.686  1129  5309 I PTCommittedOperation: Receive new configuration for com.google.android.gms.udc
+12-21 09:03:42.697  1967  2366 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-21 09:03:42.701  1967  2366 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
+12-21 09:03:42.701  1967  2366 I ModelDownloadController: We already downloaded model from given location.
+12-21 09:03:42.701  1967  2366 I ModelDownloadController: Model download not requested.
+12-21 09:03:42.707  1367  2622 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
+12-21 09:03:42.707  1367  2547 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
+12-21 09:03:42.709  1367  2680 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-21 09:03:42.711  1367  2680 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-21 09:03:42.711  1367  2680 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:13)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.g.a.a.d.call(Unknown Source:4)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-21 09:03:42.713  1967  2278 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
+12-21 09:03:42.718  1367  2680 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-21 09:03:42.719  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.719  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.720  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.724  1367  5333 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.724  1367  5333 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.725  1367  5331 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.726  1129  5310 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ulr
+12-21 09:03:42.743  1129  4721 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction com.google.gservices.intent.action.GSERVICES_CHANGED
+12-21 09:03:42.744  1129  4721 I GCoreUlr: WorldUpdater:com.google.gservices.intent.action.GSERVICES_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-21 09:03:42.746  1129  4721 I GCoreUlr: Unbound from all signal providers.
+12-21 09:03:42.753  1129  1129 I GCoreUlr: Unbound from all signal providers.
+12-21 09:03:42.753  1129  1129 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-21 09:03:42.761  1635  2636 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-21 09:03:42.761  1635  2636 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-21 09:03:42.765  1635  2636 W ModernMediaScanner: Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+12-21 09:03:42.772  1635  2636 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 7ms, 0 inserts 0 updates 0 deletes
+12-21 09:03:42.778  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.778  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.778  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.784  1367  5329 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.785  1367  5329 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.785  1367  5330 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.787  1129  5309 I PTCommittedOperation: Receive new configuration for com.google.android.gms.appinvite
+12-21 09:03:42.809  1635  2636 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-21 09:03:42.810  1635  2636 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 9ms, 0 inserts 0 updates 0 deletes
+12-21 09:03:42.817  1367  5333 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.817  1367  5333 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.818  1367  5331 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.819  1129  2220 I PTCommittedOperation: Receive new configuration for com.google.android.gms.setupservices
+12-21 09:03:42.820  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.820  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.820  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.845  1367  5329 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:03:42.845  1367  5329 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-21 09:03:42.848  1129  5307 I PTCommittedOperation: Receive new configuration for com.google.android.gms.usagereporting
+12-21 09:03:42.850  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-21 09:03:42.850  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-21 09:03:42.850  1129  5556 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-21 09:03:42.859  1367  5323 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-21 09:03:42.880  5488  5528 I DenoiseAndroidTest: denoise ms=666 in_rms=0.09279914592103224 out_rms=0.08978412527088298 samples=72000
+12-21 09:03:42.881  5488  5528 I TestRunner: finished: denoiseWritesSaneAudio(com.alfareed.app.DenoiseAndroidTest)
