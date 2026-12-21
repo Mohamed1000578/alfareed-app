@@ -10,47 +10,47 @@
   "piano"
  ],
  "verify": {
-  "snr_db": 21.838793603032176,
-  "maxdiff": 0.38446186191868037,
-  "corr": 0.9968012108869678,
+  "snr_db": 61.912590781163374,
+  "maxdiff": 0.0005589127540588379,
+  "corr": 0.9999999101503811,
   "per_source": [
    {
     "source": "drums",
-    "snr_db": 16.64814052772396,
-    "maxdiff": 0.03043055988382548
+    "snr_db": 75.94223437211784,
+    "maxdiff": 2.11372971534729e-05
    },
    {
     "source": "bass",
-    "snr_db": -1.6894041300786293,
-    "maxdiff": 0.04968960785481613
+    "snr_db": 53.20997082000828,
+    "maxdiff": 7.655099034309387e-05
    },
    {
     "source": "other",
-    "snr_db": 22.573502191893667,
-    "maxdiff": 0.38446186191868037
+    "snr_db": 61.87634400310928,
+    "maxdiff": 0.0005589127540588379
    },
    {
     "source": "vocals",
-    "snr_db": 18.077167556443243,
-    "maxdiff": 0.0076923336600884795
+    "snr_db": 71.89897763890143,
+    "maxdiff": 9.504146873950958e-06
    },
    {
     "source": "guitar",
-    "snr_db": -3.3637233439498537,
-    "maxdiff": 0.030440394970355555
+    "snr_db": 66.23919617634203,
+    "maxdiff": 1.3383105397224426e-05
    },
    {
     "source": "piano",
-    "snr_db": -2.1845105382175385,
-    "maxdiff": 0.022348592669004574
+    "snr_db": 66.42853806003211,
+    "maxdiff": 6.800517439842224e-06
    }
   ]
  },
  "graphs": {
   "net": {
    "file": "/tmp/htdemucs_6s_net.onnx",
-   "bytes": 87398344,
-   "sha256": "574ba3690986815c7078b189112fa5c0f6c473075b09ab1a7aa3f8df7f316bd2",
+   "bytes": 110594773,
+   "sha256": "065305f730bbb1780150ae3e5acb3df8439af53cbce0321215c1dccba77709f9",
    "inputs": [
     {
      "name": "mix",
@@ -73,13 +73,23 @@
       345
      ],
      "dtype": "float32"
+    },
+    {
+     "name": "time",
+     "shape": [
+      1,
+      6,
+      2,
+      352800
+     ],
+     "dtype": "float32"
     }
    ]
   },
   "synth": {
    "file": "/tmp/htdemucs_6s_synth.onnx",
-   "bytes": 222859,
-   "sha256": "caad5b95da4b0ef87d680b1e088ea58c3aa406a8179de00e5bbbfa02e58b3139",
+   "bytes": 222955,
+   "sha256": "121556bda3b4d08ad4a96d9b21a8bd70aee391b0abbb86823d35f79b8c7f7b8a",
    "inputs": [
     {
      "name": "spec",
@@ -89,6 +99,16 @@
       4,
       2048,
       345
+     ],
+     "dtype": "float32"
+    },
+    {
+     "name": "time",
+     "shape": [
+      1,
+      6,
+      2,
+      352800
      ],
      "dtype": "float32"
     }
