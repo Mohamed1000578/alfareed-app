@@ -1,286 +1,352 @@
-12-21 14:43:14.437  5594  5618 I TestRunner: started: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
-12-21 14:43:14.445  5594  5618 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
-12-21 14:43:14.461  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 14:43:14.464  5594  5621 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 14:43:14.465   430   954 D MediaBufferGroup: creating MemoryDealer
-12-21 14:43:14.466  5594  5631 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 14:43:14.466   444   946 V C2Store : in init
-12-21 14:43:14.466   444   946 V C2Store : loading dll
-12-21 14:43:14.467  5594  5631 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 14:43:14.467  5594  5631 D CCodecConfig: read media type: audio/raw
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 14:43:14.468  5594  5631 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 14:43:14.468  5594  5631 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 14:43:14.468  5594  5631 D CCodecConfig: c2 config diff is Dict {
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 14:43:14.468  5594  5631 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 14:43:14.468  5594  5631 D CCodecConfig: }
-12-21 14:43:14.468  5594  5631 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 14:43:14.468  5594  5631 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 14:43:14.469  5594  5631 D CCodecConfig: no c2 equivalents for track-id
-12-21 14:43:14.469  5594  5631 D CCodecConfig: no c2 equivalents for durationUs
-12-21 14:43:14.469  5594  5631 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 14:43:14.469  5594  5631 D CCodecConfig: no c2 equivalents for flags
-12-21 14:43:14.469  5594  5631 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 14:43:14.469  5594  5631 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t max-input-size = 65536
-12-21 14:43:14.469  5594  5631 D CCodec  :   string mime = "audio/raw"
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.469  5594  5631 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.469  5594  5631 D CCodec  :   string mime = "audio/raw"
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t pcm-encoding = 2
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.469  5594  5631 D CCodec  :   int32_t channel-mask = 0
-12-21 14:43:14.469  5594  5631 D CCodec  : }
-12-21 14:43:14.471  5594  5631 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 14:43:14.471  5594  5631 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 14:43:14.471  5594  5631 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.471  5594  5631 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.471  5594  5631 D CCodecBufferChannel: [c2.android.raw.decoder#738] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
-12-21 14:43:14.471   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.472   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.472  5594  5631 I CCodecBufferChannel: [c2.android.raw.decoder#738] Created output block pool with allocatorID 16 => poolID 27 - OK
-12-21 14:43:14.472  5594  5631 D CCodecBufferChannel: [c2.android.raw.decoder#738] Configured output block pool ids 27 => OK
-12-21 14:43:14.489   444  5632 D SimpleC2Component: Using output block pool with poolID 27 => got 27 - 0
-12-21 14:43:14.495  5594  5631 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.495   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.506  5594  5633 D CCodec  : allocate(c2.android.aac.encoder)
-12-21 14:43:14.507   444   946 V C2Store : in init
-12-21 14:43:14.507   444   946 V C2Store : loading dll
-12-21 14:43:14.507  5594  5633 I CCodec  : Created component [c2.android.aac.encoder]
-12-21 14:43:14.508  5594  5633 D CCodecConfig: read media type: audio/mp4a-latm
-12-21 14:43:14.509  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 14:43:14.510  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 14:43:14.510  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 14:43:14.510  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 14:43:14.510  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 14:43:14.511  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 14:43:14.511  5594  5633 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 14:43:14.512  5594  5633 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
-12-21 14:43:14.512  5594  5633 D CCodecConfig: c2 config diff is Dict {
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 coded.pl.level = 0
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
-12-21 14:43:14.512  5594  5633 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 14:43:14.512  5594  5633 D CCodecConfig: }
-12-21 14:43:14.512  5594  5633 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
-12-21 14:43:14.512  5594  5633 D CCodecConfig: no c2 equivalents for aac-profile
-12-21 14:43:14.513  5594  5633 D CCodecConfig: no c2 equivalents for flags
-12-21 14:43:14.513  5594  5633 D CCodecConfig: no c2 equivalents for encoder
-12-21 14:43:14.513  5594  5633 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
-12-21 14:43:14.513  5594  5633 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 4096
-12-21 14:43:14.513  5594  5633 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 14:43:14.513  5594  5633 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 14:43:14.513  5594  5633 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t aac-sbr-mode = 3
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t max-input-size = 16384
-12-21 14:43:14.513  5594  5633 D CCodec  :   string mime = "audio/raw"
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.513  5594  5633 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t aac-sbr-mode = 3
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t bitrate = 128000
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t level = 0
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t max-bitrate = 128000
-12-21 14:43:14.513  5594  5633 D CCodec  :   string mime = "audio/mp4a-latm"
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t profile = 2
-12-21 14:43:14.513  5594  5633 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.513  5594  5633 D CCodec  : }
-12-21 14:43:14.537  5594  5633 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 14:43:14.537  5594  5633 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 14:43:14.538  5594  5633 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.538  5594  5633 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.538  5594  5633 D CCodecBufferChannel: [c2.android.aac.encoder#367] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
-12-21 14:43:14.538   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.538   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.538  5594  5633 I CCodecBufferChannel: [c2.android.aac.encoder#367] Created output block pool with allocatorID 16 => poolID 28 - OK
-12-21 14:43:14.538  5594  5633 D CCodecBufferChannel: [c2.android.aac.encoder#367] Configured output block pool ids 28 => OK
-12-21 14:43:14.540   444  5634 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
-12-21 14:43:14.542  5594  5621 D MPEG4Writer: PreAllocation enabled
-12-21 14:43:14.552  5594  5633 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.552   444   917 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.554   444  5634 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.554  5594  5628 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.565  5594  5621 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
-12-21 14:43:14.589  5594  5621 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
-12-21 14:43:14.589  5594  5621 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
-12-21 14:43:14.589  5594  5621 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
-12-21 14:43:14.589  5594  5636 D MPEG4Writer: kWhatNoIOErrorSoFar
-12-21 14:43:14.594  5594  5637 I MPEG4Writer: setStartTimestampUs: 0
-12-21 14:43:14.594  5594  5637 I MPEG4Writer: Earliest track starting time: 0
-12-21 14:43:14.899  1177  1177 W SystemServiceRegistry: No service published for: persistent_data_block
-12-21 14:43:14.945  5594  5631 D CCodecBufferChannel: [c2.android.raw.decoder#738] MediaCodec discarded an unknown buffer
-12-21 14:43:14.949  5594  5631 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 14:43:14.949  5594  5631 D CCodecBufferChannel: [c2.android.raw.decoder#738] MediaCodec discarded an unknown buffer
-12-21 14:43:14.950  5594  5631 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:43:14.950   444   917 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77db59b21348 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 14:43:14.950   444   917 V C2Store : in ~ComponentModule
-12-21 14:43:14.950   444   917 V C2Store : unloading dll
-12-21 14:43:14.951   444  5634 I C2SoftAacEnc: Correcting overlapping timestamp: last frame ended at 1999999us but current frame is starting at 0us. Using the last frame's end timestamp
-12-21 14:43:14.951  5594  5633 D CCodecBufferChannel: [c2.android.aac.encoder#367] MediaCodec discarded an unknown buffer
-12-21 14:43:14.951  5594  5633 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 14:43:14.951  5594  5633 D CCodecBufferChannel: [c2.android.aac.encoder#367] MediaCodec discarded an unknown buffer
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: reset()
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: Audio track stopping. Stop source
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: Audio track source stopping
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: Audio track source stopped
-12-21 14:43:14.952  5594  5637 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
-12-21 14:43:14.952  5594  5637 I MPEG4Writer: Received total/0-length (86/0) buffers and encoded 86 frames. - Audio
-12-21 14:43:14.952  5594  5637 I MPEG4Writer: Audio track drift time: 0 us
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: Audio track stopped. Status:0. Stop source
-12-21 14:43:14.952  5594  5635 D MPEG4Writer: 0 chunks are written in the last batch
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: WriterThread stopped. Status:0
-12-21 14:43:14.952  5594  5621 I MPEG4Writer: Adjust the moov start time from 0 us -> 0 us
-12-21 14:43:14.952  5594  5621 I MPEG4Writer: MOOV atom was written to the file
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: release()
-12-21 14:43:14.952  5594  5621 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:36950 mOffset:1049 mMdatEndOffset:35182 diff:1768
-12-21 14:43:14.953  5594  5621 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
-12-21 14:43:14.953  5594  5621 D MPEG4Writer: Top 5 write durations(microseconds): #1:13 #2:13 #3:16 #4:22 #5:26
-12-21 14:43:14.953  5594  5621 D MPEG4Writer: reset()
-12-21 14:43:14.953  5594  5621 D MPEG4Writer: Audio track stopping. Stop source
-12-21 14:43:14.953  5594  5621 E MPEG4Writer: Stop() called but track is not started or stopped
-12-21 14:43:14.953  5594  5618 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
-12-21 14:43:14.955   444   946 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:43:14.955   444   946 V C2Store : in ~ComponentModule
-12-21 14:43:14.955   444   946 V C2Store : unloading dll
-12-21 14:43:14.956  5594  5641 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:43:14.958  5594  5618 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
-12-21 14:43:14.962  5594  5642 D CCodec  : allocate(c2.android.aac.decoder)
-12-21 14:43:14.963   444   946 V C2Store : in init
-12-21 14:43:14.963   444   946 V C2Store : loading dll
-12-21 14:43:14.963  5594  5642 I CCodec  : Created component [c2.android.aac.decoder]
-12-21 14:43:14.964  5594  5642 D CCodecConfig: read media type: audio/mp4a-latm
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 14:43:14.964  5594  5642 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 14:43:14.965  5594  5642 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
-12-21 14:43:14.965  5594  5642 D CCodecConfig: c2 config diff is Dict {
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 coded.pl.level = 0
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 output.delay.value = 2
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
-12-21 14:43:14.965  5594  5642 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 14:43:14.965  5594  5642 D CCodecConfig: }
-12-21 14:43:14.966  5594  5642 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
-12-21 14:43:14.966  5594  5642 D CCodecConfig: no c2 equivalents for track-id
-12-21 14:43:14.966  5594  5642 D CCodecConfig: no c2 equivalents for durationUs
-12-21 14:43:14.966  5594  5642 D CCodecConfig: no c2 equivalents for language
-12-21 14:43:14.966  5594  5642 D CCodecConfig: no c2 equivalents for aac-profile
-12-21 14:43:14.966  5594  5642 D CCodecConfig: no c2 equivalents for flags
-12-21 14:43:14.966  5594  5642 D CCodecConfig: config failed => CORRUPTED
-12-21 14:43:14.966  5594  5642 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
-12-21 14:43:14.967  5594  5642 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 14:43:14.967  5594  5642 D CCodec  : client requested max input size 392, which is smaller than what component recommended (8192); overriding with component recommendation.
-12-21 14:43:14.967  5594  5642 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
-12-21 14:43:14.967  5594  5642 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-album-mode = 0
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-boost-level = 127
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-cut-level = 127
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-effect-type = 3
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-heavy-compression = 3
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-encoded-target-level = -1
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-max-output-channel_count = 8
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-target-ref-level = 64
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t level = 0
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t max-input-size = 8192
-12-21 14:43:14.967  5594  5642 D CCodec  :   string mime = "audio/mp4a-latm"
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t profile = 2
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.967  5594  5642 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-album-mode = 0
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-boost-level = 127
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-cut-level = 127
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-effect-type = 3
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-heavy-compression = 3
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-drc-output-loudness = -1
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-encoded-target-level = -1
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-max-output-channel_count = 8
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t aac-target-ref-level = 64
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t channel-count = 2
-12-21 14:43:14.967  5594  5642 D CCodec  :   string mime = "audio/raw"
-12-21 14:43:14.967  5594  5642 D CCodec  :   int32_t sample-rate = 44100
-12-21 14:43:14.967  5594  5642 D CCodec  : }
-12-21 14:43:14.971  5594  5642 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 14:43:14.971  5594  5642 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 14:43:14.971  5594  5642 W Codec2Client: query -- param skipped: index = 1610614798.
-12-21 14:43:14.971  5594  5642 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.971  5594  5642 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.971  5594  5642 D CCodecBufferChannel: [c2.android.aac.decoder#738] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
-12-21 14:43:14.971   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.971   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.972  5594  5642 I CCodecBufferChannel: [c2.android.aac.decoder#738] Created output block pool with allocatorID 16 => poolID 29 - OK
-12-21 14:43:14.972  5594  5642 D CCodecBufferChannel: [c2.android.aac.decoder#738] Configured output block pool ids 29 => OK
-12-21 14:43:14.972   444  5643 D SimpleC2Component: Using output block pool with poolID 29 => got 29 - 0
-12-21 14:43:14.972  5594  5642 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.972   444   946 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:14.980   444  5643 I C2SoftAacDec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
-12-21 14:43:14.988  5594  5628 D CCodecBuffers: [c2.android.aac.decoder#738:1D-Input.Impl[N]] codec released a buffer owned by client (index 2)
-12-21 14:43:15.006   444  5643 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:15.006  5594  5628 E FMQ     : grantorIdx must be less than 3
-12-21 14:43:15.006  5594  5628 D CCodecBuffers: [c2.android.aac.decoder#738:1D-Input.Impl[N]] codec released a buffer owned by client (index 3)
-12-21 14:43:15.006  5594  5642 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
-12-21 14:43:15.006  5594  5642 D CCodecBuffers: [c2.android.aac.decoder#738:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t aac-target-ref-level = 64
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t channel-count = 2
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   string mime = "audio/raw"
-12-21 14:43:15.006  5594  5642 D CCodecBuffers:   int32_t sample-rate = 44100
-12-21 14:43:15.006  5594  5642 D CCodecBuffers: }
-12-21 14:43:15.608  5594  5610 I om.alfareed.ap: Waiting for a blocking GC Explicit
-12-21 14:43:15.621  5594  5610 I om.alfareed.ap: WaitForGcToComplete blocked Explicit on ClassLinker for 12.940ms
-12-21 14:43:15.661  5594  5610 I om.alfareed.ap: Explicit concurrent copying GC freed 222(28KB) AllocSpace objects, 1(476KB) LOS objects, 49% free, 5074KB/10148KB, paused 7us total 40.353ms
-12-21 14:43:15.881  5594  5642 D CCodecBufferChannel: [c2.android.aac.decoder#738] MediaCodec discarded an unknown buffer
-12-21 14:43:15.883  5594  5642 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:43:15.883   444   946 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 14:43:15.883   444   946 V C2Store : in ~ComponentModule
-12-21 14:43:15.883   444   946 V C2Store : unloading dll
-12-21 14:43:15.889  5594  5618 I ConvertAndroidTest: CONVERT target=M4A mime=audio/mp4a-latm rate=44100 ch=2 durationMs=1996 decodedSeconds=1.9969160997732427 rms=0.3900413648574395 bytes=35182 ms=493
-12-21 14:43:15.889  5594  5618 I TestRunner: finished: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 15:09:12.005  5268  5288 I TestRunner: started: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 15:09:12.016  5268  5288 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-21 15:09:12.024  5268  5291 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 15:09:12.029  5268  5291 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 15:09:12.034   439  5303 D MediaBufferGroup: creating MemoryDealer
+12-21 15:09:12.035  5268  5305 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 15:09:12.035   465   957 V C2Store : in init
+12-21 15:09:12.035   465   957 V C2Store : loading dll
+12-21 15:09:12.036  5268  5305 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 15:09:12.036  5268  5305 D CCodecConfig: read media type: audio/raw
+12-21 15:09:12.036  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 15:09:12.036  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 15:09:12.036  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 15:09:12.037  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 15:09:12.037  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 15:09:12.037  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 15:09:12.037  5268  5305 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 15:09:12.037  5268  5305 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 15:09:12.037  5268  5305 D CCodecConfig: c2 config diff is Dict {
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 15:09:12.037  5268  5305 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 15:09:12.037  5268  5305 D CCodecConfig: }
+12-21 15:09:12.038  5268  5305 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 15:09:12.038  5268  5305 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 15:09:12.038  5268  5305 D CCodecConfig: no c2 equivalents for track-id
+12-21 15:09:12.038  5268  5305 D CCodecConfig: no c2 equivalents for durationUs
+12-21 15:09:12.038  5268  5305 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 15:09:12.038  5268  5305 D CCodecConfig: no c2 equivalents for flags
+12-21 15:09:12.038  5268  5305 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 15:09:12.038  5268  5305 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t max-input-size = 65536
+12-21 15:09:12.038  5268  5305 D CCodec  :   string mime = "audio/raw"
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t pcm-encoding = 2
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.038  5268  5305 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.038  5268  5305 D CCodec  :   string mime = "audio/raw"
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t pcm-encoding = 2
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.038  5268  5305 D CCodec  :   int32_t channel-mask = 0
+12-21 15:09:12.038  5268  5305 D CCodec  : }
+12-21 15:09:12.041  5268  5305 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 15:09:12.041  5268  5305 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 15:09:12.041  5268  5305 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.041  5268  5305 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.041  5268  5305 D CCodecBufferChannel: [c2.android.raw.decoder#907] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-21 15:09:12.042   465   945 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.042   465   945 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.042  5268  5305 I CCodecBufferChannel: [c2.android.raw.decoder#907] Created output block pool with allocatorID 16 => poolID 27 - OK
+12-21 15:09:12.042  5268  5305 D CCodecBufferChannel: [c2.android.raw.decoder#907] Configured output block pool ids 27 => OK
+12-21 15:09:12.042   465  5306 D SimpleC2Component: Using output block pool with poolID 27 => got 27 - 0
+12-21 15:09:12.044  5268  5305 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.044   465   945 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.046  5268  5307 D CCodec  : allocate(c2.android.aac.encoder)
+12-21 15:09:12.047   465   945 V C2Store : in init
+12-21 15:09:12.047   465   945 V C2Store : loading dll
+12-21 15:09:12.048  5268  5307 I CCodec  : Created component [c2.android.aac.encoder]
+12-21 15:09:12.048  5268  5307 D CCodecConfig: read media type: audio/mp4a-latm
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 15:09:12.048  5268  5307 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 15:09:12.049  5268  5307 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-21 15:09:12.050  5268  5307 D CCodecConfig: c2 config diff is Dict {
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-21 15:09:12.050  5268  5307 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 15:09:12.050  5268  5307 D CCodecConfig: }
+12-21 15:09:12.050  5268  5307 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-21 15:09:12.051  5268  5307 D CCodecConfig: no c2 equivalents for aac-profile
+12-21 15:09:12.051  5268  5307 D CCodecConfig: no c2 equivalents for flags
+12-21 15:09:12.051  5268  5307 D CCodecConfig: no c2 equivalents for encoder
+12-21 15:09:12.051  5268  5307 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
+12-21 15:09:12.051  5268  5307 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 4096
+12-21 15:09:12.051  5268  5307 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 15:09:12.051  5268  5307 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 15:09:12.051  5268  5307 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t aac-sbr-mode = 3
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t max-input-size = 16384
+12-21 15:09:12.051  5268  5307 D CCodec  :   string mime = "audio/raw"
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.051  5268  5307 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t aac-sbr-mode = 3
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t bitrate = 128000
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t level = 0
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t max-bitrate = 128000
+12-21 15:09:12.051  5268  5307 D CCodec  :   string mime = "audio/mp4a-latm"
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t profile = 2
+12-21 15:09:12.051  5268  5307 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.051  5268  5307 D CCodec  : }
+12-21 15:09:12.056  5268  5307 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 15:09:12.056  5268  5307 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 15:09:12.057  5268  5307 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.057  5268  5307 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.057  5268  5307 D CCodecBufferChannel: [c2.android.aac.encoder#782] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-21 15:09:12.057   465   957 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.057   465   957 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.057  5268  5307 I CCodecBufferChannel: [c2.android.aac.encoder#782] Created output block pool with allocatorID 16 => poolID 28 - OK
+12-21 15:09:12.057  5268  5307 D CCodecBufferChannel: [c2.android.aac.encoder#782] Configured output block pool ids 28 => OK
+12-21 15:09:12.058   465  5308 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
+12-21 15:09:12.060  5268  5291 D MPEG4Writer: PreAllocation enabled
+12-21 15:09:12.065  5268  5307 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.065   465   957 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.066  5268  5291 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-21 15:09:12.066  5268  5291 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-21 15:09:12.066   465  5308 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.066  5268  5291 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-21 15:09:12.066  5268  5291 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-21 15:09:12.067  5268  5298 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.069  5268  5310 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-21 15:09:12.085  4350  4373 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10132; state: ENABLED
+12-21 15:09:12.086  5268  5311 I MPEG4Writer: setStartTimestampUs: 0
+12-21 15:09:12.086  5268  5311 I MPEG4Writer: Earliest track starting time: 0
+12-21 15:09:12.094  1164  1164 W SystemServiceRegistry: No service published for: persistent_data_block
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f080442.
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f13084f.
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f080444.
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f1308d8.
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f080440.
+12-21 15:09:12.116   494   532 E system_server: No package ID 7f found for ID 0x7f130333.
+12-21 15:09:12.120   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.122   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.122   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.youtube
+12-21 15:09:12.136   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.136   692   692 D AvrcpMediaPlayerList: Name of package changed: com.android.vending
+12-21 15:09:12.137   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.154  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.155   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.155   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.gm
+12-21 15:09:12.155   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.155   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.setupwizard
+12-21 15:09:12.156   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.157   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.159   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.159   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.apps.maps
+12-21 15:09:12.159   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.159   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.gms
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: Exception thrown while unbinding
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: java.lang.IllegalArgumentException: Service not registered: tel@ba186be
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at sib.b(PG:29)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at sib.a(PG:25)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at tem.q(PG:48)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at tdx.a(PG:5)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at svs.run(PG:5)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-21 15:09:12.160  4828  4933 W ConnectionTracker: 	at tbd.run(PG:36)
+12-21 15:09:12.161   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.162   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.164   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.164   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.videos
+12-21 15:09:12.166   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.186  5268  5305 D CCodecBufferChannel: [c2.android.raw.decoder#907] MediaCodec discarded an unknown buffer
+12-21 15:09:12.186  5268  5305 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-21 15:09:12.186  5268  5305 D CCodecBufferChannel: [c2.android.raw.decoder#907] MediaCodec discarded an unknown buffer
+12-21 15:09:12.187   465  5308 I C2SoftAacEnc: Correcting overlapping timestamp: last frame ended at 1999999us but current frame is starting at 0us. Using the last frame's end timestamp
+12-21 15:09:12.187  5268  5313 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 15:09:12.188   465   945 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7541bfa147b8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 15:09:12.188   465   945 V C2Store : in ~ComponentModule
+12-21 15:09:12.188   465   945 V C2Store : unloading dll
+12-21 15:09:12.199  5268  5307 D CCodecBufferChannel: [c2.android.aac.encoder#782] MediaCodec discarded an unknown buffer
+12-21 15:09:12.199  5268  5291 D MPEG4Writer: reset()
+12-21 15:09:12.199  5268  5291 D MPEG4Writer: Audio track stopping. Stop source
+12-21 15:09:12.199  5268  5291 D MPEG4Writer: Audio track source stopping
+12-21 15:09:12.199  5268  5291 D MPEG4Writer: Audio track source stopped
+12-21 15:09:12.200   692   692 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-21 15:09:12.200   692   692 D AvrcpMediaPlayerList: Name of package changed: com.google.android.projection.gearhead
+12-21 15:09:12.201  5268  5311 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-21 15:09:12.201  5268  5311 I MPEG4Writer: Received total/0-length (86/0) buffers and encoded 86 frames. - Audio
+12-21 15:09:12.201  5268  5311 I MPEG4Writer: Audio track drift time: 0 us
+12-21 15:09:12.201  5268  5291 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-21 15:09:12.201  5268  5309 D MPEG4Writer: 0 chunks are written in the last batch
+12-21 15:09:12.201  5268  5291 D MPEG4Writer: WriterThread stopped. Status:0
+12-21 15:09:12.201  5268  5291 I MPEG4Writer: Adjust the moov start time from 0 us -> 0 us
+12-21 15:09:12.201  5268  5291 I MPEG4Writer: MOOV atom was written to the file
+12-21 15:09:12.201  5268  5291 D MPEG4Writer: release()
+12-21 15:09:12.201  5268  5291 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:36950 mOffset:1049 mMdatEndOffset:35182 diff:1768
+12-21 15:09:12.202  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.203  5268  5291 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-21 15:09:12.203  5268  5291 D MPEG4Writer: Top 5 write durations(microseconds): #1:23 #2:25 #3:25 #4:28 #5:30
+12-21 15:09:12.203  5268  5291 D MPEG4Writer: reset()
+12-21 15:09:12.203  5268  5291 D MPEG4Writer: Audio track stopping. Stop source
+12-21 15:09:12.203  5268  5291 E MPEG4Writer: Stop() called but track is not started or stopped
+12-21 15:09:12.204  5268  5288 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
+12-21 15:09:12.205  1164  4364 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-21 15:09:12.206  5268  5288 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
+12-21 15:09:12.208   494   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-21 15:09:12.212  5268  5307 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 15:09:12.212   465   957 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 15:09:12.213   465   957 V C2Store : in ~ComponentModule
+12-21 15:09:12.213   465   957 V C2Store : unloading dll
+12-21 15:09:12.219  1164  5186 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.youtube flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-21 15:09:12.219  1164  5183 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-21 15:09:12.229  5268  5315 D CCodec  : allocate(c2.android.aac.decoder)
+12-21 15:09:12.229   465   491 V C2Store : in init
+12-21 15:09:12.229   465   491 V C2Store : loading dll
+12-21 15:09:12.230  5268  5315 I CCodec  : Created component [c2.android.aac.decoder]
+12-21 15:09:12.230  5268  5315 D CCodecConfig: read media type: audio/mp4a-latm
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 15:09:12.231  5268  5315 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 15:09:12.231  5268  5315 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-21 15:09:12.231  5268  5315 D CCodecConfig: c2 config diff is Dict {
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-21 15:09:12.231  5268  5315 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 15:09:12.231  5268  5315 D CCodecConfig: }
+12-21 15:09:12.232  5268  5315 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-21 15:09:12.232  5268  5315 D CCodecConfig: no c2 equivalents for track-id
+12-21 15:09:12.232  5268  5315 D CCodecConfig: no c2 equivalents for durationUs
+12-21 15:09:12.232  5268  5315 D CCodecConfig: no c2 equivalents for language
+12-21 15:09:12.232  5268  5315 D CCodecConfig: no c2 equivalents for aac-profile
+12-21 15:09:12.232  5268  5315 D CCodecConfig: no c2 equivalents for flags
+12-21 15:09:12.232  5268  5315 D CCodecConfig: config failed => CORRUPTED
+12-21 15:09:12.232  5268  5315 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-21 15:09:12.232  5268  5315 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 15:09:12.232  5268  5315 D CCodec  : client requested max input size 392, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-21 15:09:12.232  5268  5315 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-21 15:09:12.232  5268  5315 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-target-ref-level = 64
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t level = 0
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t max-input-size = 8192
+12-21 15:09:12.232  5268  5315 D CCodec  :   string mime = "audio/mp4a-latm"
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t profile = 2
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.232  5268  5315 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t aac-target-ref-level = 64
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t channel-count = 2
+12-21 15:09:12.232  5268  5315 D CCodec  :   string mime = "audio/raw"
+12-21 15:09:12.232  5268  5315 D CCodec  :   int32_t sample-rate = 44100
+12-21 15:09:12.232  5268  5315 D CCodec  : }
+12-21 15:09:12.236  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.253  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.259  1164  5186 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-21 15:09:12.259  1164  4364 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-21 15:09:12.268  5268  5315 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 15:09:12.268  5268  5315 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 15:09:12.268  5268  5315 W Codec2Client: query -- param skipped: index = 1610614798.
+12-21 15:09:12.268  5268  5315 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.268  5268  5315 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.268  5268  5315 D CCodecBufferChannel: [c2.android.aac.decoder#782] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-21 15:09:12.268   465   491 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.268   465   491 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.268  5268  5315 I CCodecBufferChannel: [c2.android.aac.decoder#782] Created output block pool with allocatorID 16 => poolID 29 - OK
+12-21 15:09:12.268  5268  5315 D CCodecBufferChannel: [c2.android.aac.decoder#782] Configured output block pool ids 29 => OK
+12-21 15:09:12.268   465  5316 D SimpleC2Component: Using output block pool with poolID 29 => got 29 - 0
+12-21 15:09:12.269  5268  5315 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.269   465   945 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.271   465  5316 I C2SoftAacDec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-21 15:09:12.303   718   968 I PermissionControllerServiceImpl: Updating user sensitive for uid 10147
+12-21 15:09:12.303   718   968 I PermissionControllerServiceImpl: Updating user sensitive for uid 10129
+12-21 15:09:12.303   718   968 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+12-21 15:09:12.304   465  5316 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.305  5268  5298 E FMQ     : grantorIdx must be less than 3
+12-21 15:09:12.305  5268  5315 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-21 15:09:12.305  5268  5315 D CCodecBuffers: [c2.android.aac.decoder#782:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t channel-count = 2
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   string mime = "audio/raw"
+12-21 15:09:12.305  5268  5315 D CCodecBuffers:   int32_t sample-rate = 44100
+12-21 15:09:12.305  5268  5315 D CCodecBuffers: }
+12-21 15:09:12.329  5268  5298 D CCodecBuffers: [c2.android.aac.decoder#782:1D-Input.Impl[N]] codec released a buffer owned by client (index 4)
+12-21 15:09:12.337   718  4531 I PermissionControllerServiceImpl: Updating user sensitive for uid 10116
+12-21 15:09:12.352  1503  1516 I gle.android.gm: Background young concurrent copying GC freed 985(176KB) AllocSpace objects, 0(0B) LOS objects, 15% free, 15MB/18MB, paused 11us total 110.300ms
+12-21 15:09:12.357  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.360   718  4531 I PermissionControllerServiceImpl: Updating user sensitive for uid 10135
+12-21 15:09:12.361  1503  5188 I MS_Utils: version of com.google.android.apps.maps = 1043701040
+12-21 15:09:12.370  5268  5298 D CCodecBuffers: [c2.android.aac.decoder#782:1D-Input.Impl[N]] codec released a buffer owned by client (index 0)
+12-21 15:09:12.374  5268  5298 D CCodecBuffers: [c2.android.aac.decoder#782:1D-Input.Impl[N]] codec released a buffer owned by client (index 2)
+12-21 15:09:12.399  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.403  1164  3267 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.vending flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-21 15:09:12.423  5268  5298 D CCodecBuffers: [c2.android.aac.decoder#782:1D-Input.Impl[N]] codec released a buffer owned by client (index 4)
+12-21 15:09:12.424  1164  3267 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-21 15:09:12.427  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.454  1049  1049 D CarrierSvcBindHelper: No carrier app for: 0
+12-21 15:09:12.462   718  4531 I PermissionControllerServiceImpl: Updating user sensitive for uid 10121
+12-21 15:09:12.477  5268  5315 D CCodecBufferChannel: [c2.android.aac.decoder#782] MediaCodec discarded an unknown buffer
+12-21 15:09:12.477  5268  5315 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-21 15:09:12.477  5268  5315 D CCodecBufferChannel: [c2.android.aac.decoder#782] MediaCodec discarded an unknown buffer
+12-21 15:09:12.478  5268  5315 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 15:09:12.478   465   945 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 15:09:12.478   465   945 V C2Store : in ~ComponentModule
+12-21 15:09:12.478   465   945 V C2Store : unloading dll
+12-21 15:09:12.481  5268  5288 I ConvertAndroidTest: CONVERT target=M4A mime=audio/mp4a-latm rate=44100 ch=2 durationMs=1996 decodedSeconds=1.9969160997732427 rms=0.3900413648574395 bytes=35182 ms=181
+12-21 15:09:12.481  5268  5288 I TestRunner: finished: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
