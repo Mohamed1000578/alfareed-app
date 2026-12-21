@@ -129,11 +129,12 @@ def stft_real(x, hop=HOP, n_fft=NFFT, win=WIN):
 class Full(torch.nn.Module):
     """HTDemucs.forward with real tensors throughout: waveform in, waveforms out."""
 
-    def __init__(self, m, length, stop=None):
+    def __init__(self, m, length, stop=None, per_stem=False):
         super().__init__()
         self.m = m
         self.length = length
         self.stop = stop
+        self.per_stem = per_stem
 
     def forward(self, mix):
         m = self.m
@@ -148,6 +149,8 @@ class Full(torch.nn.Module):
         mag = z.permute(0, 1, 4, 2, 3).reshape(b, c * 2, z.shape[-3], le)
 
         x = mag
+        if self.stop == "analysis":
+            return x
         nfq = x.shape[-2]
         nt = x.shape[-1]
         mean = x.mean(dim=(1, 2, 3), keepdim=True)
@@ -196,9 +199,14 @@ class Full(torch.nn.Module):
                 x = torch.reshape(x, (bb, cc, ff, tt))
                 xt = m.channel_downsampler_t(xt)
 
+        if self.stop == "cross":
+            return x
+
         for idx, decode in enumerate(m.decoder):
             skip = saved.pop(-1)
             x, pre = decode(x, skip, lengths.pop(-1))
+            if isinstance(self.stop, tuple) and self.stop[0] == "dec" and idx + 1 == self.stop[1]:
+                return x
             offset = m.depth - len(m.tdecoder)
             if idx >= offset:
                 tdec = m.tdecoder[idx - offset]
@@ -216,19 +224,60 @@ class Full(torch.nn.Module):
         if self.stop == "net":
             return x
 
-        zs = x.view(b, s, c, 2, nfq, nt).permute(0, 1, 2, 4, 5, 3)
-        zs = F.pad(zs, (0, 0, 0, 0, 0, 1))
-        zs = F.pad(zs, (0, 0, 2, 2, 0, 0))
-        shape = zs.shape
-        zs = zs.reshape(shape[0] * shape[1] * shape[2], shape[3], shape[4], 2)
-        le2 = HOP * int(math.ceil(length / HOP)) + 2 * pad
-        wave = istft_real(zs, le2)
-        wave = wave.reshape(b, s, c, le2)
-        wave = wave[..., pad:pad + length]
+        wave = synth_stems(x, length, per_stem=self.per_stem)
 
         xt = xt.view(b, s, -1, length)
         xt = xt * stdt[:, None] + meant[:, None]
         return wave + xt
+
+
+def synth_stems(x, length, per_stem=False):
+    """Masked spectrogram [b, s, 4, nfq, nt] -> waveforms [b, s, 2, length].
+
+    per_stem runs the synthesis once per stem instead of once for all six, which
+    lets the runtime reuse the same buffers six times over; the arithmetic is the
+    same either way.
+    """
+    b, s = x.shape[0], x.shape[1]
+    c = 2
+    pad = HOP // 2 * 3
+    nfq = x.shape[-2]
+    nt = x.shape[-1]
+    le2 = HOP * int(math.ceil(length / HOP)) + 2 * pad
+    if per_stem:
+        outs = []
+        for i in range(s):
+            zi = x[:, i].reshape(b, c, 2, nfq, nt).permute(0, 1, 3, 4, 2)
+            zi = F.pad(zi, (0, 0, 0, 0, 0, 1))
+            zi = F.pad(zi, (0, 0, 2, 2, 0, 0))
+            sh = zi.shape
+            zi = zi.reshape(sh[0] * sh[1], sh[2], sh[3], 2)
+            outs.append(istft_real(zi, le2).reshape(b, c, le2))
+        wave = torch.stack(outs, dim=1)
+    else:
+        zs = x.view(b, s, c, 2, nfq, nt).permute(0, 1, 2, 4, 5, 3)
+        zs = F.pad(zs, (0, 0, 0, 0, 0, 1))
+        zs = F.pad(zs, (0, 0, 2, 2, 0, 0))
+        sh = zs.shape
+        zs = zs.reshape(sh[0] * sh[1] * sh[2], sh[3], sh[4], 2)
+        wave = istft_real(zs, le2).reshape(b, s, c, le2)
+    return wave[..., pad:pad + length]
+
+
+class Synth(torch.nn.Module):
+    """Only the synthesis half: the masked spectrogram in, the six waveforms out.
+
+    Measured on its own so the iSTFT's own high-water mark is a number instead of
+    a subtraction between two runs.
+    """
+
+    def __init__(self, length, per_stem=False):
+        super().__init__()
+        self.length = length
+        self.per_stem = per_stem
+
+    def forward(self, x):
+        return synth_stems(x, self.length, per_stem=self.per_stem)
 
 
 def sha256(path):
@@ -381,19 +430,29 @@ def export(ckpt, out):
 PROBE_RUNNER = r"""
 import json, resource, sys
 import numpy as np, onnxruntime as ort
-path, n = sys.argv[1], int(sys.argv[2])
+paths = sys.argv[1:-1]
+n = int(sys.argv[-1])
 def peak_kb():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 base = peak_kb()
+import os
 so = ort.SessionOptions()
-so.intra_op_num_threads = 2
-so.enable_cpu_mem_arena = False
-sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+so.intra_op_num_threads = int(os.environ.get("PROBE_THREADS", "2"))
+so.enable_cpu_mem_arena = os.environ.get("PROBE_ARENA", "0") == "1"
+so.enable_mem_pattern = os.environ.get("PROBE_MEM", "1") == "1"
+so.graph_optimization_level = ort.GraphOptimizationLevel(int(os.environ.get("PROBE_OPT", "99")))
+sessions = []
+for path in paths:
+    sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+    shape = [d if isinstance(d, int) and d > 0 else 1 for d in sess.get_inputs()[0].shape]
+    if len(shape) == 3:
+        shape = [1, 2, n]
+    sessions.append((sess, shape))
 after_session = peak_kb()
-inp = {sess.get_inputs()[0].name: np.zeros((1, 2, n), dtype=np.float32)}
-sess.run(None, inp)
+for sess, shape in sessions:
+    sess.run(None, {sess.get_inputs()[0].name: np.zeros(shape, dtype=np.float32)})
 after_run = peak_kb()
-print(json.dumps({"path": path, "base_kb": base, "after_session_kb": after_session,
+print(json.dumps({"paths": paths, "base_kb": base, "after_session_kb": after_session,
                   "after_run_kb": after_run}))
 """
 
@@ -409,13 +468,43 @@ def memprobe(ckpt, full_path, length=None):
     sr = int(m.samplerate)
     n = length or int(round(SEGMENT_SECONDS * sr))
     mix = F.pad(reference_clip(sr, 1.5), (0, n - int(round(1.5 * sr))))
-    paths = {"full": full_path}
-    for stop, path in (("net", "/tmp/probe_net.onnx"), ("encoder", "/tmp/probe_enc.onnx")):
+    paths = {}
+    jobs = [("net", "/tmp/probe_net.onnx"), ("encoder", "/tmp/probe_enc.onnx")]
+    if length is None:
+        paths["full"] = full_path
+    else:
+        jobs.insert(0, (None, "/tmp/probe_full.onnx"))
+    for stop, path in jobs:
         mod = Full(m, n, stop=stop).eval()
         torch.onnx.export(mod, (mix,), path, input_names=["mix"], output_names=["out"],
                           opset_version=17, do_constant_folding=True, dynamo=False)
-        print("PROBEEXPORT %s bytes=%d" % (stop, os.path.getsize(path)), flush=True)
-        paths[stop] = path
+        print("PROBEEXPORT %s bytes=%d" % (stop or "full", os.path.getsize(path)), flush=True)
+        paths[stop or "full"] = path
+    le = int(math.ceil(n / HOP))
+    nfq = NFFT // 2
+    synth = Synth(n).eval()
+    dummy = torch.zeros(1, len(m.sources), 4, nfq, le)
+    torch.onnx.export(synth, (dummy,), "/tmp/probe_synth.onnx", input_names=["spec"],
+                      output_names=["out"], opset_version=17, do_constant_folding=True,
+                      dynamo=False)
+    print("PROBEEXPORT synth bytes=%d shape=%s" % (os.path.getsize("/tmp/probe_synth.onnx"),
+                                                   tuple(dummy.shape)), flush=True)
+    paths["synth"] = "/tmp/probe_synth.onnx"
+    synth1 = Synth(n, per_stem=True).eval()
+    torch.onnx.export(synth1, (dummy,), "/tmp/probe_synth1.onnx", input_names=["spec"],
+                      output_names=["out"], opset_version=17, do_constant_folding=True,
+                      dynamo=False)
+    print("PROBEEXPORT synth1 bytes=%d" % os.path.getsize("/tmp/probe_synth1.onnx"), flush=True)
+    paths["synth1"] = "/tmp/probe_synth1.onnx"
+    if os.environ.get("PROBE_CURVE") == "1":
+        for name, stop in (("analysis", "analysis"), ("cross", "cross"),
+                           ("dec1", ("dec", 1)), ("dec2", ("dec", 2)), ("dec3", ("dec", 3))):
+            path = "/tmp/probe_%s.onnx" % name
+            torch.onnx.export(Full(m, n, stop=stop).eval(), (mix,), path, input_names=["mix"],
+                              output_names=["out"], opset_version=17,
+                              do_constant_folding=True, dynamo=False)
+            print("PROBEEXPORT %s bytes=%d" % (name, os.path.getsize(path)), flush=True)
+            paths[name] = path
     open("/tmp/probe_run.py", "w").write(PROBE_RUNNER)
     print("PROBELEN %d" % n, flush=True)
     for name, path in paths.items():
@@ -423,12 +512,90 @@ def memprobe(ckpt, full_path, length=None):
     return paths
 
 
+def split(ckpt, net_path="/tmp/htdemucs_6s_net.onnx", synth_path="/tmp/htdemucs_6s_synth.onnx"):
+    """Two graphs instead of one: network -> masks, then synthesis -> six waveforms.
+
+    Same arithmetic, same numbers; the point is that the two sessions do not share a
+    peak, so the runtime's high-water mark is the larger half instead of the sum.
+    """
+    m = load(ckpt)
+    sr = int(m.samplerate)
+    n = int(round(SEGMENT_SECONDS * sr))
+    mix = F.pad(reference_clip(sr, 1.5), (0, n - int(round(1.5 * sr))))
+    with torch.no_grad():
+        y_ref = m(mix)
+
+    net = Full(m, n, stop="net").eval()
+    with torch.no_grad():
+        spec = net(mix)
+    torch.onnx.export(net, (mix,), net_path, input_names=["mix"], output_names=["spec"],
+                      opset_version=17, do_constant_folding=True, dynamo=False)
+    synth = Synth(n).eval()
+    torch.onnx.export(synth, (spec,), synth_path, input_names=["spec"], output_names=["stems"],
+                      opset_version=17, do_constant_folding=True, dynamo=False)
+
+    import onnxruntime as ort
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 1
+    s_net = ort.InferenceSession(net_path, so, providers=["CPUExecutionProvider"])
+    s_syn = ort.InferenceSession(synth_path, so, providers=["CPUExecutionProvider"])
+    spec_o = s_net.run(None, {"mix": mix.numpy()})[0]
+    stems_o = s_syn.run(None, {"spec": spec_o})[0]
+
+    a = y_ref.numpy().astype(np.float64)
+    b = stems_o.astype(np.float64)
+    dd = np.abs(a - b)
+    rms = float(np.sqrt((a ** 2).mean()))
+    rmsd = float(np.sqrt((dd ** 2).mean()))
+    snr = float(20.0 * np.log10(rms / max(rmsd, 1e-20)))
+    corr = float(np.corrcoef(a.ravel(), b.ravel())[0, 1])
+    print("SPLIT snr=%.3f dB maxdiff=%.3e corr=%.12f" % (snr, float(dd.max()), corr), flush=True)
+    per_source = []
+    for i, name in enumerate(m.sources):
+        ai, bi = a[0, i], b[0, i]
+        di = np.abs(ai - bi)
+        si = 20.0 * np.log10(float(np.sqrt((ai ** 2).mean()))
+                             / max(float(np.sqrt((di ** 2).mean())), 1e-20))
+        per_source.append({"source": name, "snr_db": float(si), "maxdiff": float(di.max())})
+        print("  %-8s snr=%.2f dB maxdiff=%.3e" % (name, si, float(di.max())), flush=True)
+
+    io = {
+        "net": {"file": net_path, "bytes": os.path.getsize(net_path), "sha256": sha256(net_path),
+                "inputs": [{"name": i.name, "shape": list(i.shape), "dtype": "float32"}
+                           for i in s_net.get_inputs()],
+                "outputs": [{"name": o.name, "shape": list(o.shape), "dtype": "float32"}
+                            for o in s_net.get_outputs()]},
+        "synth": {"file": synth_path, "bytes": os.path.getsize(synth_path),
+                  "sha256": sha256(synth_path),
+                  "inputs": [{"name": i.name, "shape": list(i.shape), "dtype": "float32"}
+                             for i in s_syn.get_inputs()],
+                  "outputs": [{"name": o.name, "shape": list(o.shape), "dtype": "float32"}
+                              for o in s_syn.get_outputs()]},
+    }
+    for k, v in io.items():
+        print("SPLITIO %s bytes=%d sha256=%s in=%s out=%s"
+              % (k, v["bytes"], v["sha256"], v["inputs"], v["outputs"]), flush=True)
+    report = {"ort_version": ort.__version__, "segment_samples": n, "sources": list(m.sources),
+              "verify": {"snr_db": snr, "maxdiff": float(dd.max()), "corr": corr,
+                         "per_source": per_source},
+              "graphs": io,
+              "client_note": ("run net on a 352,800-sample stereo mix, then synth on the "
+                              "returned spec; release the spec after the second call")}
+    os.makedirs("ci-results-demucs", exist_ok=True)
+    json.dump(report, open("ci-results-demucs/split.txt", "w"), indent=1)
+    print("wrote ci-results-demucs/split.txt", flush=True)
+    return report
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "selftest"
     ck = sys.argv[2] if len(sys.argv) > 2 else "/tmp/htdemucs_6s.th"
     if mode == "selftest":
         selftest(ck)
+    elif mode == "split":
+        split(ck)
     elif mode == "memprobe":
-        memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
+        memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx",
+                 length=int(sys.argv[4]) if len(sys.argv) > 4 else None)
     else:
         export(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
