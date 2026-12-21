@@ -82,41 +82,49 @@ jobs:
       - name: Check the release APK for model and engine names
         # Name hiding is a standing requirement, so this is evidence rather than the absence of
         # a build error: the minified release APK must not carry the model names or the engine
-        # class names in clear. Scans classes.dex, every asset filename, and the whole APK.
+        # class names in clear. Scans classes.dex, every asset path, and the whole APK.
         id: names
         if: always()
         working-directory: project
         run: |
-          set -uo pipefail
-          apk=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)
-          if [ -z "$apk" ]; then
+          set +e
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
             echo "NO_RELEASE_APK: the release build produced no APK, so nothing could be checked"
             exit 1
           fi
-          echo "release apk: $apk ($(stat -c%s "$apk") bytes)"
-          rm -rf /tmp/relapk && mkdir -p /tmp/relapk
-          unzip -o -q "$apk" 'classes*.dex' -d /tmp/relapk || true
-          ls -l /tmp/relapk
+          pat='de-breathe|deecho|dereverb|mossformer|deepfilter|htdemucs|roformer|DfnEngine|UvrEngine|MossEngine|DemucsEngine|RoformerEngine'
           : > /tmp/names-found.txt
-          found=0
-          total=0
-          for pat in de-breathe deecho dereverb mossformer deepfilter htdemucs roformer DfnEngine UvrEngine MossEngine DemucsEngine RoformerEngine; do
-            total=$((total+1))
-            dex=$(grep -a -o -i -- "$pat" /tmp/relapk/classes*.dex 2>/dev/null | wc -l)
-            whole=$(grep -a -o -i -- "$pat" "$apk" 2>/dev/null | wc -l)
-            assets=$(unzip -l "$apk" 2>/dev/null | grep -i -c -- "$pat" || true)
-            echo "NAME $pat dex=$dex apk=$whole asset_paths=$assets"
-            if [ "$dex" -gt 0 ] || [ "$whole" -gt 0 ] || [ "$assets" -gt 0 ]; then
-              echo "$pat dex=$dex apk=$whole asset_paths=$assets" >> /tmp/names-found.txt
-              found=$((found+1))
+          for apk in "${apks[@]}"; do
+            echo "release apk: $apk ($(stat -c%s "$apk") bytes)"
+            rm -rf /tmp/relapk
+            mkdir -p /tmp/relapk
+            unzip -o -q "$apk" 'classes*.dex' -d /tmp/relapk
+            echo "dex files: $(ls /tmp/relapk | tr '\n' ' ')"
+            dexhits=$(grep -a -o -i -E "$pat" /tmp/relapk/classes*.dex 2>/dev/null | sort | uniq -c)
+            apkhits=$(grep -a -o -i -E "$pat" "$apk" 2>/dev/null | sort | uniq -c)
+            assets=$(unzip -l "$apk" 2>/dev/null | grep -i -E "$pat")
+            echo "-- dex matches --"
+            echo "${dexhits:-none}"
+            echo "-- whole-apk matches --"
+            echo "${apkhits:-none}"
+            echo "-- asset paths --"
+            echo "${assets:-none}"
+            if [ -n "$dexhits" ] || [ -n "$apkhits" ] || [ -n "$assets" ]; then
+              { echo "$apk"
+                [ -n "$dexhits" ] && echo "  dex: $dexhits"
+                [ -n "$apkhits" ] && echo "  apk: $apkhits"
+                [ -n "$assets" ] && echo "  assets: $assets"; } >> /tmp/names-found.txt
             fi
           done
-          if [ "$found" -gt 0 ]; then
-            echo "NAMES found $found of $total in the release APK"
+          if [ -s /tmp/names-found.txt ]; then
+            echo "NAMES found in the release APK"
             cat /tmp/names-found.txt
           else
-            echo "NAMES clean: 0 of $total found in the release APK"
+            echo "NAMES clean: 0 of 12 patterns found in the release APK"
           fi
+          exit 0
 
       - name: Run the JVM unit tests
         # A failing unit test must not hide the emulator result, so this step is allowed to
@@ -146,7 +154,9 @@ jobs:
           errors=$(grep -ho 'errors="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
           echo "JVM step outcome: ${{ steps.jvm.outcome }}"
           echo "JVM results: failures=${failed:-0} errors=${errors:-0}"
-          if [ "${{ steps.jvm.outcome }}" != "success" ] || [ "${failed:-0}" != "0" ] || [ "${errors:-0}" != "0" ]; then
+          # A skipped JVM step means an earlier step stopped the job and is reported on its own;
+          # only a real failure of the JVM step, or failing tests, fails the job here.
+          if [ "${{ steps.jvm.outcome }}" = "failure" ] || [ "${failed:-0}" != "0" ] || [ "${errors:-0}" != "0" ]; then
             echo "::error::the JVM unit tests failed; the emulator result alone is not a pass"
             exit 1
           fi
