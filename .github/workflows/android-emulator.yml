@@ -259,6 +259,9 @@ jobs:
             echo "== SEPREF =="
             grep -rh "SEPREF" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "SEPREF line not found"
             echo
+            echo "== SEPCH =="
+            grep -rh "SEPCH" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "SEPCH line not found"
+            echo
             echo "== TRACKSMEM =="
             grep -rh "TRACKSMEM" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "TRACKSMEM line not found"
             echo
