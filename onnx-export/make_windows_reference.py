@@ -97,7 +97,12 @@ def main():
         acc[0, :, pos:end] += out[:, :end - pos]
         cnt[pos:end] += 1
         chunks += 1
-        print("CHUNK %d pos=%d take=%d peak=%.6f" % (chunks, pos, take, float(np.abs(out).max())), flush=True)
+        print("CHUNK %d pos=%d take=%d rms=%.6e peak=%.6f L_rms=%.6e R_rms=%.6e"
+              % (chunks, pos, take,
+                 float(np.sqrt((out[:, :end - pos].astype(np.float64) ** 2).mean())),
+                 float(np.abs(out[:, :end - pos]).max()),
+                 float(np.sqrt((out[0, :end - pos].astype(np.float64) ** 2).mean())),
+                 float(np.sqrt((out[1, :end - pos].astype(np.float64) ** 2).mean()))), flush=True)
         if pos + a.chunk >= total:
             break
         pos += step
@@ -107,8 +112,10 @@ def main():
     data = open(a.output, "rb").read()
     print("OUTPUT %s bytes=%d chunks=%d sha256=%s"
           % (a.output, len(data), chunks, hashlib.sha256(data).hexdigest()), flush=True)
-    print("OUTPUT rms=%.6f peak=%.6f" % (float(np.sqrt((out.astype(np.float64) ** 2).mean())),
-                                         float(np.abs(out).max())), flush=True)
+    print("OUTPUT rms=%.6e peak=%.6f L_rms=%.6e R_rms=%.6e" % (
+        float(np.sqrt((out.astype(np.float64) ** 2).mean())), float(np.abs(out).max()),
+        float(np.sqrt((out[0].astype(np.float64) ** 2).mean())),
+        float(np.sqrt((out[1].astype(np.float64) ** 2).mean()))), flush=True)
 
 
 main()
