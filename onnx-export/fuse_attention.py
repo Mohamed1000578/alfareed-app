@@ -53,6 +53,9 @@ def main():
     ap.add_argument("--output", required=True)
     ap.add_argument("--num-heads", type=int, default=8)
     ap.add_argument("--hidden-size", type=int, default=256)
+    ap.add_argument("--no-run", action="store_true",
+                    help="only rewrite and report the op counts; never run the graphs, because the "
+                         "unfused 20 s graph needs more memory than the runner has")
     a = ap.parse_args()
 
     before = counts(a.input)
@@ -81,6 +84,12 @@ def main():
           % ({k: before.get(k, 0) for k in ("Attention", "MultiHeadAttention", "MatMul", "Einsum", "Softmax")},
              {k: after.get(k, 0) for k in ("Attention", "MultiHeadAttention", "MatMul", "Einsum", "Softmax")}),
           flush=True)
+
+    if a.no_run:
+        json.dump({"fused": True, "ops_before": dict(before), "ops_after": dict(after)},
+                  open("fuse_report.json", "w"), indent=1)
+        print("rewrote only, no inference attempted", flush=True)
+        return
 
     so = ort.SessionOptions(); so.intra_op_num_threads = 2
     s1 = ort.InferenceSession(a.input, so, providers=["CPUExecutionProvider"])
