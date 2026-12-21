@@ -236,6 +236,7 @@ if tap_any "حفظ الإعدادات" "Save the settings" "Save settings"; then
   shot G1_after_save
   record G1_after_save
   if on_main "$OUT/G1_after_save.txt"; then echo "  SAVE RETURNED TO THE MAIN SCREEN"; else echo "  SAVE DID NOT RETURN TO THE MAIN SCREEN"; fi
+  if grep -q 'حُفظت الإعدادات' "$OUT/G1_after_save.txt"; then echo "  SAVE MESSAGE SHOWN"; else echo "  SAVE MESSAGE NOT SHOWN"; fi
 else
   echo "  NO SAVE BUTTON"
 fi
