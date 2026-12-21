@@ -253,6 +253,15 @@ jobs:
             echo "== MOSS =="
             grep -rh "MOSS" ci-results project/app/build/test-results 2>/dev/null | head -20 || echo "MOSS line not found"
             echo
+            echo "== SEPMEM =="
+            grep -rh "SEPMEM" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "SEPMEM line not found"
+            echo
+            echo "== SEPREF =="
+            grep -rh "SEPREF" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "SEPREF line not found"
+            echo
+            echo "== TRACKSMEM =="
+            grep -rh "TRACKSMEM" ci-results project/app/build/test-results 2>/dev/null | head -40 || echo "TRACKSMEM line not found"
+            echo
             echo "== logcat =="
             ls ci-results || true
           } > ci-results/summary.txt
