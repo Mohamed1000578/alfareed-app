@@ -1,0 +1,111 @@
+{
+ "ort_version": "1.32.0",
+ "segment_samples": 352800,
+ "sources": [
+  "drums",
+  "bass",
+  "other",
+  "vocals",
+  "guitar",
+  "piano"
+ ],
+ "verify": {
+  "snr_db": 21.838793603032176,
+  "maxdiff": 0.38446186191868037,
+  "corr": 0.9968012108869678,
+  "per_source": [
+   {
+    "source": "drums",
+    "snr_db": 16.64814052772396,
+    "maxdiff": 0.03043055988382548
+   },
+   {
+    "source": "bass",
+    "snr_db": -1.6894041300786293,
+    "maxdiff": 0.04968960785481613
+   },
+   {
+    "source": "other",
+    "snr_db": 22.573502191893667,
+    "maxdiff": 0.38446186191868037
+   },
+   {
+    "source": "vocals",
+    "snr_db": 18.077167556443243,
+    "maxdiff": 0.0076923336600884795
+   },
+   {
+    "source": "guitar",
+    "snr_db": -3.3637233439498537,
+    "maxdiff": 0.030440394970355555
+   },
+   {
+    "source": "piano",
+    "snr_db": -2.1845105382175385,
+    "maxdiff": 0.022348592669004574
+   }
+  ]
+ },
+ "graphs": {
+  "net": {
+   "file": "/tmp/htdemucs_6s_net.onnx",
+   "bytes": 87398344,
+   "sha256": "574ba3690986815c7078b189112fa5c0f6c473075b09ab1a7aa3f8df7f316bd2",
+   "inputs": [
+    {
+     "name": "mix",
+     "shape": [
+      1,
+      2,
+      352800
+     ],
+     "dtype": "float32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "spec",
+     "shape": [
+      1,
+      6,
+      4,
+      2048,
+      345
+     ],
+     "dtype": "float32"
+    }
+   ]
+  },
+  "synth": {
+   "file": "/tmp/htdemucs_6s_synth.onnx",
+   "bytes": 222859,
+   "sha256": "caad5b95da4b0ef87d680b1e088ea58c3aa406a8179de00e5bbbfa02e58b3139",
+   "inputs": [
+    {
+     "name": "spec",
+     "shape": [
+      1,
+      6,
+      4,
+      2048,
+      345
+     ],
+     "dtype": "float32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "stems",
+     "shape": [
+      1,
+      6,
+      2,
+      352800
+     ],
+     "dtype": "float32"
+    }
+   ]
+  }
+ },
+ "client_note": "run net on a 352,800-sample stereo mix, then synth on the returned spec; release the spec after the second call"
+}
