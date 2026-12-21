@@ -58,6 +58,13 @@ jobs:
             echo "not uploading: $size bytes is over the 200 MB limit the app budget allows"
             exit 0
           fi
+          snr=$(python3 -c "import json;d=json.load(open('ci-results-demucs/full_export.txt'));print('%.2f' % d['verify']['snr_db'])")
+          echo "ort_snr_db=$snr"
+          ok=$(python3 -c "import json;d=json.load(open('ci-results-demucs/full_export.txt'));print('yes' if d['verify']['snr_db'] >= 55 else 'no')")
+          if [ "$ok" != "yes" ]; then
+            echo "not uploading: onnxruntime SNR $snr dB is below the 55 dB gate"
+            exit 0
+          fi
           python tools/hf_upload_files.py
 
       - name: Commit the report
