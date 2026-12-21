@@ -72,19 +72,36 @@ jobs:
           working-directory: project
           script: ./gradlew --no-daemon -PalfareedX86 connectedDebugAndroidTest --info
 
+      - name: Fail the job if the JVM tests failed
+        if: always()
+        run: |
+          failed=$(grep -ho 'failures="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
+          errors=$(grep -ho 'errors="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
+          echo "JVM step outcome: ${{ steps.jvm.outcome }}"
+          echo "JVM results: failures=${failed:-0} errors=${errors:-0}"
+          if [ "${{ steps.jvm.outcome }}" != "success" ] || [ "${failed:-0}" != "0" ] || [ "${errors:-0}" != "0" ]; then
+            echo "::error::the JVM unit tests failed; the emulator result alone is not a pass"
+            exit 1
+          fi
+
       - name: Collect results
         if: always()
         run: |
           set -x
-          mkdir -p ci-results
+          mkdir -p ci-results ci-results/jvm
           cp -r project/app/build/outputs/androidTest-results/connected/* ci-results/ 2>/dev/null || true
           cp -r project/app/build/reports/androidTests/connected/* ci-results/ 2>/dev/null || true
-          mkdir -p ci-results/jvm
           cp project/app/build/test-results/*/*.xml ci-results/jvm/ 2>/dev/null || true
+          device_xml=$(find ci-results -maxdepth 3 -name 'TEST-*.xml' 2>/dev/null | wc -l | tr -d ' ')
+          jvm_xml=$(find ci-results/jvm -name 'TEST-*.xml' 2>/dev/null | wc -l | tr -d ' ')
+          echo "collected device_xml=$device_xml jvm_xml=$jvm_xml"
           {
             echo "run_id: $GITHUB_RUN_ID"
             echo "sha: $GITHUB_SHA"
             echo "status: ${{ job.status }}"
+            echo "jvm_step_outcome: ${{ steps.jvm.outcome }}"
+            echo "device_xml: $device_xml"
+            echo "jvm_xml: $jvm_xml"
             echo
             find project/app/build/outputs/androidTest-results -name '*.xml' -print -exec cat {} \; 2>/dev/null || true
             echo
@@ -97,16 +114,10 @@ jobs:
             echo "== logcat =="
             ls ci-results || true
           } > ci-results/summary.txt
-
-      - name: Fail the job if the JVM tests failed
-        if: always()
-        run: |
-          failed=$(grep -ho 'failures="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
-          errors=$(grep -ho 'errors="[0-9]*"' project/app/build/test-results/*/*.xml 2>/dev/null | sed 's/[^0-9]//g' | paste -sd+ - | bc 2>/dev/null || echo 0)
-          echo "JVM step outcome: ${{ steps.jvm.outcome }}"
-          echo "JVM results: failures=${failed:-0} errors=${errors:-0}"
-          if [ "${{ steps.jvm.outcome }}" != "success" ] || [ "${failed:-0}" != "0" ] || [ "${errors:-0}" != "0" ]; then
-            echo "::error::the JVM unit tests failed; the emulator result alone is not a pass"
+          # Empty results are an error, not a pass: without the XML there is nothing to report,
+          # and a summary written around missing results reads like a test failure.
+          if [ "$device_xml" = "0" ] || [ "$jvm_xml" = "0" ]; then
+            echo "::error::no test XML was collected (device=$device_xml jvm=$jvm_xml); the build produced no results, so this is not a pass"
             exit 1
           fi
 
