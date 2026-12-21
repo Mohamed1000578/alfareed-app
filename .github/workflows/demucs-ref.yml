@@ -1,0 +1,63 @@
+name: demucs-reference-clips
+
+# One 8 s mix and the six stems demucs makes of it, as separate files on Hugging Face,
+# so a device run can be compared stem by stem against a known reference.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet demucs soundfile librosa huggingface_hub numpy
+
+      - name: Fetch the checkpoint
+        run: |
+          curl -sSL -o /tmp/htdemucs_6s.th https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th
+          sha256sum /tmp/htdemucs_6s.th
+
+      - name: Build the reference
+        id: ref
+        continue-on-error: true
+        run: python demucs_export/make_reference.py /tmp/htdemucs_6s.th
+
+      - name: Upload to Hugging Face
+        id: upload
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs/ref
+          HF_FILES: /tmp/ref/mix.wav,/tmp/ref/drums.wav,/tmp/ref/bass.wav,/tmp/ref/other.wav,/tmp/ref/vocals.wav,/tmp/ref/guitar.wav,/tmp/ref/piano.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          if [ ! -f ci-results-demucs/ref_files.txt ]; then echo "no report"; exit 0; fi
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-demucs
+          git commit -m "ci: demucs reference clips $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
