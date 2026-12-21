@@ -1,0 +1,89 @@
+name: make-sep-reference
+
+# Builds sep_ref/vocals.wav from the model Windows runs, through the model's own forward,
+# with the Windows chunking (881,559 / overlap 44,077, plain average). The device tests
+# compare their output against this file, so it must come from torch and not from the ONNX
+# graph, or the graph would be compared with itself.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install huggingface_hub numpy
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+
+      - name: Fetch the installer and extract the checkpoint
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe \
+            "models/vocal_extraction/bs_roformer_leap_voc.ckpt" \
+            "models/bs_leap_voc_conf.yaml" || true
+          if [ ! -f bs_roformer_leap_voc.ckpt ]; then 7z l alfareed.exe | head -20; exit 1; fi
+          if [ ! -f bs_leap_voc_conf.yaml ]; then cp onnx-export/conf/bs_leap_voc_conf.yaml .; fi
+          sha256sum bs_roformer_leap_voc.ckpt
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+
+      - name: Fetch the mixture and check it
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          ls -l mix.wav
+          sha256sum mix.wav
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+
+      - name: Run the Windows path and write vocals.wav
+        run: |
+          mkdir -p sep_ref
+          python onnx-export/make_windows_reference.py \
+            --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --input mix.wav --output sep_ref/vocals.wav \
+            --chunk 881559 --overlap 44077
+          ls -l sep_ref/vocals.wav
+          sha256sum sep_ref/vocals.wav
+
+      - name: Upload the reference
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: sep_ref/
+          HF_FILES: sep_ref/vocals.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-sep
+          sha256sum sep_ref/vocals.wav > ci-results-sep/vocals_ref.txt 2>/dev/null || true
+          ls -l sep_ref/vocals.wav >> ci-results-sep/vocals_ref.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-sep
+          git commit -m "ci: windows separation reference $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
