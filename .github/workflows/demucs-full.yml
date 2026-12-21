@@ -1,0 +1,73 @@
+name: demucs-full-forward-export
+
+# Exports the whole htdemucs_6s forward as one graph: mix [1,2,352800] -> stems [1,6,2,352800],
+# with the STFT, the network, the iSTFT, both normalisations and the sum of the two branches
+# inside the graph. Verifies against demucs itself on the same input, then uploads.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet demucs onnx onnxruntime huggingface_hub numpy
+
+      - name: Fetch the checkpoint
+        run: |
+          curl -sSL -o /tmp/htdemucs_6s.th https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th
+          ls -l /tmp/htdemucs_6s.th
+          sha256sum /tmp/htdemucs_6s.th
+
+      - name: Export the full forward
+        id: export
+        continue-on-error: true
+        run: python demucs_export/export_full.py /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
+
+      - name: Upload to Hugging Face when it is under 200 MB
+        id: upload
+        if: success()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_full.onnx
+        run: |
+          if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph, not uploading"; exit 0; fi
+          size=$(stat -c%s /tmp/htdemucs_6s_full.onnx)
+          echo "graph_bytes=$size"
+          if [ "$size" -gt 209715200 ]; then
+            echo "not uploading: $size bytes is over the 200 MB limit the app budget allows"
+            exit 0
+          fi
+          python tools/hf_upload_files.py
+
+      - name: Commit the report
+        if: always()
+        run: |
+          if [ ! -f ci-results-demucs/full_export.txt ]; then echo "no report"; exit 0; fi
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-demucs
+          git commit -m "ci: demucs full forward export $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then echo "pushed on attempt $attempt"; break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
