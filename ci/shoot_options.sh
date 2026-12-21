@@ -57,6 +57,8 @@ PY
     echo "FATAL:"
     adb logcat -d -t 400 2>/dev/null | grep -aE 'FATAL EXCEPTION|AndroidRuntime|Fatal signal' | tail -20
   } > "$OUT/$1.txt"
+  adb logcat -d -b crash -t 300 > "$OUT/$1_crash.txt" 2>/dev/null
+  adb logcat -d -t 300 > "$OUT/$1_logcat.txt" 2>/dev/null
   sed 's/^/  /' "$OUT/$1.txt" | head -12
 }
 

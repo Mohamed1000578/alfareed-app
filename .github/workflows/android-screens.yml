@@ -5,6 +5,11 @@ name: android-screens
 
 on:
   workflow_dispatch:
+    inputs:
+      expect_version:
+        description: fragment the bundle's versionName must carry
+        required: false
+        default: alpha20
 
 permissions:
   contents: write
@@ -43,6 +48,21 @@ jobs:
           echo "bundle_bytes: $(stat -c%s src.zip)"
           echo "bundle_sha256: $(sha256sum src.zip | cut -d' ' -f1)"
           mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
+
+      - name: Report the bundle version
+        working-directory: project
+        env:
+          EXPECT_VERSION: ${{ inputs.expect_version || 'alpha20' }}
+        run: |
+          echo "== version lines"
+          grep -rn 'versionName\|versionCode' app/build.gradle* | head -10 || true
+          echo "== EXPECT_VERSION=${EXPECT_VERSION}"
+          if grep -q "$EXPECT_VERSION" app/build.gradle*; then
+            echo "BUNDLE_VERSION_OK=$EXPECT_VERSION"
+          else
+            echo "BUNDLE_VERSION_MISMATCH: the bundle does not carry $EXPECT_VERSION"
+            exit 1
+          fi
 
       - name: Build the debug APK
         working-directory: project
