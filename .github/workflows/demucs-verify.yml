@@ -49,6 +49,11 @@ jobs:
         continue-on-error: true
         run: python demucs_export/outliers.py /tmp/htdemucs_6s.th
 
+      - name: What the difference does to the audio
+        id: audio
+        continue-on-error: true
+        run: python demucs_export/audio_check.py /tmp/htdemucs_6s.th
+
       - name: Upload to Hugging Face when the gap is closed
         id: upload
         if: success()
