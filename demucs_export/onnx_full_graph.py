@@ -231,6 +231,35 @@ class Full(torch.nn.Module):
         return wave + xt
 
 
+class Synth(torch.nn.Module):
+    """Only the synthesis half: the masked spectrogram in, the six waveforms out.
+
+    Measured on its own so the iSTFT's own high-water mark is a number instead of
+    a subtraction between two runs.
+    """
+
+    def __init__(self, length):
+        super().__init__()
+        self.length = length
+
+    def forward(self, x):
+        b, s = x.shape[0], x.shape[1]
+        c = 2
+        length = self.length
+        pad = HOP // 2 * 3
+        nfq = x.shape[-2]
+        nt = x.shape[-1]
+        zs = x.view(b, s, c, 2, nfq, nt).permute(0, 1, 2, 4, 5, 3)
+        zs = F.pad(zs, (0, 0, 0, 0, 0, 1))
+        zs = F.pad(zs, (0, 0, 2, 2, 0, 0))
+        shape = zs.shape
+        zs = zs.reshape(shape[0] * shape[1] * shape[2], shape[3], shape[4], 2)
+        le2 = HOP * int(math.ceil(length / HOP)) + 2 * pad
+        wave = istft_real(zs, le2)
+        wave = wave.reshape(b, s, c, le2)
+        return wave[..., pad:pad + length]
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -390,7 +419,10 @@ so.intra_op_num_threads = 2
 so.enable_cpu_mem_arena = False
 sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
 after_session = peak_kb()
-inp = {sess.get_inputs()[0].name: np.zeros((1, 2, n), dtype=np.float32)}
+shape = [d if isinstance(d, int) and d > 0 else 1 for d in sess.get_inputs()[0].shape]
+if len(shape) == 3:
+    shape = [1, 2, n]
+inp = {sess.get_inputs()[0].name: np.zeros(shape, dtype=np.float32)}
 sess.run(None, inp)
 after_run = peak_kb()
 print(json.dumps({"path": path, "base_kb": base, "after_session_kb": after_session,
@@ -421,6 +453,16 @@ def memprobe(ckpt, full_path, length=None):
                           opset_version=17, do_constant_folding=True, dynamo=False)
         print("PROBEEXPORT %s bytes=%d" % (stop or "full", os.path.getsize(path)), flush=True)
         paths[stop or "full"] = path
+    le = int(math.ceil(n / HOP))
+    nfq = NFFT // 2
+    synth = Synth(n).eval()
+    dummy = torch.zeros(1, len(m.sources), 4, nfq, le)
+    torch.onnx.export(synth, (dummy,), "/tmp/probe_synth.onnx", input_names=["spec"],
+                      output_names=["out"], opset_version=17, do_constant_folding=True,
+                      dynamo=False)
+    print("PROBEEXPORT synth bytes=%d shape=%s" % (os.path.getsize("/tmp/probe_synth.onnx"),
+                                                   tuple(dummy.shape)), flush=True)
+    paths["synth"] = "/tmp/probe_synth.onnx"
     open("/tmp/probe_run.py", "w").write(PROBE_RUNNER)
     print("PROBELEN %d" % n, flush=True)
     for name, path in paths.items():
