@@ -1,161 +1,318 @@
-12-21 06:21:58.864  5543  5606 I TestRunner: started: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
-12-21 06:21:58.871  5543  5610 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 06:21:58.882  5543  5610 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-21 06:21:58.912   426   992 D MediaBufferGroup: creating MemoryDealer
-12-21 06:21:58.915  5543  5736 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 06:21:58.915   443   480 V C2Store : in init
-12-21 06:21:58.915   443   480 V C2Store : loading dll
-12-21 06:21:58.918  5543  5736 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 06:21:58.919  5543  5736 D CCodecConfig: read media type: audio/raw
-12-21 06:21:58.921  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 06:21:58.922  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 06:21:58.922  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 06:21:58.922  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 06:21:58.923  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 06:21:58.923  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 06:21:58.923  5543  5736 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 06:21:58.925  5543  5736 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 06:21:58.925  5543  5736 D CCodecConfig: c2 config diff is Dict {
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 06:21:58.925  5543  5736 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 06:21:58.925  5543  5736 D CCodecConfig: }
-12-21 06:21:58.926  5543  5736 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 06:21:58.926  5543  5736 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 06:21:58.926  5543  5736 D CCodecConfig: no c2 equivalents for track-id
-12-21 06:21:58.926  5543  5736 D CCodecConfig: no c2 equivalents for durationUs
-12-21 06:21:58.926  5543  5736 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 06:21:58.926  5543  5736 D CCodecConfig: no c2 equivalents for flags
-12-21 06:21:58.927  5543  5736 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 06:21:58.927  5543  5736 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t channel-count = 2
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t max-input-size = 65536
-12-21 06:21:58.927  5543  5736 D CCodec  :   string mime = "audio/raw"
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t pcm-encoding = 2
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t sample-rate = 44100
-12-21 06:21:58.927  5543  5736 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t channel-count = 2
-12-21 06:21:58.927  5543  5736 D CCodec  :   string mime = "audio/raw"
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t pcm-encoding = 2
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t sample-rate = 44100
-12-21 06:21:58.927  5543  5736 D CCodec  :   int32_t channel-mask = 0
-12-21 06:21:58.927  5543  5736 D CCodec  : }
-12-21 06:21:58.927  5543  5736 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 06:21:58.927  5543  5736 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 06:21:58.927  5543  5736 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:58.928  5543  5736 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:58.928  5543  5736 D CCodecBufferChannel: [c2.android.raw.decoder#883] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
-12-21 06:21:58.928   443   480 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:58.928   443   480 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:58.928  5543  5736 I CCodecBufferChannel: [c2.android.raw.decoder#883] Created output block pool with allocatorID 16 => poolID 30 - OK
-12-21 06:21:58.928  5543  5736 D CCodecBufferChannel: [c2.android.raw.decoder#883] Configured output block pool ids 30 => OK
-12-21 06:21:58.951   443  5737 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
-12-21 06:21:58.960  5543  5736 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:58.960   443   480 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.057  5543  5736 D CCodecBufferChannel: [c2.android.raw.decoder#883] MediaCodec discarded an unknown buffer
-12-21 06:21:59.057  5543  5736 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 06:21:59.057  5543  5736 D CCodecBufferChannel: [c2.android.raw.decoder#883] MediaCodec discarded an unknown buffer
-12-21 06:21:59.060  5543  5736 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 06:21:59.061   443   940 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7daceae5fce8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 06:21:59.061   443   940 V C2Store : in ~ComponentModule
-12-21 06:21:59.061   443   940 V C2Store : unloading dll
-12-21 06:21:59.064  5543  5606 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
-12-21 06:21:59.065  5543  5606 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
-12-21 06:21:59.069  5543  5739 D CCodec  : allocate(c2.android.mp3.decoder)
-12-21 06:21:59.069   443   940 V C2Store : in init
-12-21 06:21:59.069   443   940 V C2Store : loading dll
-12-21 06:21:59.070  3002  3164 W SystemServiceRegistry: No service published for: persistent_data_block
-12-21 06:21:59.070  5543  5739 I CCodec  : Created component [c2.android.mp3.decoder]
-12-21 06:21:59.070  5543  5739 D CCodecConfig: read media type: audio/mpeg
-12-21 06:21:59.072  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 06:21:59.072  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 06:21:59.073  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 06:21:59.073  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 06:21:59.073  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 06:21:59.074  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 06:21:59.074  5543  5739 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 06:21:59.075  5543  5739 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
-12-21 06:21:59.075  5543  5739 D CCodecConfig: c2 config diff is Dict {
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 06:21:59.075  5543  5739 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 06:21:59.075  5543  5739 D CCodecConfig: }
-12-21 06:21:59.076  5543  5739 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
-12-21 06:21:59.076  5543  5739 D CCodecConfig: no c2 equivalents for track-id
-12-21 06:21:59.076  5543  5739 D CCodecConfig: no c2 equivalents for durationUs
-12-21 06:21:59.076  5543  5739 D CCodecConfig: no c2 equivalents for flags
-12-21 06:21:59.077  5543  5739 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 06:21:59.077  5543  5739 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 06:21:59.077  5543  5739 D CCodec  :   int32_t channel-count = 2
-12-21 06:21:59.077  5543  5739 D CCodec  :   int32_t max-input-size = 8192
-12-21 06:21:59.077  5543  5739 D CCodec  :   string mime = "audio/mpeg"
-12-21 06:21:59.077  5543  5739 D CCodec  :   int32_t sample-rate = 44100
-12-21 06:21:59.077  5543  5739 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 06:21:59.077  5543  5739 D CCodec  :   int32_t channel-count = 2
-12-21 06:21:59.077  5543  5739 D CCodec  :   string mime = "audio/raw"
-12-21 06:21:59.077  5543  5739 D CCodec  :   int32_t sample-rate = 44100
-12-21 06:21:59.077  5543  5739 D CCodec  : }
-12-21 06:21:59.078  5543  5739 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 06:21:59.078  5543  5739 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 06:21:59.078  5543  5739 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.078  5543  5739 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.079  5543  5739 D CCodecBufferChannel: [c2.android.mp3.decoder#885] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
-12-21 06:21:59.079   443   940 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.079   443   940 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.079  5543  5739 I CCodecBufferChannel: [c2.android.mp3.decoder#885] Created output block pool with allocatorID 16 => poolID 31 - OK
-12-21 06:21:59.079  5543  5739 D CCodecBufferChannel: [c2.android.mp3.decoder#885] Configured output block pool ids 31 => OK
-12-21 06:21:59.079   443  5740 D SimpleC2Component: Using output block pool with poolID 31 => got 31 - 0
-12-21 06:21:59.086  5543  5739 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.087   443   940 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.091   443  5740 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
-12-21 06:21:59.091   443  5740 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.091  5543  5617 E FMQ     : grantorIdx must be less than 3
-12-21 06:21:59.121  3002  3164 E libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-21 06:21:59.121  3002  3164 E libc    : Access denied finding property "service.adb.tls.port"
-12-21 06:21:59.108  3002  3002 W Binder:3002_4: type=1400 audit(0.0:72): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8619 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
-12-21 06:21:59.120  3002  3002 W Binder:3002_4: type=1400 audit(0.0:73): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8479 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
-12-21 06:21:59.377  5543  5735 I om.alfareed.ap: Explicit concurrent copying GC freed 222(42KB) AllocSpace objects, 7(3688KB) LOS objects, 49% free, 3719KB/7439KB, paused 8us total 3.858ms
-12-21 06:21:59.447  1980  2567 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
-12-21 06:21:59.450  1464  2881 W MDM     : [189] afxi.b: Unable to set as device admin.
-12-21 06:21:59.450  1464  2881 W MDM     : java.lang.reflect.InvocationTargetException
-12-21 06:21:59.450  1464  2881 W MDM     : 	at java.lang.reflect.Method.invoke(Native Method)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at afww.c(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at afww.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at com.google.android.gms.mdm.services.OneTimeInitializerIntentOperation.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at qgf.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at cui.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at cuh.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):9)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at java.lang.Thread.run(Thread.java:923)
-12-21 06:21:59.450  1464  2881 W MDM     : Caused by: java.lang.SecurityException: Neither user 10122 nor current process has android.permission.MANAGE_DEVICE_ADMINS.
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2373)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.os.Parcel.createException(Parcel.java:2357)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.os.Parcel.readException(Parcel.java:2340)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.os.Parcel.readException(Parcel.java:2282)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.admin.IDevicePolicyManager$Stub$Proxy.setActiveAdmin(IDevicePolicyManager.java:8320)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.admin.DevicePolicyManager.setActiveAdmin(DevicePolicyManager.java:6329)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.admin.DevicePolicyManager.setActiveAdmin(DevicePolicyManager.java:6341)
-12-21 06:21:59.450  1464  2881 W MDM     : 	... 11 more
-12-21 06:21:59.450  1464  2881 W MDM     : Caused by: android.os.RemoteException: Remote stack trace:
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.ContextImpl.enforce(ContextImpl.java:2018)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2046)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at com.android.server.devicepolicy.DevicePolicyManagerService.setActiveAdmin(DevicePolicyManagerService.java:4378)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at com.android.server.devicepolicy.DevicePolicyManagerService.setActiveAdmin(DevicePolicyManagerService.java:4373)
-12-21 06:21:59.450  1464  2881 W MDM     : 	at android.app.admin.IDevicePolicyManager$Stub.onTransact(IDevicePolicyManager.java:3388)
-12-21 06:21:59.450  1464  2881 W MDM     :
-12-21 06:21:59.451  5245  5267 V Pixelmigrate: [PhenotypeSyncHelper] Waiting for task(s) to complete (timeout: 5000 ms).
-12-21 06:21:59.461  5543  5739 D CCodecBufferChannel: [c2.android.mp3.decoder#885] MediaCodec discarded an unknown buffer
-12-21 06:21:59.461  5543  5739 D CCodecBufferChannel: [c2.android.mp3.decoder#885] MediaCodec discarded an unknown buffer
-12-21 06:21:59.463  5543  5606 I ConvertAndroidTest: CONVERT target=MP3 mime=audio/mpeg rate=44100 ch=2 durationMs=2037 decodedSeconds=2.0375510204081633 rms=0.391594220293228 bytes=81502 ms=193
-12-21 06:21:59.463  5543  5606 I TestRunner: finished: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 06:44:34.426  5149  5337 I TestRunner: started: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-21 06:44:34.432  5149  5343 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 06:44:34.435  5149  5343 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-21 06:44:34.445   424  3546 D MediaBufferGroup: creating MemoryDealer
+12-21 06:44:34.453  5149  5400 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 06:44:34.453   436   946 V C2Store : in init
+12-21 06:44:34.453   436   946 V C2Store : loading dll
+12-21 06:44:34.454  5149  5400 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 06:44:34.454  5149  5400 D CCodecConfig: read media type: audio/raw
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 06:44:34.455  5149  5400 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 06:44:34.455  5149  5400 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 06:44:34.455  5149  5400 D CCodecConfig: c2 config diff is Dict {
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 06:44:34.455  5149  5400 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 06:44:34.455  5149  5400 D CCodecConfig: }
+12-21 06:44:34.456  5149  5400 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 06:44:34.456  5149  5400 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 06:44:34.456  5149  5400 D CCodecConfig: no c2 equivalents for track-id
+12-21 06:44:34.456  5149  5400 D CCodecConfig: no c2 equivalents for durationUs
+12-21 06:44:34.456  5149  5400 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 06:44:34.456  5149  5400 D CCodecConfig: no c2 equivalents for flags
+12-21 06:44:34.456  5149  5400 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 06:44:34.456  5149  5400 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t channel-count = 2
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t max-input-size = 65536
+12-21 06:44:34.456  5149  5400 D CCodec  :   string mime = "audio/raw"
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t pcm-encoding = 2
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t sample-rate = 44100
+12-21 06:44:34.456  5149  5400 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t channel-count = 2
+12-21 06:44:34.456  5149  5400 D CCodec  :   string mime = "audio/raw"
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t pcm-encoding = 2
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t sample-rate = 44100
+12-21 06:44:34.456  5149  5400 D CCodec  :   int32_t channel-mask = 0
+12-21 06:44:34.456  5149  5400 D CCodec  : }
+12-21 06:44:34.457  5149  5400 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 06:44:34.457  5149  5400 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 06:44:34.457  5149  5400 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.457  5149  5400 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.457  5149  5400 D CCodecBufferChannel: [c2.android.raw.decoder#217] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+12-21 06:44:34.457   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.457   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.457  5149  5400 I CCodecBufferChannel: [c2.android.raw.decoder#217] Created output block pool with allocatorID 16 => poolID 30 - OK
+12-21 06:44:34.457  5149  5400 D CCodecBufferChannel: [c2.android.raw.decoder#217] Configured output block pool ids 30 => OK
+12-21 06:44:34.465  1375  5025 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-21 06:44:34.466  1375  5025 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-21 06:44:34.473  1133  4973 W anjv    : Committing snapshot for com.google.android.gms.settings.platform failed [CONTEXT service_id=204 ]
+12-21 06:44:34.473  1133  4973 W anjv    : java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-21 06:44:34.473  1133  4973 W anjv    : 	at auct.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):22)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at anjv.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):20)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at anjv.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at anjv.d(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at anjv.c(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):15)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at qgf.onHandleIntent(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at cui.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at cuh.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):9)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.473  1133  4973 W anjv    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.474  1133  4973 I PhenotypeConfigurationU: Failed to propagate package com.google.android.gms.settings.platform, retryCount 0 [CONTEXT service_id=204 ]
+12-21 06:44:34.480   436  5401 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
+12-21 06:44:34.485  5149  5400 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.485   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.513  1133  2666 W .gms.persisten: Long monitor contention with owner lowpool[11] (4102) at void apkp.a(aphr, aphr, int)(:com.google.android.gms@201817023@20.18.17 (040800-311416286):199) waiters=0 in int apkp.a(apki, aamz) for 439ms
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: Committing snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.apps.messaging failed, retrying
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at vck.a(PG:20)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at uwd.a(PG:15)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at ablf.a(PG:25)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at zpl.run(Unknown Source:1)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at aeua.run(PG:2)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at aesr.run(Unknown Source:4)
+12-21 06:44:34.551  3047  3110 W PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.568  5149  5400 D CCodecBufferChannel: [c2.android.raw.decoder#217] MediaCodec discarded an unknown buffer
+12-21 06:44:34.568  5149  5400 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-21 06:44:34.568  5149  5400 D CCodecBufferChannel: [c2.android.raw.decoder#217] MediaCodec discarded an unknown buffer
+12-21 06:44:34.570  5149  5400 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 06:44:34.571  5149  5337 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
+12-21 06:44:34.572   436   946 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7e2ac039a7e8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 06:44:34.572   436   946 V C2Store : in ~ComponentModule
+12-21 06:44:34.572   436   946 V C2Store : unloading dll
+12-21 06:44:34.573  5149  5337 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/81502
+12-21 06:44:34.580  5149  5403 D CCodec  : allocate(c2.android.mp3.decoder)
+12-21 06:44:34.580   436   946 V C2Store : in init
+12-21 06:44:34.580   436   946 V C2Store : loading dll
+12-21 06:44:34.584  5149  5403 I CCodec  : Created component [c2.android.mp3.decoder]
+12-21 06:44:34.584  5149  5403 D CCodecConfig: read media type: audio/mpeg
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 06:44:34.586  5149  5403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 06:44:34.587  5149  5403 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-21 06:44:34.587  5149  5403 D CCodecConfig: c2 config diff is Dict {
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 06:44:34.587  5149  5403 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 06:44:34.587  5149  5403 D CCodecConfig: }
+12-21 06:44:34.587  5149  5403 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-21 06:44:34.587  5149  5403 D CCodecConfig: no c2 equivalents for track-id
+12-21 06:44:34.587  5149  5403 D CCodecConfig: no c2 equivalents for durationUs
+12-21 06:44:34.587  5149  5403 D CCodecConfig: no c2 equivalents for flags
+12-21 06:44:34.587  5149  5403 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 06:44:34.587  5149  5403 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 06:44:34.587  5149  5403 D CCodec  :   int32_t channel-count = 2
+12-21 06:44:34.587  5149  5403 D CCodec  :   int32_t max-input-size = 8192
+12-21 06:44:34.587  5149  5403 D CCodec  :   string mime = "audio/mpeg"
+12-21 06:44:34.587  5149  5403 D CCodec  :   int32_t sample-rate = 44100
+12-21 06:44:34.587  5149  5403 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 06:44:34.587  5149  5403 D CCodec  :   int32_t channel-count = 2
+12-21 06:44:34.587  5149  5403 D CCodec  :   string mime = "audio/raw"
+12-21 06:44:34.587  5149  5403 D CCodec  :   int32_t sample-rate = 44100
+12-21 06:44:34.587  5149  5403 D CCodec  : }
+12-21 06:44:34.589  5149  5403 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 06:44:34.589  5149  5403 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 06:44:34.589  5149  5403 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.589  5149  5403 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.589  5149  5403 D CCodecBufferChannel: [c2.android.mp3.decoder#819] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+12-21 06:44:34.589   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.589   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.589  5149  5403 I CCodecBufferChannel: [c2.android.mp3.decoder#819] Created output block pool with allocatorID 16 => poolID 31 - OK
+12-21 06:44:34.590  5149  5403 D CCodecBufferChannel: [c2.android.mp3.decoder#819] Configured output block pool ids 31 => OK
+12-21 06:44:34.591   436  5404 D SimpleC2Component: Using output block pool with poolID 31 => got 31 - 0
+12-21 06:44:34.592  5149  5403 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.592   436   946 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.596   436  5404 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-21 06:44:34.597   436  5404 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.597  5149  5352 E FMQ     : grantorIdx must be less than 3
+12-21 06:44:34.738  5149  5168 I om.alfareed.ap: Explicit concurrent copying GC freed 387(55KB) AllocSpace objects, 12(3592KB) LOS objects, 49% free, 3088KB/6177KB, paused 10us total 4.534ms
+12-21 06:44:34.741  1133  2098 E angh    : Phenotype API error. Event # caox@df10319, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.741  1133  2098 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 1  but was 0)
+12-21 06:44:34.741  1133  2098 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.741  1133  2098 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.741  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.741  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.741  1133  2098 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.741  1133  2098 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.741  1133  2098 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.741  1133  2098 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.741  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.741  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.741  1133  2098 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.741  1133  2098 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.742  1133  2098 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 1  but was 0), resolution=null}]
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.742  1133  2098 E angh    : Phenotype API error. Event # caox@c00a6f2b, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.742  1133  2098 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 2  but was 1)
+12-21 06:44:34.742  1133  2098 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.742  1133  2098 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.742  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.742  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.742  1133  2098 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.742  1133  2098 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.742  1133  2098 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.742  1133  2098 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.742  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.742  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.742  1133  2098 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.742  1133  2098 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.742  1133  2098 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 2  but was 1), resolution=null}]
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.742  1133  2098 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.743  1133  2098 E angh    : Phenotype API error. Event # caox@a230e744, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.743  1133  2098 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 2  but was 1)
+12-21 06:44:34.743  1133  2098 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.743  1133  2098 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.743  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.743  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.743  1133  2098 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.743  1133  2098 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.743  1133  2098 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.743  1133  2098 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.743  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.743  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.743  1133  2098 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.743  1133  2098 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.743  1133  2098 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 2  but was 1), resolution=null}]
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.743  1133  2098 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.744  3047  3106 W PhenotypeFlagCommitter: Committing snapshot for com.google.android.ims.library failed, retrying
+12-21 06:44:34.748  1133  2336 E angh    : Phenotype API error. Event # caox@ca422d54, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.748  1133  2336 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 1  but was 0)
+12-21 06:44:34.748  1133  2336 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.748  1133  2336 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.748  1133  2336 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.748  1133  2336 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.748  1133  2336 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.748  1133  2336 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.748  1133  2336 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.748  1133  2336 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.748  1133  2336 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.748  1133  2336 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.748  1133  2336 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.748  1133  2336 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.748  1133  2336 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 1  but was 0), resolution=null}]
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.748  1133  2336 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.749  1133  2336 E angh    : Phenotype API error. Event # caox@71e1b4f, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.749  1133  2336 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 3  but was 2)
+12-21 06:44:34.749  1133  2336 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.749  1133  2336 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.749  1133  2336 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.749  1133  2336 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.749  1133  2336 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.749  1133  2336 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.749  1133  2336 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.749  1133  2336 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.749  1133  2336 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.749  1133  2336 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.749  1133  2336 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.749  1133  2336 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.749  1133  2336 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 3  but was 2), resolution=null}]
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.749  1133  2336 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.752  3047  3109 W PhenotypeFlagCommitter: Committing snapshot for com.google.android.apps.messaging failed, retrying
+12-21 06:44:34.781  1133  2098 E angh    : Phenotype API error. Event # caox@bcd4e161, EventCode: 5 [CONTEXT service_id=51 ]
+12-21 06:44:34.781  1133  2098 E angh    : anfl: 29501: Stale snapshot (change count changed - expected 2  but was 1)
+12-21 06:44:34.781  1133  2098 E angh    : 	at angk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):13)
+12-21 06:44:34.781  1133  2098 E angh    : 	at angj.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.781  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):90)
+12-21 06:44:34.781  1133  2098 E angh    : 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.781  1133  2098 E angh    : 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.781  1133  2098 E angh    : 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.781  1133  2098 E angh    : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.781  1133  2098 E angh    : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.781  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.781  1133  2098 E angh    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.781  1133  2098 E angh    : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.781  1133  2098 E angh    : 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: serviceID=51, operation=CommitToConfigurationOperationCall
+12-21 06:44:34.781  1133  2098 E AsyncOperation: OperationException[Status{statusCode=Stale snapshot (change count changed - expected 2  but was 1), resolution=null}]
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):92)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at angh.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):77)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at zus.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at blot.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-21 06:44:34.781  1133  2098 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:923)
+12-21 06:44:34.783  5283  5283 W PhenotypeFlagCommitter: Committing snapshot for com.google.android.configupdater failed, retrying
+12-21 06:44:34.865  1133  2666 W .gms.persisten: Long monitor contention with owner lowpool[11] (4102) at void apkp.a(aphr, aphr, int)(:com.google.android.gms@201817023@20.18.17 (040800-311416286):199) waiters=0 in int apkp.a(apki, aamz) for 110ms
+12-21 06:44:34.900  5169  5169 D CompatibilityChangeReporter: Compat change id reported: 119147584; UID 10133; state: ENABLED
+12-21 06:44:34.941  5169  5187 I oid.apps.photo: Waiting for a blocking GC ProfileSaver
+12-21 06:44:34.949  5149  5403 D CCodecBufferChannel: [c2.android.mp3.decoder#819] MediaCodec discarded an unknown buffer
+12-21 06:44:34.949  5149  5403 D CCodecBufferChannel: [c2.android.mp3.decoder#819] MediaCodec discarded an unknown buffer
+12-21 06:44:34.951  5149  5337 I ConvertAndroidTest: CONVERT target=MP3 mime=audio/mpeg rate=44100 ch=2 durationMs=2037 decodedSeconds=2.0375510204081633 rms=0.391594220293228 bytes=81502 ms=140
+12-21 06:44:34.951  5149  5337 I TestRunner: finished: wavToMp3IsPlayable(com.alfareed.app.ConvertAndroidTest)

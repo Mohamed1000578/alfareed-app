@@ -155,17 +155,17 @@ INSTRUMENTATION_STATUS: class=com.alfareed.app.TracksAndroidTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=14
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the stems must add up to the mixture: -0.8300207173447884 dB
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the stems must add up to the mixture: 2.601556217551597 dB
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:149)
+at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:152)
 
 INSTRUMENTATION_STATUS: stream=
 Error in theSixStemsAddBackUpToTheMixture(com.alfareed.app.TracksAndroidTest):
-java.lang.AssertionError: the stems must add up to the mixture: -0.8300207173447884 dB
+java.lang.AssertionError: the stems must add up to the mixture: 2.601556217551597 dB
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:149)
+at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:152)
 
 INSTRUMENTATION_STATUS: test=theSixStemsAddBackUpToTheMixture
 INSTRUMENTATION_STATUS_CODE: -2
@@ -174,15 +174,26 @@ INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theStemsMatchTheTorchReference
+INSTRUMENTATION_STATUS: test=theTenSecondClipReconstructsAndKeepsStems
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.alfareed.app.TracksAndroidTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=14
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theStemsMatchTheTorchReference
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a 10 s clip must reconstruct too: 4.927957785048125 dB
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.TracksAndroidTest.theTenSecondClipReconstructsAndKeepsStems(TracksAndroidTest.kt:204)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theTenSecondClipReconstructsAndKeepsStems(com.alfareed.app.TracksAndroidTest):
+java.lang.AssertionError: a 10 s clip must reconstruct too: 4.927957785048125 dB
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.TracksAndroidTest.theTenSecondClipReconstructsAndKeepsStems(TracksAndroidTest.kt:204)
+
+INSTRUMENTATION_STATUS: test=theTenSecondClipReconstructsAndKeepsStems
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.alfareed.app.UvrAndroidTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -215,16 +226,21 @@ INSTRUMENTATION_STATUS: test=theEchoToolMatchesTheWindowsStem
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 88.719
-There was 1 failure:
+Time: 94.781
+There were 2 failures:
 1) theSixStemsAddBackUpToTheMixture(com.alfareed.app.TracksAndroidTest)
-java.lang.AssertionError: the stems must add up to the mixture: -0.8300207173447884 dB
+java.lang.AssertionError: the stems must add up to the mixture: 2.601556217551597 dB
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
-at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:149)
+at com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture(TracksAndroidTest.kt:152)
+2) theTenSecondClipReconstructsAndKeepsStems(com.alfareed.app.TracksAndroidTest)
+java.lang.AssertionError: a 10 s clip must reconstruct too: 4.927957785048125 dB
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.TracksAndroidTest.theTenSecondClipReconstructsAndKeepsStems(TracksAndroidTest.kt:204)
 
 FAILURES!!!
-Tests run: 14,  Failures: 1
+Tests run: 14,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
