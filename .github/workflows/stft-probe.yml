@@ -1,0 +1,47 @@
+name: stft-probe
+
+# Same kernels, same frames, four ways to lay the 2048-tap dot product out for onnxruntime.
+# The question is only how much of the 87 dB gap is the runtime's accumulation order.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnxruntime==1.19.2 onnx==1.16.2 numpy
+      - name: Fetch the mixture
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          ls -l mix.wav
+      - name: Probe
+        run: python onnx-export/stft_probe.py --input mix.wav
+      - name: Record
+        if: always()
+        run: |
+          mkdir -p ci-results-probe
+          echo "see the step log" > ci-results-probe/probe.txt
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-probe
+          git commit -m "ci: stft probe $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
