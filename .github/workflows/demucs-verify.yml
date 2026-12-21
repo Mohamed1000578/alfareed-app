@@ -44,6 +44,11 @@ jobs:
         continue-on-error: true
         run: python demucs_export/norm_outside.py /tmp/htdemucs_6s.th
 
+      - name: Characterise the remaining difference
+        id: outliers
+        continue-on-error: true
+        run: python demucs_export/outliers.py /tmp/htdemucs_6s.th
+
       - name: Upload to Hugging Face when the gap is closed
         id: upload
         if: success()
