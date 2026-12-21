@@ -75,10 +75,15 @@ def main():
     ap.add_argument("--onnx", default="")
     ap.add_argument("--ckpt", default="")
     ap.add_argument("--config", default="")
+    ap.add_argument("--roll-seconds", type=float, default=0.0,
+                    help="rotate the mixture before tiling, so the vocal part lands where the "
+                         "tail window covers it")
     ap.add_argument("--tag", default="TAIL")
     a = ap.parse_args()
 
     mix, sr = read_wav(a.input)
+    if a.roll_seconds:
+        mix = np.roll(mix, -int(round(a.roll_seconds * sr)), axis=1)
     total = int(round(a.seconds * sr))
     reps = int(np.ceil(total / mix.shape[1]))
     x = np.tile(mix, (1, reps))[:, :total].astype(np.float32)
