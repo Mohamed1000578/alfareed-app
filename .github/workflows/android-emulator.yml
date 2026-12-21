@@ -118,12 +118,18 @@ jobs:
                 [ -n "$assets" ] && echo "  assets: $assets"; } >> /tmp/names-found.txt
             fi
           done
+          rm -f /tmp/names-verdict.txt
           if [ -s /tmp/names-found.txt ]; then
             echo "NAMES found in the release APK"
             cat /tmp/names-found.txt
+            { echo "found: $(grep -c '^app/' /tmp/names-found.txt) apk(s) with matches"; cat /tmp/names-found.txt; } > /tmp/names-verdict.txt
           else
             echo "NAMES clean: 0 of 12 patterns found in the release APK"
+            echo "clean 0/12 patterns in the release APK" > /tmp/names-verdict.txt
           fi
+          # The verdict file is written only when the whole scan ran. A summary that finds no
+          # verdict must say the check did not complete, never that the APK is clean.
+          echo "VERDICT: $(cat /tmp/names-verdict.txt)"
           exit 0
 
       - name: Run the JVM unit tests
@@ -205,7 +211,7 @@ jobs:
             grep -nE "R8|Missing class|ERROR:|FAILURE:|Caused by" /tmp/release-build.log 2>/dev/null | head -40 || true
             echo
             echo "== RELEASE NAMES =="
-            if [ -s /tmp/names-found.txt ]; then echo "found:"; cat /tmp/names-found.txt; else echo "clean: no model or engine name found in the release APK"; fi
+            if [ -s /tmp/names-verdict.txt ]; then cat /tmp/names-verdict.txt; else echo "name check did not complete"; fi
             echo
             echo "== MOSS =="
             grep -rh "MOSS" ci-results project/app/build/test-results 2>/dev/null | head -20 || echo "MOSS line not found"
