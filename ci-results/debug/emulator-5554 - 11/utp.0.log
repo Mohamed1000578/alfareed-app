@@ -19,29 +19,18 @@ INFO: Installing [/home/runner/work/alfareed-app/alfareed-app/project/app/build/
 INFO: Installing [/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk] on device emulator-5554.
 INFO: Start logcat streaming.
 INFO: Running Android Instrumentation driver.
+WARNING: Failed to retrieve logcat for some test cases. We retrieved logcat for 10 test cases out of 11 tests.
 INFO: Stop logcat streaming.
 INFO: Uninstalling com.alfareed.app for device emulator-5554.
 INFO: Uninstalling com.alfareed.app.test for device emulator-5554.
-SEVERE: Execute com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable: FAILED
-java.lang.AssertionError: java.lang.AssertionError: OGG sample rate expected:<44100> but was:<48000>
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.failNotEquals(Assert.java:835)
-at org.junit.Assert.assertEquals(Assert.java:120)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:117)
-at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:141)
-
-java.lang.AssertionError: OGG sample rate expected:<44100> but was:<48000>
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.failNotEquals(Assert.java:835)
-at org.junit.Assert.assertEquals(Assert.java:120)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:117)
-at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:141)
+INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToAiffWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: PASSED
+INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToMp3IsPlayable: PASSED
+INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToFlacWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToWavKeepsTheAudio: PASSED
 INFO: Execute com.alfareed.app.DenoiseAndroidTest.modelDecryptsAndTheSessionRuns: PASSED
 INFO: Execute com.alfareed.app.DenoiseAndroidTest.denoiseWritesSaneAudio: PASSED
 INFO: Execute com.alfareed.app.MossAndroidTest.theFrequencyToolMatchesTheProgramsStem: PASSED
 INFO: Execute com.alfareed.app.SincResamplerAndroidTest.theDeviceResamplesWithLibsamplerate: PASSED
 INFO: Execute com.alfareed.app.SincStreamAndroidTest.chunkedMatchesOneShot: PASSED
-INFO: Execute com.alfareed.app.UvrAndroidTest.breathToolWritesTwoSaneStems: PASSED
-INFO: Execute com.alfareed.app.UvrEchoAndroidTest.theEchoToolMatchesTheWindowsStem: PASSED
+SEVERE: Execute com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture: FAILED

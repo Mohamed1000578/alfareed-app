@@ -1,24 +1,10 @@
 
-
-É
-V
-ConvertAndroidTestcom.alfareed.appwavToOggIsPlayable2¿Û¢ÙÀ‘øÔ:ÁÛ¢Ù€¿ñôŒ
-öjava.lang.AssertionError: OGG sample rate expected:<44100> but was:<48000>
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.failNotEquals(Assert.java:835)
-at org.junit.Assert.assertEquals(Assert.java:120)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:117)
-at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:141)
-java.lang.AssertionErroröjava.lang.AssertionError: OGG sample rate expected:<44100> but was:<48000>
-at org.junit.Assert.fail(Assert.java:89)
-at org.junit.Assert.failNotEquals(Assert.java:835)
-at org.junit.Assert.assertEquals(Assert.java:120)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:117)
-at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:141)
-"×
+Ò
+b
+ConvertAndroidTestcom.alfareed.appwavToAiffWritesAReadableHeader2ş÷¢ÙÀÅøí:ş÷¢Ù€ İŒ"ã
 
-logcatandroidÁ
-¾/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToOggIsPlayable.txt"©
+logcatandroidÍ
+Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToAiffWritesAReadableHeader.txt"©
 
 device-infoandroid
 ‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
@@ -29,7 +15,7 @@ at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoº
 V
-ConvertAndroidTestcom.alfareed.appwavToM4aIsPlayable2ÁÛ¢ÙÀ¦íÿ:ÃÛ¢ÙÀî´"×
+ConvertAndroidTestcom.alfareed.appwavToM4aIsPlayable2ş÷¢Ù€ƒœ—:€ø¢ÙÀšòÕ"×
 
 logcatandroidÁ
 ¾/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToM4aIsPlayable.txt"©
@@ -41,9 +27,37 @@ V
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoº
+V
+ConvertAndroidTestcom.alfareed.appwavToMp3IsPlayable2€ø¢ÙÀµàØ:ø¢Ù€Øú"×
+
+logcatandroidÁ
+¾/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToMp3IsPlayable.txt"©
+
+device-infoandroid
+‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
+
+device-info.meminfoandroid‡
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
+
+device-info.cpuinfoandroid‡
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
+b
+ConvertAndroidTestcom.alfareed.appwavToFlacWritesAReadableHeader2ø¢Ù€êî’:ø¢Ù€¹ï¢"ã
+
+logcatandroidÍ
+Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToFlacWritesAReadableHeader.txt"©
+
+device-infoandroid
+‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
+
+device-info.meminfoandroid‡
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
+
+device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÀ
 Y
-ConvertAndroidTestcom.alfareed.appwavToWavKeepsTheAudio2ÃÛ¢Ù€üë:ÃÛ¢Ù€Ëì"Ú
+ConvertAndroidTestcom.alfareed.appwavToWavKeepsTheAudio2ø¢Ù€Ôİ¥:ø¢Ù€£Şµ"Ú
 
 logcatandroidÄ
 Á/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToWavKeepsTheAudio.txt"©
@@ -55,9 +69,9 @@ Y
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÑ
-a
-DenoiseAndroidTestcom.alfareed.appmodelDecryptsAndTheSessionRuns2ÃÛ¢ÙÀá¡:ÄÛ¢Ù€‹Öm"ã
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
+b
+DenoiseAndroidTestcom.alfareed.appmodelDecryptsAndTheSessionRuns2ø¢ÙÀ¥ÈÃ:‚ø¢ÙÀ¶üš"ã
 
 logcatandroidÍ
 Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.DenoiseAndroidTest-modelDecryptsAndTheSessionRuns.txt"©
@@ -69,9 +83,9 @@ a
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÁ
-Y
-DenoiseAndroidTestcom.alfareed.appdenoiseWritesSaneAudio2ÄÛ¢Ù€Êo:ÅÛ¢ÙÀ¬İİ"Û
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÂ
+Z
+DenoiseAndroidTestcom.alfareed.appdenoiseWritesSaneAudio2‚ø¢ÙÀÑê:ƒø¢Ù€É‡¸"Û
 
 logcatandroidÅ
 Â/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.DenoiseAndroidTest-denoiseWritesSaneAudio.txt"©
@@ -85,7 +99,7 @@ Y
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÜ
 g
-MossAndroidTestcom.alfareed.app&theFrequencyToolMatchesTheProgramsStem2ÅÛ¢Ù€Ìˆá:ßÛ¢ÙÀŠÈÌ"è
+MossAndroidTestcom.alfareed.app&theFrequencyToolMatchesTheProgramsStem2ƒø¢ÙÀÖ¾¹:œø¢Ù€•ş¤"è
 
 logcatandroidÒ
 Ï/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.MossAndroidTest-theFrequencyToolMatchesTheProgramsStem.txt"©
@@ -99,7 +113,7 @@ g
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoè
 m
-SincResamplerAndroidTestcom.alfareed.app#theDeviceResamplesWithLibsamplerate2ßÛ¢Ù€˜ÿÍ:ßÛ¢Ù€²Ú"î
+SincResamplerAndroidTestcom.alfareed.app#theDeviceResamplesWithLibsamplerate2œø¢Ù€§ò¦:œø¢Ù€§ò¦"î
 
 logcatandroidØ
 Õ/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SincResamplerAndroidTest-theDeviceResamplesWithLibsamplerate.txt"©
@@ -113,7 +127,7 @@ m
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÆ
 \
-SincStreamAndroidTestcom.alfareed.appchunkedMatchesOneShot2ßÛ¢Ù€–¬Û:ßÛ¢ÙÀûÔó"İ
+SincStreamAndroidTestcom.alfareed.appchunkedMatchesOneShot2œø¢Ù€°ì§:œø¢ÙÀ••À"İ
 
 logcatandroidÇ
 Ä/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SincStreamAndroidTest-chunkedMatchesOneShot.txt"©
@@ -125,26 +139,12 @@ m
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÅ
-[
-UvrAndroidTestcom.alfareed.appbreathToolWritesTwoSaneStems2ßÛ¢Ù€‰Œõ:åÛ¢ÙÀ¨¥"İ
-
-logcatandroidÇ
-Ä/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.UvrAndroidTest-breathToolWritesTwoSaneStems.txt"©
-
-device-infoandroid
-‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
-
-device-info.meminfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
-
-device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÕ
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÔ
 c
-UvrEchoAndroidTestcom.alfareed.app theEchoToolMatchesTheWindowsStem2åÛ¢ÙÀ±Ÿ:ÿÛ¢Ù€«¡†"å
+TracksAndroidTestcom.alfareed.app theSixStemsAddBackUpToTheMixture2œø¢Ù€£ÌÁ:©ø¢ÙÀ®°Ğ"ä
 
-logcatandroidÏ
-Ì/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.UvrEchoAndroidTest-theEchoToolMatchesTheWindowsStem.txt"©
+logcatandroidÎ
+Ë/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.TracksAndroidTest-theSixStemsAddBackUpToTheMixture.txt"©
 
 device-infoandroid
 ‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
@@ -157,4 +157,5 @@ c
 c
 test-results.logOcom.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver˜
 •/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/testlog/test-results.log 2
-text/plain
+text/plain2À
+QOcom.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"INSTRUMENTATION_FAILED*OTest run failed to complete. Instrumentation run failed due to Process crashed.
