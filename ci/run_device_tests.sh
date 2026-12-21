@@ -6,6 +6,9 @@
 # phone can run the tool.
 set -uo pipefail
 
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+bash "$here/offline.sh"
+
 out="${RSS_OUT:-../ci-results/rss.txt}"
 mkdir -p "$(dirname "$out")"
 : > "$out"
@@ -32,6 +35,14 @@ done
 
 wait "$gradle_pid"
 status=$?
+
+# The bundle's own screenshot test writes its findings to logcat, which Gradle does not print.
+adb logcat -d 2>/dev/null | grep -a 'MENUSHOT' > "${MENUSHOT_OUT:-../ci-results/menushot.txt}" || true
+echo "MENUSHOT lines captured: $(wc -l < "${MENUSHOT_OUT:-../ci-results/menushot.txt}" 2>/dev/null || echo 0)"
+
+# The tests launch the app too, so the same question applies: did it reach the bot?
+adb shell "run-as com.alfareed.app cat files/log/alfareed.log 2>/dev/null | grep -a 'بوت' | tail -8" 2>&1 || true
+adb shell pm clear com.alfareed.app 2>&1 || true
 echo "samples=$samples max_pss_kb=$max_pss max_rss_kb=$max_rss" >> "$out"
 echo "RSS samples=$samples max_pss_kb=$max_pss max_rss_kb=$max_rss"
 exit "$status"

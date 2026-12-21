@@ -106,6 +106,7 @@ start_app() {
 
 echo "== install"
 adb install -r "$APK" || { echo "INSTALL FAILED"; exit 1; }
+bash "$HERE/offline.sh"
 adb shell settings put global window_animation_scale 0 || true
 adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
