@@ -1,17 +1,17 @@
 {
  "onnx_bytes": 91362540,
- "onnx_sha256": "44cdc73d9b957c9b66a2454fcc45423d1c9ac04e4494c90a65e92fb6821790d1",
- "mean_float64": -1.392994762824327e-08,
- "std_float64": 0.10300469536989161,
+ "onnx_sha256": "8d461d9c0e955694be3a45a2df6a968e49b4079ce515d7c6cbf6ca6c989de0e7",
+ "mean_float64": -1.3927825986820486e-08,
+ "std_float64": 0.10300468734226342,
  "fixed_vs_torch_same_norm": {
-  "max": 0.0273284912109375,
-  "mean": 2.2038270005465786e-07,
-  "rel": 0.0018576152436466978
+  "max": 0.02753448486328125,
+  "mean": 2.206568285711812e-07,
+  "rel": 0.00187160062563009
  },
  "fixed_vs_original_torch": {
-  "max": 0.027362823486328125,
-  "mean": 2.2045345680177757e-07,
-  "rel": 0.0018599529099751547
+  "max": 0.02756500244140625,
+  "mean": 2.2079656095102345e-07,
+  "rel": 0.0018736714736435215
  },
  "mask_shape": [
   1,
@@ -20,6 +20,6 @@
   2048,
   336
  ],
- "mask_rms_torch": 0.022756284045208842,
+ "mask_rms_torch": 0.02275651311540359,
  "client_requirement": "the app must compute mean and std itself, in float64 over the whole magnitude tensor along dims (1,2,3) with keepdim, then cast both to float32 and pass them as the mean/std inputs; the graph no longer computes them"
 }
