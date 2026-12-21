@@ -42,7 +42,27 @@ def main():
     model.load_state_dict(state, strict=False)
 
     if a.audio:
-        mix = torch.from_numpy(np.load(a.audio)).float()[None]
+        if a.audio.endswith(".wav"):
+            import struct
+            d = open(a.audio, "rb").read()
+            i, ch, data = 12, 2, b""
+            while i < len(d) - 8:
+                cid = d[i:i + 4]
+                sz = struct.unpack("<I", d[i + 4:i + 8])[0]
+                if cid == b"fmt ":
+                    tag, ch, sr, _br, _ba, bits = struct.unpack("<HHIIHH", d[i + 8:i + 24])
+                elif cid == b"data":
+                    data = d[i + 8:i + 8 + sz]
+                    break
+                i += 8 + sz + (sz & 1)
+            a16 = np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768.0
+            mix = torch.from_numpy(a16.reshape(-1, ch).T)[None]
+        else:
+            mix = torch.from_numpy(np.load(a.audio)).float()[None]
+        if mix.shape[-1] < a.length:
+            mix = torch.nn.functional.pad(mix, (0, a.length - mix.shape[-1]))
+        else:
+            mix = mix[..., :a.length]
     else:
         rs = np.random.RandomState(a.seed)
         t = np.arange(a.length) / 44100.0
@@ -73,6 +93,9 @@ def main():
     corr = float(np.corrcoef(a1, b1)[0, 1])
     print("WINDOWS-VS-ONNX snr=%.3f dB maxdiff=%.3e corr=%.12f"
           % (snr, float(np.abs(d).max()), corr), flush=True)
+    print("RMS torch=%.6e onnx=%.6e input=%.6e"
+          % (float(np.sqrt((a1 ** 2).mean())), float(np.sqrt((b1 ** 2).mean())),
+             float(np.sqrt((mix.numpy().astype(np.float64) ** 2).mean()))), flush=True)
     print("SHAPES torch=%s onnx=%s" % (tuple(y_torch.shape), tuple(y_onnx.shape)), flush=True)
     report = {"snr_db": snr, "maxdiff": float(np.abs(d).max()), "corr": corr,
               "length": a.length, "onnx": os.path.basename(a.onnx),
