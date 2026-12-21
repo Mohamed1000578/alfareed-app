@@ -38,7 +38,9 @@ jobs:
       - name: Export the full forward
         id: export
         continue-on-error: true
-        run: python demucs_export/export_full.py /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
+        run: |
+          python demucs_export/onnx_full_graph.py selftest /tmp/htdemucs_6s.th
+          python demucs_export/onnx_full_graph.py export /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
 
       - name: Upload to Hugging Face when it is under 200 MB
         id: upload
