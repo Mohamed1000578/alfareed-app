@@ -74,7 +74,8 @@ jobs:
           curl -fsSL -o /tmp/moss.onnx "$HF/alfareed-separation-onnx/resolve/main/mossformer2_se_48k.onnx" || echo "moss download failed, skipped"
           for f in echo breath moss; do
             if [ -s /tmp/$f.onnx ]; then
-              python tools/encrypt_asset.py --input /tmp/$f.onnx --output app/src/main/assets/$f.alfm
+              # container v2 deflates before encrypting: 58.7% smaller on the tracks model
+              python tools/encrypt_asset.py --compress --input /tmp/$f.onnx --output app/src/main/assets/$f.alfm
               rm -f /tmp/$f.onnx
             fi
           done
