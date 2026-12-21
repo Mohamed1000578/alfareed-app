@@ -140,6 +140,24 @@ tap_contains() {
   return 0
 }
 
+open_format_combo() {
+  # Three ways to open the format list, because a Compose combo can hang its click on any of them.
+  if tap_contains "اختر صيغة الحفظ:" "Choose the save format:"; then
+    dump_ui
+    if grep -q 'FLAC' /tmp/ui.xml; then echo "  COMBO OPENED BY ITS DESCRIPTION"; return 0; fi
+  fi
+  if tap_any "WAV" "FLAC" "MP3" "OGG"; then
+    dump_ui
+    if grep -q 'FLAC' /tmp/ui.xml; then echo "  COMBO OPENED BY ITS VALUE"; return 0; fi
+  fi
+  if tap_any "اختر صيغة الحفظ" "Choose the save format"; then
+    dump_ui
+    if grep -q 'FLAC' /tmp/ui.xml; then echo "  COMBO OPENED BY ITS TITLE"; return 0; fi
+  fi
+  echo "  COMBO DID NOT OPEN ANY OF THE THREE WAYS"
+  return 1
+}
+
 alive() { [ -n "$(adb shell pidof $PKG 2>/dev/null)" ]; }
 
 start_app() {
@@ -204,7 +222,7 @@ echo "== phase E: change the format, press cancel, check nothing was kept"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اختر صيغة الحفظ:" "Choose the save format:"; then
+if open_format_combo; then
   shot E1_format_list
   record E1_format_list
   tap_contains "FLAC" || echo "  NO FLAC ITEM"
@@ -247,7 +265,7 @@ echo "== phase G: change the format, press save, check it was kept"
 start_app || true
 open_settings || true
 scroll_top
-if tap_contains "اختر صيغة الحفظ:" "Choose the save format:"; then
+if open_format_combo; then
   tap_contains "FLAC" || echo "  NO FLAC ITEM"
   shot G0_format_changed
   record G0_format_changed
