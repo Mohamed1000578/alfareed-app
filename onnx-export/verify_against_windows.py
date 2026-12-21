@@ -22,6 +22,10 @@ def main():
     ap.add_argument("--msst-dir", default="")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--audio", default="", help="optional .npy [2, length] float32 reference")
+    ap.add_argument("--mode", choices=["both", "torch", "onnx"], default="both",
+                    help="torch writes the reference array, onnx compares against it; separate "
+                         "processes keep the two runtimes from sharing one memory peak")
+    ap.add_argument("--ref", default="windows_ref.npy")
     a = ap.parse_args()
 
     import torch
@@ -72,8 +76,40 @@ def main():
         noise = (rs.randn(2, a.length) * 0.02).astype(np.float32)
         mix = torch.from_numpy(base + noise)[None]
 
+    if a.mode == "onnx":
+        import onnxruntime as ort
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = 4
+        sess = ort.InferenceSession(a.onnx, so, providers=["CPUExecutionProvider"])
+        y_onnx = sess.run(None, {sess.get_inputs()[0].name: mix.numpy()})[0]
+        y_torch = np.load(a.ref)
+        a1 = y_torch.astype(np.float64).ravel()
+        b1 = y_onnx.astype(np.float64).ravel()
+        d = a1 - b1
+        rms = float(np.sqrt((a1 ** 2).mean()))
+        rmsd = float(np.sqrt((d ** 2).mean()))
+        snr = float(20 * np.log10(rms / max(rmsd, 1e-20)))
+        corr = float(np.corrcoef(a1, b1)[0, 1])
+        print("WINDOWS-VS-ONNX snr=%.3f dB maxdiff=%.3e corr=%.12f"
+              % (snr, float(np.abs(d).max()), corr), flush=True)
+        print("RMS torch=%.6e onnx=%.6e input=%.6e"
+              % (rms, float(np.sqrt((b1 ** 2).mean())),
+                 float(np.sqrt((mix.numpy().astype(np.float64) ** 2).mean()))), flush=True)
+        report = {"snr_db": snr, "maxdiff": float(np.abs(d).max()), "corr": corr,
+                  "length": a.length, "onnx": os.path.basename(a.onnx),
+                  "rms_torch": rms, "rms_onnx": float(np.sqrt((b1 ** 2).mean()))}
+        json.dump(report, open("windows_vs_%s.json" % os.path.basename(a.onnx).replace(".onnx", ""), "w"), indent=1)
+        print("wrote the report", flush=True)
+        if snr < 55.0:
+            print("BELOW THE 55 dB GATE", flush=True)
+        return
+
     with torch.no_grad():
         y_torch = model(mix)
+    if a.mode == "torch":
+        np.save(a.ref, y_torch.numpy() if hasattr(y_torch, "numpy") else np.asarray(y_torch))
+        print("wrote %s %s" % (a.ref, np.load(a.ref).shape), flush=True)
+        return
     if isinstance(y_torch, (list, tuple)):
         y_torch = y_torch[0]
     y_torch = y_torch.numpy()
