@@ -1,0 +1,104 @@
+name: android-settings
+
+# Photographs the settings screen in Arabic and in English, the language-restart dialog, and the
+# save-folder flow, on a bundle pinned to one Hugging Face commit.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_ref:
+        description: Hugging Face commit of alfareed-android-ci (blank = main)
+        required: false
+        default: ""
+      expect_version:
+        description: fragment the bundle's versionName must carry
+        required: false
+        default: alpha26
+
+permissions:
+  contents: write
+
+jobs:
+  settings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Android sources
+        env:
+          BUNDLE_REF: ${{ inputs.bundle_ref }}
+        run: |
+          set -eux
+          ref="${BUNDLE_REF:-main}"
+          echo "bundle_ref=${ref}"
+          ok=no
+          for attempt in 1 2 3; do
+            code=$(curl -sSL -w '%{http_code}' -o src.zip \
+              "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${ref}/alfareed-android-ci.zip" || echo 000)
+            bytes=$(stat -c%s src.zip 2>/dev/null || echo 0)
+            echo "attempt ${attempt}: http=${code} bytes=${bytes}"
+            if [ "${code}" = "200" ] && [ "${bytes}" -gt 1000000 ] && unzip -tq src.zip >/dev/null 2>&1; then ok=yes; break; fi
+            sleep $((attempt * 10))
+          done
+          [ "${ok}" = "yes" ] || { echo "could not fetch the bundle"; exit 1; }
+          echo "bundle_sha256: $(sha256sum src.zip | cut -d' ' -f1)"
+          mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
+
+      - name: Report the bundle version
+        working-directory: project
+        env:
+          EXPECT_VERSION: ${{ inputs.expect_version || 'alpha26' }}
+        run: |
+          grep -rn 'versionName\|versionCode' app/build.gradle* | head -10 || true
+          echo "EXPECT_VERSION=${EXPECT_VERSION}"
+          if grep -q "$EXPECT_VERSION" app/build.gradle*; then
+            echo "BUNDLE_VERSION_OK=$EXPECT_VERSION"
+          else
+            echo "BUNDLE_VERSION_MISMATCH: the bundle does not carry $EXPECT_VERSION"
+            exit 1
+          fi
+
+      - name: Build the debug APK
+        working-directory: project
+        run: ./gradlew --no-daemon -PalfareedX86 assembleDebug
+
+      - name: Probe the settings screen
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 6144
+          working-directory: project
+          script: bash ../ci/settings_probe.sh
+
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p ci-results/settings
+          cp -r project/ci-results/settings/. ci-results/settings/ 2>/dev/null || true
+          cp -r ci-results/settings/. ci-results/settings/ 2>/dev/null || true
+          ls -l ci-results/settings || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results/settings
+          git commit -m "ci: settings probe $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
