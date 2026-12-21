@@ -11,6 +11,10 @@ on:
         description: "samples for the memory probe (blank = the 352,800 segment)"
         required: false
         default: ""
+      probe_curve:
+        description: "1 = also probe the graph depth by depth"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -52,15 +56,20 @@ jobs:
         run: |
           if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph, nothing to measure"; exit 0; fi
           LEN="${{ github.event.inputs.probe_length }}"
+          export PROBE_CURVE="${{ github.event.inputs.probe_curve }}"
           python demucs_export/onnx_full_graph.py memprobe /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx ${LEN:-} | tee /tmp/memprobe.log
           n=$(grep '^PROBELEN' /tmp/memprobe.log | awk '{print $2}')
           mkdir -p ci-results-demucs
           : > ci-results-demucs/memprobe.txt
-          for part in full net encoder synth; do
-            path=$(grep "^PROBEPATH $part " /tmp/memprobe.log | awk '{print $3}')
-            [ -n "$path" ] || continue
+          grep '^PROBEPATH ' /tmp/memprobe.log | while read -r _ part path; do
             python3 /tmp/probe_run.py "$path" "$n" | tee -a ci-results-demucs/memprobe.txt
           done
+          if [ -f /tmp/htdemucs_6s_full.onnx ]; then
+            for combo in "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=1 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=1 PROBE_MEM=0 PROBE_OPT=99" "PROBE_ARENA=0 PROBE_MEM=1 PROBE_OPT=1"; do
+              echo "OPTS $combo" | tee -a ci-results-demucs/memprobe.txt
+              env $combo python3 /tmp/probe_run.py /tmp/htdemucs_6s_full.onnx "$n" | tee -a ci-results-demucs/memprobe.txt
+            done
+          fi
 
       - name: Upload to Hugging Face when it is under 200 MB
         id: upload
