@@ -1,20 +1,20 @@
-# 2026-12-21T07:44:04.254359672Z:
+# 2026-12-21T08:26:09.554122148Z:
 test_suite_meta_data {
-  scheduled_test_case_count: 16
+  scheduled_test_case_count: 18
 }
-test_status: PASSED
+test_status: FAILED
 test_result {
   test_case {
     test_class: "ConvertAndroidTest"
     test_package: "com.alfareed.app"
     test_method: "wavToAiffWritesAReadableHeader"
     start_time {
-      seconds: 1797838904
-      nanos: 478000000
+      seconds: 1797841378
+      nanos: 101000000
     }
     end_time {
-      seconds: 1797838904
-      nanos: 678000000
+      seconds: 1797841378
+      nanos: 337000000
     }
   }
   test_status: PASSED
@@ -61,12 +61,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToM4aIsPlayable"
     start_time {
-      seconds: 1797838904
-      nanos: 695000000
+      seconds: 1797841378
+      nanos: 370000000
     }
     end_time {
-      seconds: 1797838906
-      nanos: 305000000
+      seconds: 1797841378
+      nanos: 898000000
     }
   }
   test_status: PASSED
@@ -113,12 +113,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToMp3IsPlayable"
     start_time {
-      seconds: 1797838906
-      nanos: 309000000
+      seconds: 1797841378
+      nanos: 903000000
     }
     end_time {
-      seconds: 1797838906
-      nanos: 761000000
+      seconds: 1797841379
+      nanos: 305000000
     }
   }
   test_status: PASSED
@@ -165,12 +165,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToFlacWritesAReadableHeader"
     start_time {
-      seconds: 1797838906
-      nanos: 765000000
+      seconds: 1797841379
+      nanos: 307000000
     }
     end_time {
-      seconds: 1797838906
-      nanos: 869000000
+      seconds: 1797841379
+      nanos: 510000000
     }
   }
   test_status: PASSED
@@ -217,12 +217,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToWavKeepsTheAudio"
     start_time {
-      seconds: 1797838906
-      nanos: 873000000
+      seconds: 1797841379
+      nanos: 517000000
     }
     end_time {
-      seconds: 1797838907
-      nanos: 24000000
+      seconds: 1797841379
+      nanos: 643000000
     }
   }
   test_status: PASSED
@@ -269,12 +269,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "modelDecryptsAndTheSessionRuns"
     start_time {
-      seconds: 1797838907
-      nanos: 27000000
+      seconds: 1797841379
+      nanos: 647000000
     }
     end_time {
-      seconds: 1797838907
-      nanos: 256000000
+      seconds: 1797841380
+      nanos: 276000000
     }
   }
   test_status: PASSED
@@ -321,12 +321,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "denoiseWritesSaneAudio"
     start_time {
-      seconds: 1797838907
-      nanos: 258000000
+      seconds: 1797841380
+      nanos: 278000000
     }
     end_time {
-      seconds: 1797838908
-      nanos: 12000000
+      seconds: 1797841381
+      nanos: 541000000
     }
   }
   test_status: PASSED
@@ -369,16 +369,125 @@ test_result {
 }
 test_result {
   test_case {
+    test_class: "LogAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "theLogCopyReachesTheClipboard"
+    start_time {
+      seconds: 1797841381
+      nanos: 545000000
+    }
+    end_time {
+      seconds: 1797841381
+      nanos: 546000000
+    }
+  }
+  test_status: FAILED
+  error {
+    error_message: "java.lang.AssertionError: the clipboard must hold the log\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat com.alfareed.app.LogAndroidTest.theLogCopyReachesTheClipboard(LogAndroidTest.kt:68)\n"
+    error_type: "java.lang.AssertionError"
+    stack_trace: "java.lang.AssertionError: the clipboard must hold the log\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat com.alfareed.app.LogAndroidTest.theLogCopyReachesTheClipboard(LogAndroidTest.kt:68)\n"
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.LogAndroidTest-theLogCopyReachesTheClipboard.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LogAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "theLogIsWrittenInTheReferenceFormat"
+    start_time {
+      seconds: 1797841381
+      nanos: 551000000
+    }
+    end_time {
+      seconds: 1797841381
+      nanos: 552000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.LogAndroidTest-theLogIsWrittenInTheReferenceFormat.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
     test_class: "MossAndroidTest"
     test_package: "com.alfareed.app"
     test_method: "theFrequencyToolMatchesTheProgramsStem"
     start_time {
-      seconds: 1797838908
-      nanos: 14000000
+      seconds: 1797841381
+      nanos: 554000000
     }
     end_time {
-      seconds: 1797838927
-      nanos: 548000000
+      seconds: 1797841409
+      nanos: 677000000
     }
   }
   test_status: PASSED
@@ -425,12 +534,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theDeviceResamplesWithLibsamplerate"
     start_time {
-      seconds: 1797838927
-      nanos: 551000000
+      seconds: 1797841409
+      nanos: 679000000
     }
     end_time {
-      seconds: 1797838927
-      nanos: 551000000
+      seconds: 1797841409
+      nanos: 679000000
     }
   }
   test_status: PASSED
@@ -477,12 +586,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "chunkedMatchesOneShot"
     start_time {
-      seconds: 1797838927
-      nanos: 553000000
+      seconds: 1797841409
+      nanos: 681000000
     }
     end_time {
-      seconds: 1797838927
-      nanos: 578000000
+      seconds: 1797841409
+      nanos: 732000000
     }
   }
   test_status: PASSED
@@ -529,12 +638,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theSixStemsAddBackUpToTheMixture"
     start_time {
-      seconds: 1797838927
-      nanos: 580000000
+      seconds: 1797841409
+      nanos: 733000000
     }
     end_time {
-      seconds: 1797838936
-      nanos: 413000000
+      seconds: 1797841422
+      nanos: 158000000
     }
   }
   test_status: PASSED
@@ -581,12 +690,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theMemoryStaysFlatOverFourSegments"
     start_time {
-      seconds: 1797838936
-      nanos: 415000000
+      seconds: 1797841422
+      nanos: 160000000
     }
     end_time {
-      seconds: 1797838983
-      nanos: 934000000
+      seconds: 1797841490
+      nanos: 53000000
     }
   }
   test_status: PASSED
@@ -633,12 +742,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theTenSecondClipReconstructsAndKeepsStems"
     start_time {
-      seconds: 1797838983
-      nanos: 936000000
+      seconds: 1797841490
+      nanos: 54000000
     }
     end_time {
-      seconds: 1797839001
-      nanos: 503000000
+      seconds: 1797841514
+      nanos: 495000000
     }
   }
   test_status: PASSED
@@ -685,12 +794,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theStemsMatchTheTorchReference"
     start_time {
-      seconds: 1797839001
-      nanos: 505000000
+      seconds: 1797841514
+      nanos: 497000000
     }
     end_time {
-      seconds: 1797839018
-      nanos: 191000000
+      seconds: 1797841538
+      nanos: 98000000
     }
   }
   test_status: PASSED
@@ -737,12 +846,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "breathToolWritesTwoSaneStems"
     start_time {
-      seconds: 1797839018
-      nanos: 193000000
+      seconds: 1797841538
+      nanos: 102000000
     }
     end_time {
-      seconds: 1797839022
-      nanos: 507000000
+      seconds: 1797841543
+      nanos: 219000000
     }
   }
   test_status: PASSED
@@ -789,12 +898,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theEchoToolMatchesTheWindowsStem"
     start_time {
-      seconds: 1797839022
-      nanos: 508000000
+      seconds: 1797841543
+      nanos: 221000000
     }
     end_time {
-      seconds: 1797839043
-      nanos: 54000000
+      seconds: 1797841568
+      nanos: 549000000
     }
   }
   test_status: PASSED
