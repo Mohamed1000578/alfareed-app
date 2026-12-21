@@ -12,6 +12,7 @@ Usage:
   python onnx_full_graph.py export   /tmp/htdemucs_6s.th /tmp/out.onnx
 """
 import hashlib
+import subprocess
 import json
 import math
 import os
@@ -128,10 +129,11 @@ def stft_real(x, hop=HOP, n_fft=NFFT, win=WIN):
 class Full(torch.nn.Module):
     """HTDemucs.forward with real tensors throughout: waveform in, waveforms out."""
 
-    def __init__(self, m, length):
+    def __init__(self, m, length, stop=None):
         super().__init__()
         self.m = m
         self.length = length
+        self.stop = stop
 
     def forward(self, mix):
         m = self.m
@@ -176,6 +178,9 @@ class Full(torch.nn.Module):
                 x = x + m.freq_emb_scale * emb
             saved.append(x)
 
+        if self.stop == "encoder":
+            return x
+
         if m.crosstransformer:
             if m.bottom_channels:
                 bb, cc, ff, tt = x.shape
@@ -208,6 +213,8 @@ class Full(torch.nn.Module):
         s = len(m.sources)
         x = x.view(b, s, -1, nfq, nt)
         x = x * std[:, None] + mean[:, None]
+        if self.stop == "net":
+            return x
 
         zs = x.view(b, s, c, 2, nfq, nt).permute(0, 1, 2, 4, 5, 3)
         zs = F.pad(zs, (0, 0, 0, 0, 0, 1))
@@ -371,10 +378,57 @@ def export(ckpt, out):
     print("wrote ci-results-demucs/full_export.txt", flush=True)
 
 
+PROBE_RUNNER = r"""
+import json, resource, sys
+import numpy as np, onnxruntime as ort
+path, n = sys.argv[1], int(sys.argv[2])
+def peak_kb():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+base = peak_kb()
+so = ort.SessionOptions()
+so.intra_op_num_threads = 2
+so.enable_cpu_mem_arena = False
+sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+after_session = peak_kb()
+inp = {sess.get_inputs()[0].name: np.zeros((1, 2, n), dtype=np.float32)}
+sess.run(None, inp)
+after_run = peak_kb()
+print(json.dumps({"path": path, "base_kb": base, "after_session_kb": after_session,
+                  "after_run_kb": after_run}))
+"""
+
+
+def memprobe(ckpt, full_path, length=None):
+    """Export the parts of the graph so each can be measured in its own process.
+
+    ru_maxrss is a high-water mark that a fork inherits, so the measuring has to be
+    started from a small process: the workflow runs /tmp/probe_run.py once per part
+    from bash rather than from this one.
+    """
+    m = load(ckpt)
+    sr = int(m.samplerate)
+    n = length or int(round(SEGMENT_SECONDS * sr))
+    mix = F.pad(reference_clip(sr, 1.5), (0, n - int(round(1.5 * sr))))
+    paths = {"full": full_path}
+    for stop, path in (("net", "/tmp/probe_net.onnx"), ("encoder", "/tmp/probe_enc.onnx")):
+        mod = Full(m, n, stop=stop).eval()
+        torch.onnx.export(mod, (mix,), path, input_names=["mix"], output_names=["out"],
+                          opset_version=17, do_constant_folding=True, dynamo=False)
+        print("PROBEEXPORT %s bytes=%d" % (stop, os.path.getsize(path)), flush=True)
+        paths[stop] = path
+    open("/tmp/probe_run.py", "w").write(PROBE_RUNNER)
+    print("PROBELEN %d" % n, flush=True)
+    for name, path in paths.items():
+        print("PROBEPATH %s %s" % (name, path), flush=True)
+    return paths
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "selftest"
     ck = sys.argv[2] if len(sys.argv) > 2 else "/tmp/htdemucs_6s.th"
     if mode == "selftest":
         selftest(ck)
+    elif mode == "memprobe":
+        memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")
     else:
         export(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx")

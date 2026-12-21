@@ -42,6 +42,20 @@ jobs:
           python demucs_export/onnx_full_graph.py selftest /tmp/htdemucs_6s.th
           python demucs_export/onnx_full_graph.py export /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx
 
+      - name: Measure the peak memory of one call, per part of the graph
+        if: success()
+        run: |
+          if [ ! -f /tmp/htdemucs_6s_full.onnx ]; then echo "no graph, nothing to measure"; exit 0; fi
+          python demucs_export/onnx_full_graph.py memprobe /tmp/htdemucs_6s.th /tmp/htdemucs_6s_full.onnx | tee /tmp/memprobe.log
+          n=$(grep '^PROBELEN' /tmp/memprobe.log | awk '{print $2}')
+          mkdir -p ci-results-demucs
+          : > ci-results-demucs/memprobe.txt
+          for part in full net encoder; do
+            path=$(grep "^PROBEPATH $part " /tmp/memprobe.log | awk '{print $3}')
+            [ -n "$path" ] || continue
+            python3 /tmp/probe_run.py "$path" "$n" | tee -a ci-results-demucs/memprobe.txt
+          done
+
       - name: Upload to Hugging Face when it is under 200 MB
         id: upload
         if: success()
