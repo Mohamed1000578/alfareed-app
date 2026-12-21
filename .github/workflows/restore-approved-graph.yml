@@ -1,0 +1,52 @@
+name: restore-approved-tracks-graph
+
+# Puts the approved htdemucs_6s graph back on Hugging Face main.
+#
+# The graph the app ships is a7.alfm inside the CI bundle; the ONNX it wraps is
+# 110,637,443 bytes with sha256 95dde167b9045ca52a8ffe0a9383bca05a645285ca560e61bf33c8dac0c0da6d.
+# Re-exports overwrote demucs/htdemucs_6s_full.onnx on main, so this rebuilds the exact
+# bytes from the bundle the device tests already ran on and uploads them again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_sha:
+        description: "Hugging Face commit of alfareed-android-ci holding the approved a7.alfm"
+        required: true
+        default: "1878528868cd6b7b6d9971c6951c26862adb1fad"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install --quiet cryptography huggingface_hub
+
+      - name: Rebuild the approved graph from the bundle asset
+        run: |
+          curl -sSL -o /tmp/bundle.zip "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${{ github.event.inputs.bundle_sha }}/alfareed-android-ci.zip"
+          ls -l /tmp/bundle.zip
+          unzip -o -j /tmp/bundle.zip 'app/src/main/assets/a7.alfm' -d /tmp/asset
+          python tools/restore_asset.py --input /tmp/asset/a7.alfm --output /tmp/htdemucs_6s_full.onnx --sha256 95dde167b9045ca52a8ffe0a9383bca05a645285ca560e61bf33c8dac0c0da6d
+          sha256sum /tmp/htdemucs_6s_full.onnx
+
+      - name: Upload it back to main
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: demucs
+          HF_FILES: /tmp/htdemucs_6s_full.onnx
+        run: python tools/hf_upload_files.py
