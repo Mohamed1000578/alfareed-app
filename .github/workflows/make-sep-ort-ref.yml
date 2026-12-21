@@ -1,0 +1,89 @@
+name: make-sep-ort-ref
+
+# Desktop onnxruntime reference for the graph the device actually runs (5 s int8), on the
+# same mixture, with the app's chunking (220,500 / overlap 44,077, plain average).
+# The fp32 5 s graph runs the same audio as a control, so an amplitude difference can be
+# attributed to the int8 quantization or ruled out.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  ortref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install onnxruntime==1.19.2 onnx==1.16.2 numpy huggingface_hub
+
+      - name: Fetch the mixture and the graphs
+        run: |
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          sha256sum mix.wav
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+          for f in model_5s_int8.onnx model_5s.onnx; do
+            curl -sSL -o "$f" "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/$f"
+            ls -l "$f"
+            sha256sum "$f"
+          done
+          python - <<'EOF'
+          import onnx, sys
+          for p in ["model_5s_int8.onnx", "model_5s.onnx"]:
+              try:
+                  m = onnx.load(p, load_external_data=False)
+                  print(p, "ir", m.ir_version, "opsets", [(o.domain, o.version) for o in m.opset_import], "nodes", len(m.graph.node))
+              except Exception as e:
+                  print(p, "load-note", type(e).__name__, e)
+          EOF
+
+      - name: int8 5 s through onnxruntime (the device graph)
+        run: |
+          mkdir -p sep_ref
+          python onnx-export/sep_ort_ref.py --tag INT8 \
+            --onnx model_5s_int8.onnx --input mix.wav --output sep_ref/sep_ref_5s_ort.wav \
+            --chunk 220500 --overlap 44077
+
+      - name: fp32 5 s through onnxruntime (control)
+        run: |
+          python onnx-export/sep_ort_ref.py --tag FP32 \
+            --onnx model_5s.onnx --input mix.wav --output sep_ref_5s_ort_fp32.wav \
+            --chunk 220500 --overlap 44077
+
+      - name: Upload the references
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: sep_ref/
+          HF_FILES: sep_ref/sep_ref_5s_ort.wav sep_ref_5s_ort_fp32.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-ort5
+          { sha256sum sep_ref/sep_ref_5s_ort.wav sep_ref_5s_ort_fp32.wav 2>/dev/null || true; } > ci-results-ort5/ort5.txt
+          ls -l sep_ref/*.wav sep_ref_5s_ort_fp32.wav >> ci-results-ort5/ort5.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-ort5
+          git commit -m "ci: desktop ort 5s reference $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
