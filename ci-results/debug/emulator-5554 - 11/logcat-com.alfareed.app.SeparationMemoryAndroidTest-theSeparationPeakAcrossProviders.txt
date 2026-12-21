@@ -1,109 +1,104 @@
-12-21 20:53:44.935  5831  5856 I TestRunner: started: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
-12-21 20:53:45.583   285   285 I Zygote  : Process 5196 exited due to signal 9 (Killed)
-12-21 20:53:45.623   500   541 I libprocessgroup: Successfully killed process cgroup uid 10136 pid 5196 in 45ms
-12-21 20:53:45.655  5831  5856 I SeparationMemoryTest: SEPMEM abis=x86_64,x86,arm64-v8a,armeabi-v7a,armeabi available_mb=4647 ort=1.18.0 providers=CPU,NNAPI,XNNPACK
-12-21 20:53:45.723  5831  5862 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
-12-21 20:53:45.734  5831  5862 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
-12-21 20:53:45.740   431   957 D MediaBufferGroup: creating MemoryDealer
-12-21 20:53:45.745  5831  6353 D CCodec  : allocate(c2.android.raw.decoder)
-12-21 20:53:45.750   443  1011 V C2Store : in init
-12-21 20:53:45.751   443  1011 V C2Store : loading dll
-12-21 20:53:45.766  5831  6353 I CCodec  : Created component [c2.android.raw.decoder]
-12-21 20:53:45.767  5831  6353 D CCodecConfig: read media type: audio/raw
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-21 20:53:45.767  5831  6353 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-21 20:53:45.771  5831  6353 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-21 20:53:45.771  5831  6353 D CCodecConfig: c2 config diff is Dict {
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-21 20:53:45.771  5831  6353 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-21 20:53:45.771  5831  6353 D CCodecConfig: }
-12-21 20:53:45.772  5831  6353 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-21 20:53:45.772  5831  6353 D CCodecConfig: no c2 equivalents for channel-mask
-12-21 20:53:45.772  5831  6353 D CCodecConfig: no c2 equivalents for track-id
-12-21 20:53:45.772  5831  6353 D CCodecConfig: no c2 equivalents for durationUs
-12-21 20:53:45.772  5831  6353 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-21 20:53:45.772  5831  6353 D CCodecConfig: no c2 equivalents for flags
-12-21 20:53:45.773  5831  6353 W Codec2Client: query -- param skipped: index = 1107298332.
-12-21 20:53:45.773  5831  6353 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t channel-count = 2
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t max-input-size = 65536
-12-21 20:53:45.773  5831  6353 D CCodec  :   string mime = "audio/raw"
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t pcm-encoding = 2
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t sample-rate = 44100
-12-21 20:53:45.773  5831  6353 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t channel-count = 2
-12-21 20:53:45.773  5831  6353 D CCodec  :   string mime = "audio/raw"
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t pcm-encoding = 2
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t sample-rate = 44100
-12-21 20:53:45.773  5831  6353 D CCodec  :   int32_t channel-mask = 0
-12-21 20:53:45.773  5831  6353 D CCodec  : }
-12-21 20:53:45.773  5831  6353 W Codec2Client: query -- param skipped: index = 1342179345.
-12-21 20:53:45.773  5831  6353 W Codec2Client: query -- param skipped: index = 2415921170.
-12-21 20:53:45.773  5831  6353 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.773  5831  6353 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.773  5831  6353 D CCodecBufferChannel: [c2.android.raw.decoder#794] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
-12-21 20:53:45.774   443  5877 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.774   443  5877 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.774  5831  5872 D BufferPoolAccessor2.0: bufferpool2 0x76221e161a08 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-21 20:53:45.774  5831  5872 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x76221e161a08 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
-12-21 20:53:45.774  5831  6353 I CCodecBufferChannel: [c2.android.raw.decoder#794] Created output block pool with allocatorID 16 => poolID 38 - OK
-12-21 20:53:45.774  5831  6353 D CCodecBufferChannel: [c2.android.raw.decoder#794] Configured output block pool ids 38 => OK
-12-21 20:53:45.792   443  6354 D SimpleC2Component: Using output block pool with poolID 38 => got 38 - 0
-12-21 20:53:45.799  5831  6353 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.799   443  5877 E FMQ     : grantorIdx must be less than 3
-12-21 20:53:45.901  5831  6353 D CCodecBufferChannel: [c2.android.raw.decoder#794] MediaCodec discarded an unknown buffer
-12-21 20:53:45.901  5831  6353 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-21 20:53:45.901  5831  6353 D CCodecBufferChannel: [c2.android.raw.decoder#794] MediaCodec discarded an unknown buffer
-12-21 20:53:45.903  5831  6353 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-21 20:53:45.904   443  5877 V C2Store : in ~ComponentModule
-12-21 20:53:45.904   443  5877 V C2Store : unloading dll
-12-21 20:53:45.904   443  1011 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ec82444b2b8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-21 20:53:45.906  5831  5862 I SEPIN   : decoded frames=176400 rms=0.19606701214562414 src_rate=44100 src_channels=2 samples=352800
-12-21 20:53:46.932  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 6520(331KB) AllocSpace objects, 48(22MB) LOS objects, 49% free, 5971KB/11MB, paused 9us total 7.351ms
-12-21 20:53:46.932  5831  5845 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 5.114ms
-12-21 20:53:48.999  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4708(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 5934KB/11MB, paused 9us total 5.045ms
-12-21 20:53:49.161  5831  5862 I SEPREF  : plan frames=176400 chunk=176400 overlap=8820 chunks=1 padded=false
-12-21 20:53:50.774  5831  5871 D BufferPoolAccessor2.0: bufferpool2 0x76221e0d0f38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-21 20:53:50.774  5831  5871 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-21 20:53:50.775   443   874 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-21 20:53:51.128  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 355(112KB) AllocSpace objects, 8(160KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.299ms
-12-21 20:53:51.774  5831  5871 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-21 20:53:53.274  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4653(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.551ms
-12-21 20:53:53.351  1384  6374 I Vision  : Requesting optional module download of ocr.
-12-21 20:53:53.351  1384  6374 I Vision  : Checking for download completion for 211892 -- ocr
-12-21 20:53:55.400  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 49us total 4.980ms
-12-21 20:53:57.532  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 13us total 4.708ms
-12-21 20:53:58.372   285   285 I Zygote  : Process 5631 exited due to signal 9 (Killed)
-12-21 20:53:58.419   500   541 I libprocessgroup: Successfully killed process cgroup uid 10138 pid 5631 in 50ms
-12-21 20:53:59.690  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.908ms
-12-21 20:54:00.011   705   705 D KeyguardClockSwitch: Updating clock: 854
-12-21 20:54:01.845  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4712(288KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.880ms
-12-21 20:54:03.373  1384  6392 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:03.373  1384  6392 I Vision  : Checking for download completion for 221914 -- ocr
-12-21 20:54:03.411   500  1141 D WifiNl80211Manager: Scan result ready event
-12-21 20:54:03.411   500  1141 D WifiNative: Scan result ready event
-12-21 20:54:04.007  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 11us total 5.496ms
-12-21 20:54:04.399  5831  6352 I om.alfareed.ap: Starting a blocking GC NativeAlloc
-12-21 20:54:06.136  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 363(112KB) AllocSpace objects, 8(160KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.898ms
-12-21 20:54:08.265  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4653(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.938ms
-12-21 20:54:10.430  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4688(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.563ms
-12-21 20:54:12.598  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4654(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 5.215ms
-12-21 20:54:13.400  1384  6414 I Vision  : Requesting optional module download of ocr.
-12-21 20:54:13.400  1384  6414 I Vision  : Checking for download completion for 231941 -- ocr
-12-21 20:54:14.708  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 4680(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.935ms
-12-21 20:54:16.806  5831  5849 I om.alfareed.ap: Explicit concurrent copying GC freed 202(66KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 13MB/27MB, paused 44us total 4.861ms
-12-21 20:54:18.407  5831  5862 I SEPRUN  : frames=176400 given=176400 in_rms=0.19606701214562414 in_peak=0.369964599609375 out_rms=1.3612256372195642E-6
-12-21 20:54:18.411  5831  5862 I SEPMEM  : chunk=0/0 native_mb=314 total_mb=27 used_mb=18 max_mb=576
-12-21 20:54:18.522  5831  5856 I SeparationMemoryTest: SEPMEM config=cpu_default provider=cpu threads=2 outcome=ok peak_mb=2698 ms=32802
-12-21 20:54:18.522  5831  5856 I TestRunner: finished: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
+12-21 21:36:00.265  5594  5710 I TestRunner: started: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
+12-21 21:36:00.760  5594  6741 I om.alfareed.ap: Explicit concurrent copying GC freed 4883(270KB) AllocSpace objects, 26(29MB) LOS objects, 49% free, 3518KB/7037KB, paused 8us total 6.486ms
+12-21 21:36:00.972  5594  5710 I SeparationMemoryTest: SEPMEM abis=x86_64,x86,arm64-v8a,armeabi-v7a,armeabi available_mb=4645 ort=1.18.0 providers=CPU,NNAPI,XNNPACK
+12-21 21:36:01.019  5594  5716 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
+12-21 21:36:01.028  5594  5716 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
+12-21 21:36:01.033   430  5801 D MediaBufferGroup: creating MemoryDealer
+12-21 21:36:01.037  5594  6833 D CCodec  : allocate(c2.android.raw.decoder)
+12-21 21:36:01.040   446   486 V C2Store : in init
+12-21 21:36:01.040   446   486 V C2Store : loading dll
+12-21 21:36:01.049  5594  6833 I CCodec  : Created component [c2.android.raw.decoder]
+12-21 21:36:01.049  5594  6833 D CCodecConfig: read media type: audio/raw
+12-21 21:36:01.050  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-21 21:36:01.051  5594  6833 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-21 21:36:01.054  5594  6833 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-21 21:36:01.054  5594  6833 D CCodecConfig: c2 config diff is Dict {
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-21 21:36:01.054  5594  6833 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-21 21:36:01.054  5594  6833 D CCodecConfig: }
+12-21 21:36:01.055  5594  6833 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-21 21:36:01.055  5594  6833 D CCodecConfig: no c2 equivalents for channel-mask
+12-21 21:36:01.055  5594  6833 D CCodecConfig: no c2 equivalents for track-id
+12-21 21:36:01.055  5594  6833 D CCodecConfig: no c2 equivalents for durationUs
+12-21 21:36:01.055  5594  6833 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-21 21:36:01.055  5594  6833 D CCodecConfig: no c2 equivalents for flags
+12-21 21:36:01.056  5594  6833 W Codec2Client: query -- param skipped: index = 1107298332.
+12-21 21:36:01.056  5594  6833 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t channel-count = 2
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t max-input-size = 65536
+12-21 21:36:01.056  5594  6833 D CCodec  :   string mime = "audio/raw"
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t pcm-encoding = 2
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t sample-rate = 44100
+12-21 21:36:01.056  5594  6833 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t channel-count = 2
+12-21 21:36:01.056  5594  6833 D CCodec  :   string mime = "audio/raw"
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t pcm-encoding = 2
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t sample-rate = 44100
+12-21 21:36:01.056  5594  6833 D CCodec  :   int32_t channel-mask = 0
+12-21 21:36:01.056  5594  6833 D CCodec  : }
+12-21 21:36:01.056  5594  6833 W Codec2Client: query -- param skipped: index = 1342179345.
+12-21 21:36:01.056  5594  6833 W Codec2Client: query -- param skipped: index = 2415921170.
+12-21 21:36:01.056  5594  6833 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.056  5594  6833 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.056  5594  6833 D CCodecBufferChannel: [c2.android.raw.decoder#768] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
+12-21 21:36:01.057   446  1212 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.057   446  1212 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.057  5594  5725 D BufferPoolAccessor2.0: bufferpool2 0x7eca8e104028 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-21 21:36:01.057  5594  5725 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7eca8e104028 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
+12-21 21:36:01.057  5594  5725 D BufferPoolAccessor2.0: bufferpool2 0x7eca8e10e6a8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-21 21:36:01.057  5594  5725 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7eca8e10e6a8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
+12-21 21:36:01.057  5594  6833 I CCodecBufferChannel: [c2.android.raw.decoder#768] Created output block pool with allocatorID 16 => poolID 38 - OK
+12-21 21:36:01.057  5594  6833 D CCodecBufferChannel: [c2.android.raw.decoder#768] Configured output block pool ids 38 => OK
+12-21 21:36:01.071   446  6834 D SimpleC2Component: Using output block pool with poolID 38 => got 38 - 0
+12-21 21:36:01.076  5594  6833 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.076   446  1212 E FMQ     : grantorIdx must be less than 3
+12-21 21:36:01.174  5594  6833 D CCodecBufferChannel: [c2.android.raw.decoder#768] MediaCodec discarded an unknown buffer
+12-21 21:36:01.174  5594  6833 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-21 21:36:01.174  5594  6833 D CCodecBufferChannel: [c2.android.raw.decoder#768] MediaCodec discarded an unknown buffer
+12-21 21:36:01.177  5594  6833 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-21 21:36:01.177   446  1212 V C2Store : in ~ComponentModule
+12-21 21:36:01.177   446  1212 V C2Store : unloading dll
+12-21 21:36:01.178   446  1113 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77c2c52b45f8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-21 21:36:01.179  5594  5716 I SEPIN   : decoded frames=176400 rms=0.19606701214562414 src_rate=44100 src_channels=2 samples=352800
+12-21 21:36:02.826  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 271(82KB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 5960KB/11MB, paused 41us total 4.610ms
+12-21 21:36:04.288  5594  5716 I SEPREF  : plan frames=176400 chunk=176400 overlap=8820 chunks=1 padded=false
+12-21 21:36:04.722  1393  6842 I Vision  : Requesting optional module download of ocr.
+12-21 21:36:04.722  1393  6842 I Vision  : Checking for download completion for 204235 -- ocr
+12-21 21:36:04.900  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 159(80KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.302ms
+12-21 21:36:06.057  5594  5724 D BufferPoolAccessor2.0: bufferpool2 0x7eca8e1140d8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-21 21:36:06.057  5594  5724 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 1
+12-21 21:36:06.057   446   902 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-21 21:36:07.055  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4609(270KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.457ms
+12-21 21:36:09.202  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.602ms
+12-21 21:36:11.370  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.530ms
+12-21 21:36:13.521  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.617ms
+12-21 21:36:14.733   286   286 I Zygote  : Process 5201 exited due to signal 9 (Killed)
+12-21 21:36:14.738  1393  6864 I Vision  : Requesting optional module download of ocr.
+12-21 21:36:14.739  1393  6864 I Vision  : Checking for download completion for 214252 -- ocr
+12-21 21:36:14.774   500   541 I libprocessgroup: Successfully killed process cgroup uid 10133 pid 5201 in 49ms
+12-21 21:36:15.688  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4686(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.792ms
+12-21 21:36:17.841  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.694ms
+12-21 21:36:19.984  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 207(66KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.215ms
+12-21 21:36:22.120  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4601(269KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.651ms
+12-21 21:36:24.266  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 9us total 4.535ms
+12-21 21:36:24.765  1393  6886 I Vision  : Requesting optional module download of ocr.
+12-21 21:36:24.765  1393  6886 I Vision  : Checking for download completion for 224278 -- ocr
+12-21 21:36:26.407  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4676(271KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.453ms
+12-21 21:36:28.568  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4684(272KB) AllocSpace objects, 12(240KB) LOS objects, 49% free, 13MB/27MB, paused 8us total 4.763ms
+12-21 21:36:30.701  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4650(256KB) AllocSpace objects, 11(220KB) LOS objects, 49% free, 13MB/27MB, paused 10us total 4.596ms
+12-21 21:36:32.673  5594  5716 I SEPRUN  : frames=176400 given=176400 in_rms=0.19606701214562414 in_peak=0.369964599609375 out_rms=1.3612256372195642E-6
+12-21 21:36:32.676  5594  5716 I SEPMEM  : chunk=0/0 native_mb=314 total_mb=27 used_mb=18 max_mb=576
+12-21 21:36:32.769  5594  5612 I om.alfareed.ap: Explicit concurrent copying GC freed 4861(287KB) AllocSpace objects, 24(13MB) LOS objects, 49% free, 11MB/22MB, paused 8us total 5.387ms
+12-21 21:36:32.785  5594  5710 I SeparationMemoryTest: SEPMEM config=cpu_default provider=cpu threads=2 outcome=ok peak_mb=2699 ms=31769
+12-21 21:36:32.785  5594  5710 I TestRunner: finished: theSeparationPeakAcrossProviders(com.alfareed.app.SeparationMemoryAndroidTest)
