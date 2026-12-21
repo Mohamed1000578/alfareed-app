@@ -93,18 +93,33 @@ jobs:
           python onnx-export/fuse_attention.py --input model_20s_mm.onnx --output model_20s_fused.onnx \
             --num-heads 8 --hidden-size 256 --no-run
 
+      - name: Fetch the real mixture
+        if: always()
+        run: curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+
       - name: Compare against the model Windows runs
         if: always()
         run: |
-          for g in model_20s_fused.onnx; do
+          for g in model_20s.onnx model_20s_mm.onnx model_20s_fused.onnx; do
             if [ -f "$g" ]; then
               echo "===== $g ====="
               python onnx-export/verify_against_windows.py \
                 --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
-                --onnx "$g" --length ${{ github.event.inputs.length_samples }} || true
+                --onnx "$g" --length ${{ github.event.inputs.length_samples }} --audio mix.wav || true
               mv windows_vs_onnx.json "windows_vs_${g%.onnx}.json" 2>/dev/null || true
             fi
           done
+
+      - name: Upload the raw 20 s graph
+        if: always()
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: ""
+          HF_FILES: model_20s.onnx
+        run: |
+          if [ ! -f model_20s.onnx ]; then echo "no graph"; exit 0; fi
+          python tools/hf_upload_files.py
 
       - name: Commit the report
         if: always()
