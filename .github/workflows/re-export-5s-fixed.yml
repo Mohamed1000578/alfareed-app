@@ -1,0 +1,89 @@
+name: re-export-5s-fixed
+
+# The ONNX forward unpacked the inverse-STFT input as (channel, bin) while the axis is laid out
+# as bin*channels + channel, so each output channel got a mixture of both channels' bins. This
+# re-exports the 5 s graph with that fixed and puts the model's own forward next to it on the
+# same mixture, chunk for chunk.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  fixed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r onnx-export/requirements.txt
+          pip install onnxruntime==1.19.2 onnx==1.16.2 huggingface_hub numpy
+          sudo apt-get install -y -qq p7zip-full >/dev/null
+
+      - name: Fetch the installer, extract the checkpoint, fetch the mixture
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o alfareed.exe \
+            "https://huggingface.co/alklaf-audio/alfareed-installer/resolve/main/alfareed-1.1-fix7.exe"
+          7z e -y -o. alfareed.exe "models/vocal_extraction/bs_roformer_leap_voc.ckpt" || true
+          if [ ! -f bs_roformer_leap_voc.ckpt ]; then 7z l alfareed.exe | head -20; exit 1; fi
+          cp onnx-export/conf/bs_leap_voc_conf.yaml .
+          test "$(sha256sum bs_roformer_leap_voc.ckpt | cut -d' ' -f1)" = \
+            "8c0e4bfff6be150a12582a7c236379aa42102b7f43831900df5b2addf924da7c"
+          curl -sSL -o mix.wav "https://huggingface.co/alklaf-audio/alfareed-separation-onnx/resolve/main/sep_ref/mix.wav"
+          test "$(sha256sum mix.wav | cut -d' ' -f1)" = \
+            "96c0f5a98257e672eb78cb87712c83b6e066cd0620fe9b4c8274c4c0f27d7ab9"
+
+      - name: Export the 5 s graph with the fixed inverse STFT
+        run: |
+          python onnx-export/export_onnx.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --out model_5s_fix.onnx --length-samples 220500 --no-constant-folding --no-verify
+          ls -l model_5s_fix.onnx
+          sha256sum model_5s_fix.onnx
+
+      - name: The model's own forward, same mixture, same 5 s chunking
+        run: |
+          mkdir -p sep_ref
+          python onnx-export/make_windows_reference.py --ckpt bs_roformer_leap_voc.ckpt --config bs_leap_voc_conf.yaml \
+            --input mix.wav --output sep_ref/torch_5s_chunks.wav --chunk 220500 --overlap 44077
+
+      - name: The fixed graph through onnxruntime
+        run: |
+          python onnx-export/sep_ort_ref.py --tag FIXED_5S --onnx model_5s_fix.onnx --input mix.wav \
+            --output sep_ref/fixed_5s_ort.wav --chunk 220500 --overlap 44077
+
+      - name: Upload the fixed graph and the torch reference
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: alklaf-audio/alfareed-separation-onnx
+          HF_PREFIX: ""
+          HF_FILES: model_5s_fix.onnx,sep_ref/torch_5s_chunks.wav,sep_ref/fixed_5s_ort.wav
+        run: python tools/hf_upload_files.py
+
+      - name: Record the numbers
+        if: always()
+        run: |
+          mkdir -p ci-results-fix5
+          sha256sum model_5s_fix.onnx sep_ref/torch_5s_chunks.wav sep_ref/fixed_5s_ort.wav > ci-results-fix5/fix5.txt 2>/dev/null || true
+          ls -l model_5s_fix.onnx sep_ref/*.wav >> ci-results-fix5/fix5.txt 2>/dev/null || true
+          git config user.name "alfareed-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A ci-results-fix5
+          git commit -m "ci: 5 s re-export with the fixed inverse STFT $GITHUB_RUN_ID" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main || true
+            git merge -X ours --no-edit origin/main || { git merge --abort || true; git reset --hard origin/main || true; }
+          done || true
