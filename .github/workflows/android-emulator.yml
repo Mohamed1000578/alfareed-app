@@ -49,8 +49,27 @@ jobs:
           ref="${BUNDLE_REF:-main}"
           # Pin by commit, never by branch: a run that fetches `main` can silently test an older
           # tree than the one the caller believes it is testing.
-          curl -sSL -D /tmp/hf-headers.txt -o src.zip \
-            "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${ref}/alfareed-android-ci.zip"
+          # Three attempts, and a download that is not a zip is retried too: a 404 body is
+          # small enough to look like a successful download and only fails later at unzip.
+          ok=no
+          for attempt in 1 2 3; do
+            code=$(curl -sSL -w '%{http_code}' -D /tmp/hf-headers.txt -o src.zip \
+              "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${ref}/alfareed-android-ci.zip" || echo 000)
+            bytes=$(stat -c%s src.zip 2>/dev/null || echo 0)
+            echo "attempt ${attempt}: http=${code} bytes=${bytes}"
+            if [ "${code}" = "200" ] && [ "${bytes}" -gt 1000000 ] && unzip -tq src.zip >/dev/null 2>&1; then
+              ok=yes
+              break
+            fi
+            head -c 200 src.zip | tr -d '\0' || true
+            echo
+            sleep $((attempt * 10))
+          done
+          if [ "${ok}" != "yes" ]; then
+            echo "could not fetch bundle ${ref}: last http=${code} bytes=${bytes}"
+            echo "check that the commit exists: https://huggingface.co/api/models/alklaf-audio/alfareed-android-ci/commits/main"
+            exit 1
+          fi
           repo_commit=$(grep -i '^x-repo-commit:' /tmp/hf-headers.txt | tail -1 | tr -d '\r' | awk '{print $2}')
           {
             echo "bundle_ref: ${ref}"
