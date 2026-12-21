@@ -1,15 +1,26 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.alfareed.app.DenoiseAndroidTest" tests="7" failures="0" errors="0" skipped="0" time="52.252" timestamp="2026-12-21T03:37:07" hostname="localhost">
+<testsuite name="com.alfareed.app.ConvertAndroidTest" tests="10" failures="1" errors="0" skipped="0" time="64.918" timestamp="2026-12-21T04:41:36" hostname="localhost">
   <properties>
     <property name="device" value="emulator-5554 - 11" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.174" />
-  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="0.831" />
-  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="20.298" />
-  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.004" />
-  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.028" />
-  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="4.694" />
-  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="25.229" />
+  <testcase name="wavToOggIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="2.046">
+    <failure>java.lang.AssertionError: OGG sample rate expected:&lt;44100&gt; but was:&lt;48000&gt;
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.failNotEquals(Assert.java:835)
+at org.junit.Assert.assertEquals(Assert.java:120)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:117)
+at com.alfareed.app.ConvertAndroidTest.wavToOggIsPlayable(ConvertAndroidTest.kt:141)
+</failure>
+  </testcase>
+  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="1.74" />
+  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.304" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.356" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.242" />
+  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="25.953" />
+  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.025" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.056" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="5.496" />
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="26.54" />
 </testsuite>
