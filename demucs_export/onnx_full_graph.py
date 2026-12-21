@@ -512,11 +512,88 @@ def memprobe(ckpt, full_path, length=None):
     return paths
 
 
+def split(ckpt, net_path="/tmp/htdemucs_6s_net.onnx", synth_path="/tmp/htdemucs_6s_synth.onnx"):
+    """Two graphs instead of one: network -> masks, then synthesis -> six waveforms.
+
+    Same arithmetic, same numbers; the point is that the two sessions do not share a
+    peak, so the runtime's high-water mark is the larger half instead of the sum.
+    """
+    m = load(ckpt)
+    sr = int(m.samplerate)
+    n = int(round(SEGMENT_SECONDS * sr))
+    mix = F.pad(reference_clip(sr, 1.5), (0, n - int(round(1.5 * sr))))
+    with torch.no_grad():
+        y_ref = m(mix)
+
+    net = Full(m, n, stop="net").eval()
+    with torch.no_grad():
+        spec = net(mix)
+    torch.onnx.export(net, (mix,), net_path, input_names=["mix"], output_names=["spec"],
+                      opset_version=17, do_constant_folding=True, dynamo=False)
+    synth = Synth(n).eval()
+    torch.onnx.export(synth, (spec,), synth_path, input_names=["spec"], output_names=["stems"],
+                      opset_version=17, do_constant_folding=True, dynamo=False)
+
+    import onnxruntime as ort
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 1
+    s_net = ort.InferenceSession(net_path, so, providers=["CPUExecutionProvider"])
+    s_syn = ort.InferenceSession(synth_path, so, providers=["CPUExecutionProvider"])
+    spec_o = s_net.run(None, {"mix": mix.numpy()})[0]
+    stems_o = s_syn.run(None, {"spec": spec_o})[0]
+
+    a = y_ref.numpy().astype(np.float64)
+    b = stems_o.astype(np.float64)
+    dd = np.abs(a - b)
+    rms = float(np.sqrt((a ** 2).mean()))
+    rmsd = float(np.sqrt((dd ** 2).mean()))
+    snr = float(20.0 * np.log10(rms / max(rmsd, 1e-20)))
+    corr = float(np.corrcoef(a.ravel(), b.ravel())[0, 1])
+    print("SPLIT snr=%.3f dB maxdiff=%.3e corr=%.12f" % (snr, float(dd.max()), corr), flush=True)
+    per_source = []
+    for i, name in enumerate(m.sources):
+        ai, bi = a[0, i], b[0, i]
+        di = np.abs(ai - bi)
+        si = 20.0 * np.log10(float(np.sqrt((ai ** 2).mean()))
+                             / max(float(np.sqrt((di ** 2).mean())), 1e-20))
+        per_source.append({"source": name, "snr_db": float(si), "maxdiff": float(di.max())})
+        print("  %-8s snr=%.2f dB maxdiff=%.3e" % (name, si, float(di.max())), flush=True)
+
+    io = {
+        "net": {"file": net_path, "bytes": os.path.getsize(net_path), "sha256": sha256(net_path),
+                "inputs": [{"name": i.name, "shape": list(i.shape), "dtype": "float32"}
+                           for i in s_net.get_inputs()],
+                "outputs": [{"name": o.name, "shape": list(o.shape), "dtype": "float32"}
+                            for o in s_net.get_outputs()]},
+        "synth": {"file": synth_path, "bytes": os.path.getsize(synth_path),
+                  "sha256": sha256(synth_path),
+                  "inputs": [{"name": i.name, "shape": list(i.shape), "dtype": "float32"}
+                             for i in s_syn.get_inputs()],
+                  "outputs": [{"name": o.name, "shape": list(o.shape), "dtype": "float32"}
+                              for o in s_syn.get_outputs()]},
+    }
+    for k, v in io.items():
+        print("SPLITIO %s bytes=%d sha256=%s in=%s out=%s"
+              % (k, v["bytes"], v["sha256"], v["inputs"], v["outputs"]), flush=True)
+    report = {"ort_version": ort.__version__, "segment_samples": n, "sources": list(m.sources),
+              "verify": {"snr_db": snr, "maxdiff": float(dd.max()), "corr": corr,
+                         "per_source": per_source},
+              "graphs": io,
+              "client_note": ("run net on a 352,800-sample stereo mix, then synth on the "
+                              "returned spec; release the spec after the second call")}
+    os.makedirs("ci-results-demucs", exist_ok=True)
+    json.dump(report, open("ci-results-demucs/split.txt", "w"), indent=1)
+    print("wrote ci-results-demucs/split.txt", flush=True)
+    return report
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "selftest"
     ck = sys.argv[2] if len(sys.argv) > 2 else "/tmp/htdemucs_6s.th"
     if mode == "selftest":
         selftest(ck)
+    elif mode == "split":
+        split(ck)
     elif mode == "memprobe":
         memprobe(ck, sys.argv[3] if len(sys.argv) > 3 else "/tmp/htdemucs_6s_full.onnx",
                  length=int(sys.argv[4]) if len(sys.argv) > 4 else None)
