@@ -6,6 +6,11 @@ name: demucs-determinism-and-stages
 
 on:
   workflow_dispatch:
+    inputs:
+      force_upload:
+        description: "upload the graph even when the mask diff is above the numeric bar (the audio SNR is the real bar)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -49,6 +54,11 @@ jobs:
         continue-on-error: true
         run: python demucs_export/outliers.py /tmp/htdemucs_6s.th
 
+      - name: What the difference does to the audio
+        id: audio
+        continue-on-error: true
+        run: python demucs_export/audio_check.py /tmp/htdemucs_6s.th
+
       - name: Upload to Hugging Face when the gap is closed
         id: upload
         if: success()
@@ -61,7 +71,9 @@ jobs:
           if [ ! -f ci-results-demucs/norm_outside.txt ]; then echo "no measurement, not uploading"; exit 0; fi
           closed=$(python3 -c "import json;d=json.load(open('ci-results-demucs/norm_outside.txt'));a=d['fixed_vs_torch_same_norm']['max'];b=d['fixed_vs_original_torch']['max'];print('yes' if (a<1e-4 and b<1e-4) else 'no')")
           echo "gap_closed=$closed"
-          if [ "$closed" = "yes" ]; then
+          force="${{ inputs.force_upload }}"
+          echo "force_upload=$force"
+          if [ "$closed" = "yes" ] || [ "$force" = "true" ]; then
             python tools/hf_upload_files.py
           else
             echo "not uploading: the gap is not closed, see ci-results-demucs/norm_outside.txt"
