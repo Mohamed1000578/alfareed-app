@@ -254,13 +254,34 @@ if tap_any "اختر مجلد الحفظ" "Choose the save folder"; then
   sleep 3
   shot D1_folder_picker
   record D1_folder_picker
+  entered=no
   if tap_any "Download" "التنزيلات" "Downloads"; then
     sleep 2
-    shot D2_picker_download
-    record D2_picker_download
-  else
-    echo "  DOWNLOAD FOLDER NOT IN THE PICKER"
+    dump_ui
+    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
   fi
+  if [ "$entered" = "no" ]; then
+    echo "  A PLAIN TAP DID NOT OPEN THE FOLDER - trying a 150 ms press"
+    dump_ui
+    read -r dx dy <<< "$(python3 /tmp/ui_tap.py exact Download | awk '{print $1, $2}')"
+    if [ -n "${dx:-}" ]; then adb shell input touchscreen swipe "$dx" "$dy" "$dx" "$dy" 150; sleep 2; fi
+    dump_ui
+    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
+  fi
+  if [ "$entered" = "no" ]; then
+    echo "  STILL NOT OPEN - trying keyboard navigation"
+    for i in 1 2 3 4 5 6; do
+      adb shell input keyevent 20
+      sleep 1
+    done
+    adb shell input keyevent 66
+    sleep 2
+    dump_ui
+    if ! grep -q "use this folder" /tmp/ui.xml; then entered=yes; fi
+  fi
+  echo "  FOLDER ENTERED=${entered}"
+  shot D2_picker_download
+  record D2_picker_download
   if tap_any "USE THIS FOLDER" "استخدام هذا المجلد" "Use this folder"; then
     sleep 2
     shot D3_permission_dialog
