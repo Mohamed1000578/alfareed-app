@@ -430,7 +430,8 @@ def export(ckpt, out):
 PROBE_RUNNER = r"""
 import json, resource, sys
 import numpy as np, onnxruntime as ort
-path, n = sys.argv[1], int(sys.argv[2])
+paths = sys.argv[1:-1]
+n = int(sys.argv[-1])
 def peak_kb():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 base = peak_kb()
@@ -440,15 +441,18 @@ so.intra_op_num_threads = int(os.environ.get("PROBE_THREADS", "2"))
 so.enable_cpu_mem_arena = os.environ.get("PROBE_ARENA", "0") == "1"
 so.enable_mem_pattern = os.environ.get("PROBE_MEM", "1") == "1"
 so.graph_optimization_level = ort.GraphOptimizationLevel(int(os.environ.get("PROBE_OPT", "99")))
-sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+sessions = []
+for path in paths:
+    sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+    shape = [d if isinstance(d, int) and d > 0 else 1 for d in sess.get_inputs()[0].shape]
+    if len(shape) == 3:
+        shape = [1, 2, n]
+    sessions.append((sess, shape))
 after_session = peak_kb()
-shape = [d if isinstance(d, int) and d > 0 else 1 for d in sess.get_inputs()[0].shape]
-if len(shape) == 3:
-    shape = [1, 2, n]
-inp = {sess.get_inputs()[0].name: np.zeros(shape, dtype=np.float32)}
-sess.run(None, inp)
+for sess, shape in sessions:
+    sess.run(None, {sess.get_inputs()[0].name: np.zeros(shape, dtype=np.float32)})
 after_run = peak_kb()
-print(json.dumps({"path": path, "base_kb": base, "after_session_kb": after_session,
+print(json.dumps({"paths": paths, "base_kb": base, "after_session_kb": after_session,
                   "after_run_kb": after_run}))
 """
 
