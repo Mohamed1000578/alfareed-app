@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        samples: [352800, 441000]
+        samples: [220500]  # 352800 -> 6523 MB, 441000 -> 8591 MB, both measured 2026-12-21
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

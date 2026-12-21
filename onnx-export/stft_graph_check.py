@@ -39,7 +39,14 @@ def main():
     convs = [n for n in m.graph.node if n.op_type == "Conv" and "stft" not in n.name]
     if len(convs) < 2:
         raise SystemExit("expected the two STFT convs, found %d" % len(convs))
-    re_out, im_out = convs[0].output[0], convs[1].output[0]
+    re_out = convs[0].output[0]
+    # the imaginary part is the negative of its convolution, so the tap is the Neg node's
+    # output, not the Conv's
+    im_out = convs[1].output[0]
+    for n in m.graph.node:
+        if n.op_type == "Neg" and n.input[0] == im_out:
+            im_out = n.output[0]
+            break
     onnx.utils.extract_model(a.onnx, "/tmp/stft_sub.onnx", ["mix"], [re_out, im_out])
 
     mix = read_wav(a.audio)
