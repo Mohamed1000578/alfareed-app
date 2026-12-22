@@ -30,7 +30,7 @@ jobs:
 
       - name: Fetch the bundle
         run: |
-          curl -sSL -o src.zip "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${{ github.event.inputs.bundle_sha }}/alfareed-android-ci.zip"
+          curl -sSL -o src.zip "https://github.com/Mohamed1000578/alfareed-android-ci/releases/latest/download/alfareed-android-ci.zip"
           ls -l src.zip
           unzip -q src.zip -d project
           cd project
