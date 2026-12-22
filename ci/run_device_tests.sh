@@ -14,7 +14,9 @@ mkdir -p "$(dirname "$out")"
 : > "$out"
 echo "started $(date -u +%H:%M:%S)" >> "$out"
 
-./gradlew --no-daemon -PalfareedX86 connectedDebugAndroidTest --info &
+# A per-test cap: a test that hangs would otherwise hold the whole job until its 90 minute timeout.
+./gradlew --no-daemon -PalfareedX86 connectedDebugAndroidTest --info \
+  -Pandroid.testInstrumentationRunnerArguments.timeout_msec="${TEST_TIMEOUT_MS:-300000}" &
 gradle_pid=$!
 
 max_pss=0
