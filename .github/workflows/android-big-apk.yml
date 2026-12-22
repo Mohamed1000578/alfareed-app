@@ -57,7 +57,7 @@ jobs:
       - name: Fetch Android sources
         run: |
           set -eux
-          curl -sSL -o src.zip "$HF/alfareed-android-ci/resolve/main/alfareed-android-ci.zip"
+          curl -sSL -o src.zip "https://github.com/Mohamed1000578/alfareed-android-ci/releases/latest/download/alfareed-android-ci.zip"
           mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
           rm -f ../src.zip
 
