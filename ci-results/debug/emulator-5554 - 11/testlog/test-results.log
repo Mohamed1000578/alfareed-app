@@ -39,9 +39,34 @@ INSTRUMENTATION_STATUS: class=com.alfareed.app.ConvertAndroidTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=25
-INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: stack=org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
+
+INSTRUMENTATION_STATUS: stream=
+Error in wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest):
+org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
+
 INSTRUMENTATION_STATUS: test=wavToM4aIsPlayable
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.alfareed.app.ConvertAndroidTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -365,9 +390,23 @@ INSTRUMENTATION_STATUS: test=theEchoToolMatchesTheWindowsStem
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 626.869
+Time: 919.863
+There was 1 failure:
+1) wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
+org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
 
-OK (25 tests)
+FAILURES!!!
+Tests run: 25,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1

@@ -28,7 +28,30 @@ INFO: Uninstalling com.alfareed.app for device emulator-5554.
 INFO: Uninstalling com.alfareed.app.test for device emulator-5554.
 INFO: Execute com.alfareed.app.BotDeviceAndroidTest.theDeviceBlockCarriesMakerModelAndType: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToAiffWritesAReadableHeader: PASSED
-INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: PASSED
+SEVERE: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: FAILED
+org.junit.runners.model.TestTimedOutException: org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
+
+org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
+at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
+at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToMp3IsPlayable: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToFlacWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToWavKeepsTheAudio: PASSED
