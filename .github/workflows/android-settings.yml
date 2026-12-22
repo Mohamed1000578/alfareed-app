@@ -43,10 +43,17 @@ jobs:
           set -eux
           ref="${BUNDLE_REF:-main}"
           echo "bundle_ref=${ref}"
+          bundle_url() {
+            if [ "${ref}" = "main" ]; then
+              echo "https://github.com/Mohamed1000578/alfareed-android-ci/releases/latest/download/alfareed-android-ci.zip"
+            else
+              echo "https://github.com/Mohamed1000578/alfareed-android-ci/releases/download/${ref}/alfareed-android-ci.zip"
+            fi
+          }
           ok=no
           for attempt in 1 2 3; do
             code=$(curl -sSL -w '%{http_code}' -o src.zip \
-              "https://huggingface.co/alklaf-audio/alfareed-android-ci/resolve/${ref}/alfareed-android-ci.zip" || echo 000)
+              "$(bundle_url)" || echo 000)
             bytes=$(stat -c%s src.zip 2>/dev/null || echo 0)
             echo "attempt ${attempt}: http=${code} bytes=${bytes}"
             if [ "${code}" = "200" ] && [ "${bytes}" -gt 1000000 ] && unzip -tq src.zip >/dev/null 2>&1; then ok=yes; break; fi

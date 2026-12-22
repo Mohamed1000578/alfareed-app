@@ -32,7 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      HF: https://huggingface.co/alklaf-audio
       FILLER_GB: ${{ github.event.inputs.filler_gb }}
       SKIP_INSTALL: ${{ github.event.inputs.skip_install }}
     steps:
@@ -57,7 +56,7 @@ jobs:
       - name: Fetch Android sources
         run: |
           set -eux
-          curl -sSL -o src.zip "$HF/alfareed-android-ci/resolve/main/alfareed-android-ci.zip"
+          curl -sSL -o src.zip "https://github.com/Mohamed1000578/alfareed-android-ci/releases/latest/download/alfareed-android-ci.zip"
           mkdir -p project && cd project && unzip -q ../src.zip && chmod +x gradlew
           rm -f ../src.zip
 
@@ -69,9 +68,9 @@ jobs:
           mkdir -p app/src/main/assets
           # The separation model and the noise model already ship in the bundle
           # (roformer_vocals.alfm, dfn.alfm). These are the remaining real ones.
-          curl -fsSL -o /tmp/echo.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/deecho-dereverb.onnx"
-          curl -fsSL -o /tmp/breath.onnx "$HF/alfareed-separation-onnx/resolve/main/uvr/de-breathe.onnx"
-          curl -fsSL -o /tmp/moss.onnx "$HF/alfareed-separation-onnx/resolve/main/mossformer2_se_48k.onnx" || echo "moss download failed, skipped"
+          curl -fsSL -o /tmp/echo.onnx "https://github.com/Mohamed1000578/alfareed-assets/releases/download/models-v1/deecho-dereverb.onnx"
+          curl -fsSL -o /tmp/breath.onnx "https://github.com/Mohamed1000578/alfareed-assets/releases/download/models-v1/de-breathe.onnx"
+          curl -fsSL -o /tmp/moss.onnx "https://github.com/Mohamed1000578/alfareed-assets/releases/download/models-v1/mossformer2_se_48k.onnx" || echo "moss download failed, skipped"
           for f in echo breath moss; do
             if [ -s /tmp/$f.onnx ]; then
               # container v2 deflates before encrypting: 58.7% smaller on the tracks model
