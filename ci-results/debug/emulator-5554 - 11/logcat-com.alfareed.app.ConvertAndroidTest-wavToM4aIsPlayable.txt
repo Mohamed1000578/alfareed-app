@@ -1,806 +1,283 @@
-12-22 03:44:15.856  5238  5263 I TestRunner: started: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
-12-22 03:44:15.858  5238  5270 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-22 03:44:15.858   457   950 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73f75f4aa568 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-22 03:44:15.858   457   950 V C2Store : in ~ComponentModule
-12-22 03:44:15.858   457   950 V C2Store : unloading dll
-12-22 03:44:15.889  5238  5278 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
-12-22 03:44:15.899  5238  5267 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-22 03:44:15.902  5238  5267 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
-12-22 03:44:15.904   440   997 D MediaBufferGroup: creating MemoryDealer
-12-22 03:44:15.906  5238  5281 D CCodec  : allocate(c2.android.raw.decoder)
-12-22 03:44:15.906   457   950 V C2Store : in init
-12-22 03:44:15.906   457   950 V C2Store : loading dll
-12-22 03:44:15.907  5238  5281 I CCodec  : Created component [c2.android.raw.decoder]
-12-22 03:44:15.907  5238  5281 D CCodecConfig: read media type: audio/raw
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-22 03:44:15.908  5238  5281 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-22 03:44:15.909  5238  5281 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-22 03:44:15.909  5238  5281 D CCodecConfig: c2 config diff is Dict {
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-22 03:44:15.909  5238  5281 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-22 03:44:15.909  5238  5281 D CCodecConfig: }
-12-22 03:44:15.909  5238  5281 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-22 03:44:15.909  5238  5281 D CCodecConfig: no c2 equivalents for channel-mask
-12-22 03:44:15.909  5238  5281 D CCodecConfig: no c2 equivalents for track-id
-12-22 03:44:15.909  5238  5281 D CCodecConfig: no c2 equivalents for durationUs
-12-22 03:44:15.909  5238  5281 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-22 03:44:15.909  5238  5281 D CCodecConfig: no c2 equivalents for flags
-12-22 03:44:15.910  5238  5281 W Codec2Client: query -- param skipped: index = 1107298332.
-12-22 03:44:15.910  5238  5281 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t channel-count = 2
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t max-input-size = 65536
-12-22 03:44:15.910  5238  5281 D CCodec  :   string mime = "audio/raw"
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t pcm-encoding = 2
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t sample-rate = 44100
-12-22 03:44:15.910  5238  5281 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t channel-count = 2
-12-22 03:44:15.910  5238  5281 D CCodec  :   string mime = "audio/raw"
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t pcm-encoding = 2
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t sample-rate = 44100
-12-22 03:44:15.910  5238  5281 D CCodec  :   int32_t channel-mask = 0
-12-22 03:44:15.910  5238  5281 D CCodec  : }
-12-22 03:44:15.910  5238  5281 W Codec2Client: query -- param skipped: index = 1342179345.
-12-22 03:44:15.910  5238  5281 W Codec2Client: query -- param skipped: index = 2415921170.
-12-22 03:44:15.910  5238  5281 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.910  5238  5281 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.910  5238  5281 D CCodecBufferChannel: [c2.android.raw.decoder#483] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
-12-22 03:44:15.911   457   907 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.911   457   907 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.911  5238  5281 I CCodecBufferChannel: [c2.android.raw.decoder#483] Created output block pool with allocatorID 16 => poolID 27 - OK
-12-22 03:44:15.911  5238  5281 D CCodecBufferChannel: [c2.android.raw.decoder#483] Configured output block pool ids 27 => OK
-12-22 03:44:15.927   457  5282 D SimpleC2Component: Using output block pool with poolID 27 => got 27 - 0
-12-22 03:44:15.938  5238  5281 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.938   457   907 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.943  5238  5283 D CCodec  : allocate(c2.android.aac.encoder)
-12-22 03:44:15.943   457   950 V C2Store : in init
-12-22 03:44:15.943   457   950 V C2Store : loading dll
-12-22 03:44:15.944  5238  5283 I CCodec  : Created component [c2.android.aac.encoder]
-12-22 03:44:15.944  5238  5283 D CCodecConfig: read media type: audio/mp4a-latm
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-22 03:44:15.945  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-22 03:44:15.946  5238  5283 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-22 03:44:15.947  5238  5283 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
-12-22 03:44:15.947  5238  5283 D CCodecConfig: c2 config diff is Dict {
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 coded.pl.level = 0
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-22 03:44:15.947  5238  5283 D CCodecConfig: }
-12-22 03:44:15.947  5238  5283 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
-12-22 03:44:15.947  5238  5283 D CCodecConfig: no c2 equivalents for aac-profile
-12-22 03:44:15.947  5238  5283 D CCodecConfig: no c2 equivalents for flags
-12-22 03:44:15.947  5238  5283 D CCodecConfig: no c2 equivalents for encoder
-12-22 03:44:15.947  5238  5283 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 4096
-12-22 03:44:15.947  5238  5283 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-22 03:44:15.947  5238  5283 W Codec2Client: query -- param skipped: index = 1107298332.
-12-22 03:44:15.947  5238  5283 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t aac-sbr-mode = 3
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t channel-count = 2
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t max-input-size = 16384
-12-22 03:44:15.947  5238  5283 D CCodec  :   string mime = "audio/raw"
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t sample-rate = 44100
-12-22 03:44:15.947  5238  5283 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t aac-sbr-mode = 3
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t bitrate = 128000
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t channel-count = 2
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t level = 0
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t max-bitrate = 128000
-12-22 03:44:15.947  5238  5283 D CCodec  :   string mime = "audio/mp4a-latm"
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t profile = 2
-12-22 03:44:15.947  5238  5283 D CCodec  :   int32_t sample-rate = 44100
-12-22 03:44:15.947  5238  5283 D CCodec  : }
-12-22 03:44:15.951  5238  5283 W Codec2Client: query -- param skipped: index = 1342179345.
-12-22 03:44:15.951  5238  5283 W Codec2Client: query -- param skipped: index = 2415921170.
-12-22 03:44:15.951  5238  5283 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.951  5238  5283 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.952  5238  5283 D CCodecBufferChannel: [c2.android.aac.encoder#610] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
-12-22 03:44:15.952   457   950 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.952   457   950 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.952  5238  5283 I CCodecBufferChannel: [c2.android.aac.encoder#610] Created output block pool with allocatorID 16 => poolID 28 - OK
-12-22 03:44:15.952  5238  5283 D CCodecBufferChannel: [c2.android.aac.encoder#610] Configured output block pool ids 28 => OK
-12-22 03:44:15.952   457  5284 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
-12-22 03:44:15.955  5238  5267 D MPEG4Writer: PreAllocation enabled
-12-22 03:44:15.962  5238  5283 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.963   457   950 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.964   457  5284 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.964  5238  5267 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
-12-22 03:44:15.964  5238  5267 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
-12-22 03:44:15.965  5238  5274 E FMQ     : grantorIdx must be less than 3
-12-22 03:44:15.965  5238  5267 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
-12-22 03:44:15.982  5238  5267 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
-12-22 03:44:15.982  5238  5286 D MPEG4Writer: kWhatNoIOErrorSoFar
-12-22 03:44:15.994  5238  5287 I MPEG4Writer: setStartTimestampUs: 0
-12-22 03:44:15.994  5238  5287 I MPEG4Writer: Earliest track starting time: 0
-12-22 03:44:16.310  5238  5281 D CCodecBufferChannel: [c2.android.raw.decoder#483] MediaCodec discarded an unknown buffer
-12-22 03:44:16.310  5238  5281 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-22 03:44:16.310  5238  5281 D CCodecBufferChannel: [c2.android.raw.decoder#483] MediaCodec discarded an unknown buffer
-12-22 03:44:16.315   457   950 V C2Store : in ~ComponentModule
-12-22 03:44:16.315   457   950 V C2Store : unloading dll
-12-22 03:44:16.319  5238  5288 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-22 03:44:16.334   457   950 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73f75f4a89a8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-22 03:44:16.769  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 1040(91KB) AllocSpace objects, 22(680KB) LOS objects, 49% free, 2558KB/5116KB, paused 10us total 5.103ms
-12-22 03:44:17.061   502   647 W LastMileLogger: Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
-12-22 03:44:17.061   502   647 W LastMileLogger: Failed to read event trace: /sys/kernel/debug/tracing/instances/wifi/trace
-12-22 03:44:18.828  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4261(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2557KB/5115KB, paused 10us total 3.864ms
-12-22 03:44:19.519  3033  3070 W id.gms.unstabl: Couldn't lock the profile file /data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof: Failed to open file '/data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof': No such file or directory
-12-22 03:44:19.519  3033  3070 W id.gms.unstabl: Could not forcefully load profile /data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof
-12-22 03:44:20.418   286   286 I Zygote  : Process 4532 exited due to signal 9 (Killed)
-12-22 03:44:20.457   502   543 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 4532 in 44ms
-12-22 03:44:20.752   457   839 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-22 03:44:20.753   502   909 D BufferPoolAccessor2.0: evictor expired: 6, evicted: 0
-12-22 03:44:20.753   717   926 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 0
-12-22 03:44:20.765  5238  5273 D BufferPoolAccessor2.0: bufferpool2 0x743856e1a598 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
-12-22 03:44:20.765  5238  5273 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-22 03:44:20.836  5238  5297 D ProfileInstaller: Installing profile for com.alfareed.app
-12-22 03:44:20.886  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4432(196KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5139KB, paused 100us total 4.256ms
-12-22 03:44:21.752   457   839 D BufferPoolAccessor2.0: bufferpool2 0x73f75f4ad3a8 : 14(86016 size) total buffers - 0(0 size) used buffers - 72/86 (recycle/alloc) - 14/86 (fetch/transfer)
-12-22 03:44:21.753   457   839 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
-12-22 03:44:21.765  5238  5273 D BufferPoolAccessor2.0: bufferpool2 0x743856e1b128 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 5/22 (fetch/transfer)
-12-22 03:44:21.765  5238  5273 D BufferPoolAccessor2.0: bufferpool2 0x743856e17bf8 : 5(81920 size) total buffers - 4(65536 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-22 03:44:21.765  5238  5273 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
-12-22 03:44:22.515   286   286 I Zygote  : Process 4496 exited due to signal 9 (Killed)
-12-22 03:44:22.545   502   543 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 4496 in 45ms
-12-22 03:44:22.944  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4255(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.111ms
-12-22 03:44:23.738   502   540 E system_server: No package ID 7f found for ID 0x7f080205.
-12-22 03:44:23.738   502   540 E system_server: No package ID 7f found for ID 0x7f130252.
-12-22 03:44:23.740   502   598 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
-12-22 03:44:23.746   737   756 I PermissionControllerServiceImpl: Updating user sensitive for uid 10133
-12-22 03:44:23.760  1047  1047 D CarrierSvcBindHelper: No carrier app for: 0
-12-22 03:44:23.776  1209  5312 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-22 03:44:23.779  1209  5313 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-22 03:44:23.823  1209  4918 E GCM     : Missing checkin config file
-12-22 03:44:23.824  1209  4918 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-22 03:44:24.811  1522  2444 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
-12-22 03:44:24.820  1522  2444 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
-12-22 03:44:24.820  1522  2444 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
-12-22 03:44:24.824  1522  2444 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
-12-22 03:44:25.001  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4232(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.906ms
-12-22 03:44:26.978  2862  3821 W anbh    : [{0}] Failed to resolve name. status={1}
-12-22 03:44:27.059  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.941ms
-12-22 03:44:29.116  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.848ms
-12-22 03:44:31.173  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.636ms
-12-22 03:44:33.229  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.866ms
-12-22 03:44:35.286  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.025ms
-12-22 03:44:35.822   286   286 I Zygote  : Process 1441 exited due to signal 9 (Killed)
-12-22 03:44:35.865   502   543 I libprocessgroup: Successfully killed process cgroup uid 10079 pid 1441 in 44ms
-12-22 03:44:37.344  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.043ms
-12-22 03:44:38.832   286   286 I Zygote  : Process 4581 exited due to signal 9 (Killed)
-12-22 03:44:38.845   502   543 I libprocessgroup: Successfully killed process cgroup uid 10143 pid 4581 in 39ms
-12-22 03:44:39.403  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4232(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.009ms
-12-22 03:44:41.494  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4232(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.733ms
-12-22 03:44:42.568  1522  2850 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-22 03:44:42.568  1522  2850 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-22 03:44:42.573  1522  2444 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-22 03:44:42.573  1522  2444 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-22 03:44:42.573  1522  2850 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-22 03:44:43.555  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.865ms
-12-22 03:44:45.613  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.878ms
-12-22 03:44:47.052  4670  4745 E YouTube : Giving up device auth after 5 tries
-12-22 03:44:47.052  4670  4745 E YouTube : java.util.concurrent.ExecutionException: bigt: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:135)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.get(PG:118)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apql.a(PG:6)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at yzk.get(PG:5)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apql.a(PG:6)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.a(PG:22)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqg.a(Unknown Source:4)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmt.a(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.run(PG:23)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apnx.execute(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.b(PG:77)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:29)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.a(PG:10)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqc.a(Unknown Source:8)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmt.a(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.run(PG:23)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apnx.execute(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.b(PG:77)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:29)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.a(PG:10)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.b(PG:9)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.a(PG:31)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at dte.run(PG:13)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at zdm.run(PG:13)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:47.052  4670  4745 E YouTube : Caused by: bigt: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
-12-22 03:44:47.052  4670  4745 E YouTube : 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:61)
-12-22 03:44:47.052  4670  4745 E YouTube : Failed to preload the device auth.
-12-22 03:44:47.052  4670  4745 E YouTube : java.util.concurrent.ExecutionException: bigt: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:135)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.get(PG:118)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apql.a(PG:6)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at yzk.get(PG:5)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apql.a(PG:6)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.a(PG:22)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqg.a(Unknown Source:4)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmt.a(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.run(PG:23)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apnx.execute(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.b(PG:77)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:29)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.a(PG:10)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqc.a(Unknown Source:8)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmt.a(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.run(PG:23)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apnx.execute(PG:3)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.b(PG:77)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmr.a(PG:29)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at apmv.a(PG:10)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.b(PG:9)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at ahqk.a(PG:31)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at dte.run(PG:13)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at zdm.run(PG:13)
-12-22 03:44:47.052  4670  4745 E YouTube : 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:47.052  4670  4745 E YouTube : Caused by: bigt: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
-12-22 03:44:47.052  4670  4745 E YouTube : 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:61)
-12-22 03:44:47.671  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 55us total 3.895ms
-12-22 03:44:49.733  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 13us total 4.055ms
-12-22 03:44:49.806  2862  3821 W anbh    : [{0}] Failed to resolve name. status={1}
-12-22 03:44:51.802  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 6.305ms
-12-22 03:44:53.875  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.958ms
-12-22 03:44:54.469   287   287 I Zygote  : Process 4604 exited due to signal 9 (Killed)
-12-22 03:44:54.472  2069  2069 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
-12-22 03:44:54.483  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task ACTIVITY_LEVEL_TASK.
-12-22 03:44:54.484  1047  1047 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-22 03:44:54.484  1047  1047 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-22 03:44:54.486   717   717 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-22 03:44:54.487  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS.
-12-22 03:44:54.488  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task BACKGROUNDRETRY_CACHE_SWEEP.
-12-22 03:44:54.488  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
-12-22 03:44:54.490   717   717 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@8a9708b mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-22 03:44:54.500  2069  2407 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
-12-22 03:44:54.502  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_CONTACTS_CHANGE_REFRESH.
-12-22 03:44:54.504  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_PERIODIC_REFRESH.
-12-22 03:44:54.505  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task FETCH_ADVERTISING_INFO.
-12-22 03:44:54.505   502   543 I libprocessgroup: Successfully killed process cgroup uid 10139 pid 4604 in 44ms
-12-22 03:44:54.510  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
-12-22 03:44:54.519   286   286 D Zygote  : Forked child process 5415
-12-22 03:44:54.524  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CHARGING_TASK.
-12-22 03:44:54.528  5415  5415 W d.process.acor: Unexpected CPU variant for X86 using defaults: x86_64
-12-22 03:44:54.530  2508  2522 I adbd    : jdwp connection from 5415
-12-22 03:44:54.538  5415  5415 I d.process.acor: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.543  5415  5415 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.543  5415  5415 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.545  5415  5415 I d.process.acor: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.548  5415  5415 I d.process.acor: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.549  5415  5415 I ContactsPerf: VoicemailContentProvider.onCreate start
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: PERIODIC background task ACTIVITY_LEVEL_TASK failed. Crashing.
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.t.a(Unknown Source:48)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.s.a(Unknown Source:7)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.ak.a(SourceFile:12)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.bf.d.a(SourceFile:4)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.dm.b(SourceFile:7)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.cg.run(SourceFile:11)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.common.v.a.do.run(SourceFile:8)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-22 03:44:54.557  2069  5397 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:54.560  5415  5415 I ContactsPerf: VoicemailContentProvider.onCreate finish
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS failed. Crashing.
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.er.ae.c(SourceFile:370)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.aq.p.a.h.a(SourceFile:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:64)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:39)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.g.run(Unknown Source:1)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.k.run(Unknown Source:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.bx.a(SourceFile:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ca.run(SourceFile:1)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aa.run(Unknown Source:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aj.a(SourceFile:3)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ag.run(Unknown Source:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:54.561  2069  5413 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-22 03:44:54.565  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_WIPEOUT.
-12-22 03:44:54.566  2069  2092 I earchbox:searc: JIT allocated 55KB for compiled code of com.google.android.apps.gsa.t.h com.google.android.apps.gsa.t.h.a(int)
-12-22 03:44:54.577  5415  5415 I ContactsDatabaseHelper: updateUseStrictPhoneNumberComparison: US
-12-22 03:44:54.598  2069  5410 E MDD     : MDDManager Failed to init shared file metadata.
-12-22 03:44:54.601  5415  5456 D ContactsDatabaseHelper: WAL enabled for contacts2.db: true
-12-22 03:44:54.606  2069  5455 I MDH     : [Storage] Creating database v2
-12-22 03:44:54.606  2069  5455 I MDH     : Creating MDH subscription table.
-12-22 03:44:54.606  2069  5455 I MDH     : Creating MDH wipeout table.
-12-22 03:44:54.613  2069  5455 V MDH     : Opening MDH wipeout table.
-12-22 03:44:54.618  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_GSERVICES_CONFIG.
-12-22 03:44:54.619  2069  2408 I GservicesUpdateTask: Updating Gservices keys
-12-22 03:44:54.626  2069  2069 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
-12-22 03:44:54.638  5415  5456 I ContactLocale: AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
-12-22 03:44:54.643  5415  5456 D ContactsDatabaseHelper: WAL enabled for profile.db: false
-12-22 03:44:54.647  2069  5408 I LogsBasedTopContactLook: We received a null logged in account name.
-12-22 03:44:54.664   286   286 D Zygote  : Forked child process 5461
-12-22 03:44:54.669  5461  5461 W apters.contact: Unexpected CPU variant for X86 using defaults: x86_64
-12-22 03:44:54.671  2069  2269 I PolicyConfigSyncManager: Refresh account policy.
-12-22 03:44:54.673  2508  2522 I adbd    : jdwp connection from 5461
-12-22 03:44:54.674  2069  2269 I PolicyConfigSyncManager: Refresh account policy.
-12-22 03:44:54.682  5461  5461 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-22 03:44:54.683  5461  5461 I apters.contact: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.684  5461  5461 I apters.contact: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.684  5461  5461 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/GoogleContactsSyncAdapter/lib/x86_64:/product/lib64:/system/product/lib64
-12-22 03:44:54.686  5461  5461 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.686  5461  5461 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.698  5461  5479 I ProxyGalProvider: QueryGalProvider in Legacy provider.
-12-22 03:44:54.701  5461  5477 I ProxyGalProvider: QueryGalProvider in Legacy provider.
-12-22 03:44:54.705  5415  5454 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
-12-22 03:44:54.705  5415  5454 I ContactDirectoryManager: Discovered 0 contact directories in 47ms
-12-22 03:44:54.708  5415  5456 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
-12-22 03:44:54.709  5415  5456 I ContactDirectoryManager: Discovered 0 contact directories in 52ms
-12-22 03:44:54.721   286   286 D Zygote  : Forked child process 5485
-12-22 03:44:54.723  5485  5485 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
-12-22 03:44:54.726  2508  2522 I adbd    : jdwp connection from 5485
-12-22 03:44:54.736  5485  5485 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-22 03:44:54.736  5485  5485 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.738  5485  5485 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-22 03:44:54.741  5485  5485 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.742  5485  5485 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-22 03:44:54.762  5485  5511 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
-12-22 03:44:55.542   502   598 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
-12-22 03:44:55.566  2069  2264 I NetworkRecognitionRnr: Using pair HTTP connection
-12-22 03:44:55.566  2069  2459 I PairHttpConnection: [Upload] Connected
-12-22 03:44:55.575   962  2341 W QsbUiManager: Doodle is not valid.
-12-22 03:44:55.575   962  2341 W QsbUiManager: Doodle bitmap is not valid.
-12-22 03:44:55.577  2069  2269 W LocationOracle: No location history returned by ContextManager
-12-22 03:44:55.580  2069  2268 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1596)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteConnection.applyBlockGuardPolicy(SQLiteConnection.java:1197)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteConnection.executeForCursorWindow(SQLiteConnection.java:998)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteSession.executeForCursorWindow(SQLiteSession.java:838)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteQuery.fillWindow(SQLiteQuery.java:62)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:153)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.CursorToBulkCursorAdaptor.getBulkCursorDescriptor(CursorToBulkCursorAdaptor.java:161)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:116)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1123)
-12-22 03:44:55.580  2069  2268 D StrictMode: # via Binder call with stack:
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2358)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:472)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1183)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1115)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1071)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.h.b.a(SourceFile:1)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.a(SourceFile:6)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.d(SourceFile:2)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.bj.a(SourceFile:6)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:215)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:199)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.c(SourceFile:192)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.e.a(SourceFile:23)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.b.b.a(Unknown Source:1)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.android.libraries.gsa.l.a.m.call(Unknown Source:2)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-22 03:44:55.580  2069  2268 D StrictMode: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.581  2069  2268 W LocationOracle: getBestLocation(): no location is available
-12-22 03:44:55.585  1047  1047 D CarrierSvcBindHelper: No carrier app for: 0
-12-22 03:44:55.603   737  4948 I PermissionControllerServiceImpl: Updating user sensitive for uid 10123
-12-22 03:44:55.618  1209  5517 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-22 03:44:55.639  1209  5517 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-22 03:44:55.660  1209  2944 W GCoreFlp: No location to return for getLastLocation()
-12-22 03:44:55.666   962  2462 D ProtoStore: deleting smartspace_current
-12-22 03:44:55.666   962  2462 D ProtoStore: no cached data
-12-22 03:44:55.666   962  2462 D ProtoStore: no cached data
-12-22 03:44:55.675  2069  2262 W LocationOracle: No location returned by GMS core getLastLocation()
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.683  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-22 03:44:55.712  1522  2512 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
-12-22 03:44:55.746   502   512 I system_server: Background young concurrent copying GC freed 264619(14MB) AllocSpace objects, 87(4892KB) LOS objects, 42% free, 21MB/38MB, paused 27us total 156.624ms
-12-22 03:44:55.758  1522  2611 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: Could not get EndOfData, throwing '65545'
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-22 03:44:55.775  2069  2459 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:4)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.775  2069  2459 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-22 03:44:55.775  2069  2459 I NetworkRecognitionRnr: Using pair HTTP connection
-12-22 03:44:55.776  2069  2464 I PairHttpConnection: [Upload] Connected
-12-22 03:44:55.778  1522  2692 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
-12-22 03:44:55.780  2069  2269 W LocationOracle: No location history returned by ContextManager
-12-22 03:44:55.782  1522  2611 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.784  2069  3015 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-22 03:44:55.786  1209  2944 W GCoreFlp: No location to return for getLastLocation()
-12-22 03:44:55.788  1522  2611 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-22 03:44:55.789  2069  2267 W LocationOracle: No location returned by GMS core getLastLocation()
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: Could not get EndOfData, throwing '65545'
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-22 03:44:55.791  2069  2464 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.b(SourceFile:1)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:7)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:44:55.791  2069  2464 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-22 03:44:55.812  1522  2611 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-22 03:44:55.936  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.149ms
-12-22 03:44:56.786  1522  2611 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
-12-22 03:44:56.792  1522  2611 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
-12-22 03:44:56.806  1522  2611 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
-12-22 03:44:56.807  1522  2611 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
-12-22 03:44:57.996  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.216ms
-12-22 03:45:00.002   717   717 D KeyguardClockSwitch: Updating clock: 345
-12-22 03:45:00.078  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.045ms
-12-22 03:45:01.273   414   414 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-22 03:45:02.138  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.063ms
-12-22 03:45:04.198  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.746ms
-12-22 03:45:06.255  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.913ms
-12-22 03:45:08.314  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.846ms
-12-22 03:45:10.372  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 4.012ms
-12-22 03:45:12.438  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.017ms
-12-22 03:45:14.496  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.767ms
-12-22 03:45:16.554  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4241(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.727ms
-12-22 03:45:18.611  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.857ms
-12-22 03:45:20.669  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.764ms
-12-22 03:45:22.727  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 13us total 4.015ms
-12-22 03:45:23.813   286   286 I Zygote  : Process 4788 exited due to signal 9 (Killed)
-12-22 03:45:23.818   286   286 I Zygote  : Process 4670 exited due to signal 9 (Killed)
-12-22 03:45:23.821   287   287 I Zygote  : Process 2862 exited due to signal 9 (Killed)
-12-22 03:45:23.821   717   717 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-22 03:45:23.822   717   717 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@9d65a75 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-22 03:45:23.822  1047  1047 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-22 03:45:23.822  1047  1047 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-22 03:45:23.822  1047  1047 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-22 03:45:23.823  1047  1047 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-22 03:45:23.823   717   717 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-22 03:45:23.823   717   717 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@b525a0a mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-22 03:45:23.824   717   717 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
-12-22 03:45:23.825  1047  1047 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
-12-22 03:45:23.825  1047  1047 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
-12-22 03:45:23.825   717   717 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@73b927b mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
-12-22 03:45:23.853   502   543 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 2862 in 44ms
-12-22 03:45:23.853   502   543 I libprocessgroup: Successfully killed process cgroup uid 10159 pid 4788 in 0ms
-12-22 03:45:23.853   502   543 I libprocessgroup: Successfully killed process cgroup uid 10147 pid 4670 in 0ms
-12-22 03:45:24.795  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 5.617ms
-12-22 03:45:26.859  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.129ms
-12-22 03:45:28.919  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.748ms
-12-22 03:45:30.974  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.793ms
-12-22 03:45:31.525  1209  4918 E GCM     : Missing checkin config file
-12-22 03:45:31.525  1209  4918 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-22 03:45:31.779  1209  4918 E GCM     : Missing checkin config file
-12-22 03:45:31.779  1209  4918 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-22 03:45:33.033  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.708ms
-12-22 03:45:35.089  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.694ms
-12-22 03:45:36.831  2069  2269 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-22 03:45:37.146  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.851ms
-12-22 03:45:37.816  2069  2270 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-22 03:45:39.203  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.784ms
-12-22 03:45:41.260  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.745ms
-12-22 03:45:43.318  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.888ms
-12-22 03:45:45.375  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.135ms
-12-22 03:45:47.434  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.897ms
-12-22 03:45:49.496  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 33us total 5.433ms
-12-22 03:45:51.245  1522  2048 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-22 03:45:51.245  1522  2048 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-22 03:45:51.250  1522  2611 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-22 03:45:51.251  1522  2611 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-22 03:45:51.251  1522  2048 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-22 03:45:51.553  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 14us total 3.885ms
-12-22 03:45:53.614  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.803ms
-12-22 03:45:55.671  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.468ms
-12-22 03:45:57.731  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 16us total 3.999ms
-12-22 03:45:58.687  2069  2262 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-22 03:45:59.790  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.103ms
-12-22 03:46:00.002   717   717 D KeyguardClockSwitch: Updating clock: 346
-12-22 03:46:01.445   286   286 I Zygote  : Process 4850 exited due to signal 9 (Killed)
-12-22 03:46:01.486   502   543 I libprocessgroup: Successfully killed process cgroup uid 10122 pid 4850 in 45ms
-12-22 03:46:01.849  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.051ms
-12-22 03:46:03.906  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.163ms
-12-22 03:46:05.716   414   414 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-22 03:46:05.965  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.229ms
-12-22 03:46:08.023  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.980ms
-12-22 03:46:10.080  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.873ms
-12-22 03:46:12.138  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.961ms
-12-22 03:46:14.197  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.819ms
-12-22 03:46:16.253  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.887ms
-12-22 03:46:18.311  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.040ms
-12-22 03:46:20.368  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.890ms
-12-22 03:46:22.426  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.854ms
-12-22 03:46:24.482  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.081ms
-12-22 03:46:26.541  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.128ms
-12-22 03:46:28.600  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.962ms
-12-22 03:46:30.658  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.986ms
-12-22 03:46:32.718  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.883ms
-12-22 03:46:34.775  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.735ms
-12-22 03:46:36.833  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.840ms
-12-22 03:46:38.890  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.075ms
-12-22 03:46:40.949  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.346ms
-12-22 03:46:43.007  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.112ms
-12-22 03:46:45.065  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 18us total 4.045ms
-12-22 03:46:47.124  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 16us total 3.991ms
-12-22 03:46:49.182  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.713ms
-12-22 03:46:51.240  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.878ms
-12-22 03:46:53.297  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.800ms
-12-22 03:46:55.353  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.852ms
-12-22 03:46:55.565  2069  2267 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-22 03:46:57.412  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 48us total 4.150ms
-12-22 03:46:59.470  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.974ms
-12-22 03:47:00.002   717   717 D KeyguardClockSwitch: Updating clock: 347
-12-22 03:47:01.527  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.853ms
-12-22 03:47:03.587  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.376ms
-12-22 03:47:05.645  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.832ms
-12-22 03:47:07.702  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.006ms
-12-22 03:47:09.761  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.023ms
-12-22 03:47:10.523   414   414 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-22 03:47:11.819  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 22us total 3.895ms
-12-22 03:47:13.876  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.973ms
-12-22 03:47:15.934  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.100ms
-12-22 03:47:17.994  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.960ms
-12-22 03:47:20.051  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 14us total 3.971ms
-12-22 03:47:22.110  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 18us total 4.042ms
-12-22 03:47:24.168  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 21us total 3.913ms
-12-22 03:47:26.228  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 20us total 4.092ms
-12-22 03:47:28.288  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.076ms
-12-22 03:47:30.347  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.013ms
-12-22 03:47:32.404  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.951ms
-12-22 03:47:34.461  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 9us total 3.650ms
-12-22 03:47:36.518  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.934ms
-12-22 03:47:38.576  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.841ms
-12-22 03:47:40.633  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.034ms
-12-22 03:47:42.692  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.235ms
-12-22 03:47:44.747  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 53us total 3.761ms
-12-22 03:47:46.804  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.945ms
-12-22 03:47:48.861  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.011ms
-12-22 03:47:50.919  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.906ms
-12-22 03:47:52.977  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 3.915ms
-12-22 03:47:55.037  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.094ms
-12-22 03:47:57.096  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.025ms
-12-22 03:47:59.153  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 13us total 3.973ms
-12-22 03:48:00.002   717   717 D KeyguardClockSwitch: Updating clock: 348
-12-22 03:48:01.211  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.927ms
-12-22 03:48:03.268  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.180ms
-12-22 03:48:05.326  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.017ms
-12-22 03:48:07.385  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.082ms
-12-22 03:48:08.657  1522  3467 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-22 03:48:08.658  1522  3467 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-22 03:48:08.661  1522  2611 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-22 03:48:08.661  1522  5328 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-22 03:48:08.662  1522  3467 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-22 03:48:09.446  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.941ms
-12-22 03:48:11.508  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.180ms
-12-22 03:48:13.566  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.899ms
-12-22 03:48:14.475   414   414 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-22 03:48:15.623  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 4ms
-12-22 03:48:17.681  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.709ms
-12-22 03:48:19.737  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 15us total 3.800ms
-12-22 03:48:21.793  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.112ms
-12-22 03:48:23.849  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 15us total 3.983ms
-12-22 03:48:25.906  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.824ms
-12-22 03:48:27.961  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.845ms
-12-22 03:48:30.018  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.791ms
-12-22 03:48:32.076  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 4.211ms
-12-22 03:48:34.134  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.940ms
-12-22 03:48:35.865  2718  3128 I CarrierServices: [77] drv.a: (PEv2-SM): DisabledState: event Timeout
-12-22 03:48:36.192  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.374ms
-12-22 03:48:38.250  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 14us total 4.068ms
-12-22 03:48:40.308  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.795ms
-12-22 03:48:42.373  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 16us total 5.666ms
-12-22 03:48:44.438  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.935ms
-12-22 03:48:46.497  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.827ms
-12-22 03:48:48.552  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.827ms
-12-22 03:48:50.608  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 3.975ms
-12-22 03:48:52.666  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.967ms
-12-22 03:48:54.725  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.037ms
-12-22 03:48:56.782  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.792ms
-12-22 03:48:58.839  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 3.881ms
-12-22 03:49:00.002   717   717 D KeyguardClockSwitch: Updating clock: 349
-12-22 03:49:00.896  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.933ms
-12-22 03:49:02.954  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.978ms
-12-22 03:49:04.520  1209  4919 E GCM     : Missing checkin config file
-12-22 03:49:04.520  1209  4919 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-22 03:49:05.012  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 12us total 3.793ms
-12-22 03:49:07.069  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.863ms
-12-22 03:49:09.127  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 17us total 4.066ms
-12-22 03:49:11.183  5238  5261 I om.alfareed.ap: Waiting for a blocking GC ProfileSaver
-12-22 03:49:11.184  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 11us total 4.629ms
-12-22 03:49:13.242  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 3.713ms
-12-22 03:49:15.300  5238  5280 I om.alfareed.ap: Explicit concurrent copying GC freed 4230(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2569KB/5138KB, paused 10us total 4.042ms
-12-22 03:49:15.861  5238  5263 E TestRunner: failed: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
-12-22 03:49:15.861  5238  5263 E TestRunner: ----- begin exception -----
-12-22 03:49:15.861  5238  5263 E TestRunner: org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at sun.misc.Unsafe.park(Native Method)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:299)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at org.junit.internal.runners.statements.FailOnTimeout$CallableStatement.call(FailOnTimeout.java:293)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-22 03:49:15.861  5238  5263 E TestRunner: 	at java.lang.Thread.run(Thread.java:923)
-12-22 03:49:15.861  5238  5263 E TestRunner: ----- end exception -----
-12-22 03:49:15.862  5238  5263 I TestRunner: finished: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-25 19:42:29.254  5294  5318 I TestRunner: started: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)
+12-25 19:42:29.270  5294  5332 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-25 19:42:29.277  5294  5322 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-25 19:42:29.281  5294  5322 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/352844
+12-25 19:42:29.283   432   481 D MediaBufferGroup: creating MemoryDealer
+12-25 19:42:29.287  5294  5335 D CCodec  : allocate(c2.android.raw.decoder)
+12-25 19:42:29.287   444   995 V C2Store : in init
+12-25 19:42:29.287   444   995 V C2Store : loading dll
+12-25 19:42:29.288  5294  5335 I CCodec  : Created component [c2.android.raw.decoder]
+12-25 19:42:29.288  5294  5335 D CCodecConfig: read media type: audio/raw
+12-25 19:42:29.289  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 19:42:29.290  5294  5335 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 19:42:29.291  5294  5335 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-25 19:42:29.291  5294  5335 D CCodecConfig: c2 config diff is Dict {
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-25 19:42:29.291  5294  5335 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-25 19:42:29.291  5294  5335 D CCodecConfig: }
+12-25 19:42:29.292  5294  5335 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-25 19:42:29.292  5294  5335 D CCodecConfig: no c2 equivalents for channel-mask
+12-25 19:42:29.292  5294  5335 D CCodecConfig: no c2 equivalents for track-id
+12-25 19:42:29.292  5294  5335 D CCodecConfig: no c2 equivalents for durationUs
+12-25 19:42:29.292  5294  5335 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-25 19:42:29.292  5294  5335 D CCodecConfig: no c2 equivalents for flags
+12-25 19:42:29.292  5294  5335 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 19:42:29.292  5294  5335 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t max-input-size = 65536
+12-25 19:42:29.292  5294  5335 D CCodec  :   string mime = "audio/raw"
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t pcm-encoding = 2
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.292  5294  5335 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.292  5294  5335 D CCodec  :   string mime = "audio/raw"
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t pcm-encoding = 2
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.292  5294  5335 D CCodec  :   int32_t channel-mask = 0
+12-25 19:42:29.292  5294  5335 D CCodec  : }
+12-25 19:42:29.293  5294  5335 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 19:42:29.293  5294  5335 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 19:42:29.293  5294  5335 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.293  5294  5335 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.293  5294  5335 D CCodecBufferChannel: [c2.android.raw.decoder#872] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-25 19:42:29.293   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.293   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.294  5294  5335 I CCodecBufferChannel: [c2.android.raw.decoder#872] Created output block pool with allocatorID 16 => poolID 27 - OK
+12-25 19:42:29.294  5294  5335 D CCodecBufferChannel: [c2.android.raw.decoder#872] Configured output block pool ids 27 => OK
+12-25 19:42:29.309   444  5336 D SimpleC2Component: Using output block pool with poolID 27 => got 27 - 0
+12-25 19:42:29.313  5294  5335 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.313   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.321  5294  5337 D CCodec  : allocate(c2.android.aac.encoder)
+12-25 19:42:29.321   444   995 V C2Store : in init
+12-25 19:42:29.321   444   995 V C2Store : loading dll
+12-25 19:42:29.322  5294  5337 I CCodec  : Created component [c2.android.aac.encoder]
+12-25 19:42:29.322  5294  5337 D CCodecConfig: read media type: audio/mp4a-latm
+12-25 19:42:29.323  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 19:42:29.323  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 19:42:29.323  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 19:42:29.324  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 19:42:29.324  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 19:42:29.324  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 19:42:29.325  5294  5337 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 19:42:29.326  5294  5337 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-25 19:42:29.326  5294  5337 D CCodecConfig: c2 config diff is Dict {
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-25 19:42:29.326  5294  5337 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-25 19:42:29.326  5294  5337 D CCodecConfig: }
+12-25 19:42:29.326  5294  5337 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-25 19:42:29.326  5294  5337 D CCodecConfig: no c2 equivalents for aac-profile
+12-25 19:42:29.326  5294  5337 D CCodecConfig: no c2 equivalents for flags
+12-25 19:42:29.326  5294  5337 D CCodecConfig: no c2 equivalents for encoder
+12-25 19:42:29.327  5294  5337 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
+12-25 19:42:29.327  5294  5337 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 4096
+12-25 19:42:29.327  5294  5337 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-25 19:42:29.327  5294  5337 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 19:42:29.327  5294  5337 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t aac-sbr-mode = 3
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t max-input-size = 16384
+12-25 19:42:29.327  5294  5337 D CCodec  :   string mime = "audio/raw"
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.327  5294  5337 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t aac-sbr-mode = 3
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t bitrate = 128000
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t level = 0
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t max-bitrate = 128000
+12-25 19:42:29.327  5294  5337 D CCodec  :   string mime = "audio/mp4a-latm"
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t profile = 2
+12-25 19:42:29.327  5294  5337 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.327  5294  5337 D CCodec  : }
+12-25 19:42:29.331  5294  5337 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 19:42:29.331  5294  5337 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 19:42:29.331  5294  5337 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.331  5294  5337 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.331  5294  5337 D CCodecBufferChannel: [c2.android.aac.encoder#459] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-25 19:42:29.332   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.332   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.332  5294  5337 I CCodecBufferChannel: [c2.android.aac.encoder#459] Created output block pool with allocatorID 16 => poolID 28 - OK
+12-25 19:42:29.333  5294  5337 D CCodecBufferChannel: [c2.android.aac.encoder#459] Configured output block pool ids 28 => OK
+12-25 19:42:29.334   444  5338 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
+12-25 19:42:29.335  5294  5322 D MPEG4Writer: PreAllocation enabled
+12-25 19:42:29.347  5294  5337 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.347   444   995 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.349   444  5338 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.349  5294  5329 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.351  5294  5322 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-25 19:42:29.379  5294  5322 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-25 19:42:29.379  5294  5322 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-25 19:42:29.379  5294  5322 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-25 19:42:29.379  5294  5340 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-25 19:42:29.384  5294  5341 I MPEG4Writer: setStartTimestampUs: 0
+12-25 19:42:29.384  5294  5341 I MPEG4Writer: Earliest track starting time: 0
+12-25 19:42:29.766  5294  5335 D CCodecBufferChannel: [c2.android.raw.decoder#872] MediaCodec discarded an unknown buffer
+12-25 19:42:29.766  5294  5335 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-25 19:42:29.766  5294  5335 D CCodecBufferChannel: [c2.android.raw.decoder#872] MediaCodec discarded an unknown buffer
+12-25 19:42:29.767  5294  5335 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 19:42:29.768   444  1048 V C2Store : in ~ComponentModule
+12-25 19:42:29.768   444  1048 V C2Store : unloading dll
+12-25 19:42:29.768   444  1048 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7960db3c1c58 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-25 19:42:29.769   444  5338 I C2SoftAacEnc: Correcting overlapping timestamp: last frame ended at 1999999us but current frame is starting at 0us. Using the last frame's end timestamp
+12-25 19:42:29.769  5294  5337 D CCodecBufferChannel: [c2.android.aac.encoder#459] MediaCodec discarded an unknown buffer
+12-25 19:42:29.769  5294  5337 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-25 19:42:29.769  5294  5337 D CCodecBufferChannel: [c2.android.aac.encoder#459] MediaCodec discarded an unknown buffer
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: reset()
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: Audio track stopping. Stop source
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: Audio track source stopping
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: Audio track source stopped
+12-25 19:42:29.770  5294  5341 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-25 19:42:29.770  5294  5341 I MPEG4Writer: Received total/0-length (86/0) buffers and encoded 86 frames. - Audio
+12-25 19:42:29.770  5294  5341 I MPEG4Writer: Audio track drift time: 0 us
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-25 19:42:29.770  5294  5339 D MPEG4Writer: 0 chunks are written in the last batch
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: WriterThread stopped. Status:0
+12-25 19:42:29.770  5294  5322 I MPEG4Writer: Adjust the moov start time from 0 us -> 0 us
+12-25 19:42:29.770  5294  5322 I MPEG4Writer: MOOV atom was written to the file
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: release()
+12-25 19:42:29.770  5294  5322 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:36950 mOffset:1049 mMdatEndOffset:35182 diff:1768
+12-25 19:42:29.771  5294  5322 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-25 19:42:29.771  5294  5322 D MPEG4Writer: Top 5 write durations(microseconds): #1:10 #2:11 #3:13 #4:26 #5:181
+12-25 19:42:29.771  5294  5322 D MPEG4Writer: reset()
+12-25 19:42:29.771  5294  5322 D MPEG4Writer: Audio track stopping. Stop source
+12-25 19:42:29.771  5294  5322 E MPEG4Writer: Stop() called but track is not started or stopped
+12-25 19:42:29.772  5294  5332 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
+12-25 19:42:29.773   444  1048 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 19:42:29.773   444  1048 V C2Store : in ~ComponentModule
+12-25 19:42:29.773   444  1048 V C2Store : unloading dll
+12-25 19:42:29.773  5294  5337 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 19:42:29.777  5294  5332 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/35182
+12-25 19:42:29.781  5294  5344 D CCodec  : allocate(c2.android.aac.decoder)
+12-25 19:42:29.781   444  1048 V C2Store : in init
+12-25 19:42:29.781   444  1048 V C2Store : loading dll
+12-25 19:42:29.782  5294  5344 I CCodec  : Created component [c2.android.aac.decoder]
+12-25 19:42:29.782  5294  5344 D CCodecConfig: read media type: audio/mp4a-latm
+12-25 19:42:29.783  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 19:42:29.784  5294  5344 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 19:42:29.786  5294  5344 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-25 19:42:29.786  5294  5344 D CCodecConfig: c2 config diff is Dict {
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-25 19:42:29.786  5294  5344 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-25 19:42:29.786  5294  5344 D CCodecConfig: }
+12-25 19:42:29.786  5294  5344 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-25 19:42:29.786  5294  5344 D CCodecConfig: no c2 equivalents for track-id
+12-25 19:42:29.786  5294  5344 D CCodecConfig: no c2 equivalents for durationUs
+12-25 19:42:29.786  5294  5344 D CCodecConfig: no c2 equivalents for language
+12-25 19:42:29.786  5294  5344 D CCodecConfig: no c2 equivalents for aac-profile
+12-25 19:42:29.786  5294  5344 D CCodecConfig: no c2 equivalents for flags
+12-25 19:42:29.787  5294  5344 D CCodecConfig: config failed => CORRUPTED
+12-25 19:42:29.787  5294  5344 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-25 19:42:29.787  5294  5344 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 19:42:29.787  5294  5344 D CCodec  : client requested max input size 392, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-25 19:42:29.787  5294  5344 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-25 19:42:29.788  5294  5344 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-target-ref-level = 64
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t level = 0
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t max-input-size = 8192
+12-25 19:42:29.788  5294  5344 D CCodec  :   string mime = "audio/mp4a-latm"
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t profile = 2
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.788  5294  5344 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t aac-target-ref-level = 64
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t channel-count = 2
+12-25 19:42:29.788  5294  5344 D CCodec  :   string mime = "audio/raw"
+12-25 19:42:29.788  5294  5344 D CCodec  :   int32_t sample-rate = 44100
+12-25 19:42:29.788  5294  5344 D CCodec  : }
+12-25 19:42:29.792  5294  5344 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 19:42:29.792  5294  5344 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 19:42:29.792  5294  5344 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 19:42:29.792  5294  5344 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.792  5294  5344 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.792  5294  5344 D CCodecBufferChannel: [c2.android.aac.decoder#55] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-25 19:42:29.793   444  1048 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.793   444  1048 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.793  5294  5344 I CCodecBufferChannel: [c2.android.aac.decoder#55] Created output block pool with allocatorID 16 => poolID 29 - OK
+12-25 19:42:29.793  5294  5344 D CCodecBufferChannel: [c2.android.aac.decoder#55] Configured output block pool ids 29 => OK
+12-25 19:42:29.793   444  5345 D SimpleC2Component: Using output block pool with poolID 29 => got 29 - 0
+12-25 19:42:29.794  5294  5344 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.794   444  1048 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.804   444  5345 I C2SoftAacDec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-25 19:42:29.828   444  5345 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.828  5294  5329 E FMQ     : grantorIdx must be less than 3
+12-25 19:42:29.828  5294  5344 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-25 19:42:29.828  5294  5344 D CCodecBuffers: [c2.android.aac.decoder#55:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t channel-count = 2
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   string mime = "audio/raw"
+12-25 19:42:29.828  5294  5344 D CCodecBuffers:   int32_t sample-rate = 44100
+12-25 19:42:29.828  5294  5344 D CCodecBuffers: }
+12-25 19:42:30.585  5294  5312 I om.alfareed.ap: Waiting for a blocking GC Explicit
+12-25 19:42:30.594  5294  5312 I om.alfareed.ap: WaitForGcToComplete blocked Explicit on ClassLinker for 8.633ms
+12-25 19:42:30.606  5294  5312 I om.alfareed.ap: Explicit concurrent copying GC freed 1749(121KB) AllocSpace objects, 7(3500KB) LOS objects, 49% free, 4455KB/8910KB, paused 15us total 12.326ms
+12-25 19:42:30.792  5294  5344 D CCodecBufferChannel: [c2.android.aac.decoder#55] MediaCodec discarded an unknown buffer
+12-25 19:42:30.796  5294  5344 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 19:42:30.796   444  1048 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 19:42:30.797  5294  5332 I ConvertAndroidTest: CONVERT target=M4A mime=audio/mp4a-latm rate=44100 ch=2 durationMs=1996 decodedSeconds=1.9969160997732427 rms=0.3900413648574395 bytes=35182 ms=496
+12-25 19:42:30.797   444  1048 V C2Store : in ~ComponentModule
+12-25 19:42:30.797   444  1048 V C2Store : unloading dll
+12-25 19:42:30.798  5294  5318 I TestRunner: finished: wavToM4aIsPlayable(com.alfareed.app.ConvertAndroidTest)

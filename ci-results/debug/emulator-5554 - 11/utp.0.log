@@ -28,30 +28,7 @@ INFO: Uninstalling com.alfareed.app for device emulator-5554.
 INFO: Uninstalling com.alfareed.app.test for device emulator-5554.
 INFO: Execute com.alfareed.app.BotDeviceAndroidTest.theDeviceBlockCarriesMakerModelAndType: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToAiffWritesAReadableHeader: PASSED
-SEVERE: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: FAILED
-org.junit.runners.model.TestTimedOutException: org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
-at sun.misc.Unsafe.park(Native Method)
-at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
-at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
-at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
-at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
-at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
-
-org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
-at sun.misc.Unsafe.park(Native Method)
-at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
-at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
-at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.ConvertAndroidTest.check(ConvertAndroidTest.kt:100)
-at com.alfareed.app.ConvertAndroidTest.check$default(ConvertAndroidTest.kt:95)
-at com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable(ConvertAndroidTest.kt:133)
+INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToMp3IsPlayable: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToFlacWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToWavKeepsTheAudio: PASSED
@@ -59,13 +36,49 @@ INFO: Execute com.alfareed.app.DenoiseAndroidTest.modelDecryptsAndTheSessionRuns
 INFO: Execute com.alfareed.app.DenoiseAndroidTest.denoiseWritesSaneAudio: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogCopyReachesTheClipboard: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogIsWrittenInTheReferenceFormat: PASSED
-INFO: Execute com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens: PASSED
+SEVERE: Execute com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens: FAILED
+java.lang.AssertionError: java.lang.AssertionError: the settings screen must show مجلد الحفظ
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:85)
+
+java.lang.AssertionError: the settings screen must show مجلد الحفظ
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:85)
 INFO: Execute com.alfareed.app.MossAndroidTest.theFrequencyToolMatchesTheProgramsStem: PASSED
-INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage: PASSED
+SEVERE: Execute com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage: FAILED
+java.lang.AssertionError: java.lang.AssertionError: a three second file must be refused, not separated: ''
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage(SeparationChannelAndroidTest.kt:209)
+
+java.lang.AssertionError: a three second file must be refused, not separated: ''
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage(SeparationChannelAndroidTest.kt:209)
 INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aFourSecondClipSeparatesWithTwoChannels: PASSED
 INFO: Execute com.alfareed.app.SeparationMemoryAndroidTest.theSeparationPeakAcrossProviders: PASSED
-INFO: Execute com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals: PASSED
-INFO: Execute com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives: PASSED
+SEVERE: Execute com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals: FAILED
+java.lang.AssertionError: java.lang.AssertionError: the vocals must match the 4 s reference: -10.690311426172151 dB
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:367)
+
+java.lang.AssertionError: the vocals must match the 4 s reference: -10.690311426172151 dB
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals(SeparationReferenceAndroidTest.kt:367)
+SEVERE: Execute com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives: FAILED
+java.lang.AssertionError: java.lang.AssertionError: the last second of 13.0 s must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:144)
+
+java.lang.AssertionError: the last second of 13.0 s must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:144)
 INFO: Execute com.alfareed.app.SincResamplerAndroidTest.theDeviceResamplesWithLibsamplerate: PASSED
 INFO: Execute com.alfareed.app.SincStreamAndroidTest.chunkedMatchesOneShot: PASSED
 INFO: Execute com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture: PASSED
