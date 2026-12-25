@@ -1,83 +1,189 @@
-12-25 21:03:38.474  4941  4960 I TestRunner: started: aThreeSecondFileIsRejectedWithAClearMessage(com.alfareed.app.SeparationChannelAndroidTest)
-12-25 21:03:38.653  4941  4967 I om.alfareed.ap: Explicit concurrent copying GC freed 22212(6474KB) AllocSpace objects, 178(16MB) LOS objects, 49% free, 4360KB/8720KB, paused 8us total 11.551ms
-12-25 21:03:40.725  4941  4967 I om.alfareed.ap: Explicit concurrent copying GC freed 221(56KB) AllocSpace objects, 177(11MB) LOS objects, 49% free, 6000KB/11MB, paused 9us total 9.309ms
-12-25 21:03:40.725  4941  4953 I om.alfareed.ap: WaitForGcToComplete blocked Background on HeapTrim for 8.901ms
-12-25 21:03:42.195  4941  4964 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
-12-25 21:03:42.200  4941  4964 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
-12-25 21:03:42.205   426  4746 D MediaBufferGroup: creating MemoryDealer
-12-25 21:03:42.206  4941  5162 D CCodec  : allocate(c2.android.raw.decoder)
-12-25 21:03:42.206   438   438 V C2Store : in init
-12-25 21:03:42.206   438   438 V C2Store : loading dll
-12-25 21:03:42.206  4941  5162 I CCodec  : Created component [c2.android.raw.decoder]
-12-25 21:03:42.206  4941  5162 D CCodecConfig: read media type: audio/raw
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-25 21:03:42.207  4941  5162 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-25 21:03:42.207  4941  5162 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-25 21:03:42.207  4941  5162 D CCodecConfig: c2 config diff is Dict {
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-25 21:03:42.207  4941  5162 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-25 21:03:42.207  4941  5162 D CCodecConfig: }
-12-25 21:03:42.208  4941  5162 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-25 21:03:42.208  4941  5162 D CCodecConfig: no c2 equivalents for channel-mask
-12-25 21:03:42.208  4941  5162 D CCodecConfig: no c2 equivalents for track-id
-12-25 21:03:42.208  4941  5162 D CCodecConfig: no c2 equivalents for durationUs
-12-25 21:03:42.208  4941  5162 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-25 21:03:42.208  4941  5162 D CCodecConfig: no c2 equivalents for flags
-12-25 21:03:42.208  4941  5162 W Codec2Client: query -- param skipped: index = 1107298332.
-12-25 21:03:42.208  4941  5162 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t channel-count = 2
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t max-input-size = 65536
-12-25 21:03:42.208  4941  5162 D CCodec  :   string mime = "audio/raw"
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t pcm-encoding = 2
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t sample-rate = 44100
-12-25 21:03:42.208  4941  5162 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t channel-count = 2
-12-25 21:03:42.208  4941  5162 D CCodec  :   string mime = "audio/raw"
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t pcm-encoding = 2
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t sample-rate = 44100
-12-25 21:03:42.208  4941  5162 D CCodec  :   int32_t channel-mask = 0
-12-25 21:03:42.208  4941  5162 D CCodec  : }
-12-25 21:03:42.209  4941  5162 W Codec2Client: query -- param skipped: index = 1342179345.
-12-25 21:03:42.209  4941  5162 W Codec2Client: query -- param skipped: index = 2415921170.
-12-25 21:03:42.209  4941  5162 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.209  4941  5162 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.209  4941  5162 D CCodecBufferChannel: [c2.android.raw.decoder#823] Created input block pool with allocatorID 16 => poolID 27 - OK (0)
-12-25 21:03:42.209   438   482 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.210   438   482 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.210  4941  5162 I CCodecBufferChannel: [c2.android.raw.decoder#823] Created output block pool with allocatorID 16 => poolID 36 - OK
-12-25 21:03:42.210  4941  5162 D CCodecBufferChannel: [c2.android.raw.decoder#823] Configured output block pool ids 36 => OK
-12-25 21:03:42.223   438  5163 D SimpleC2Component: Using output block pool with poolID 36 => got 36 - 0
-12-25 21:03:42.228  4941  5162 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.228   438   482 E FMQ     : grantorIdx must be less than 3
-12-25 21:03:42.259  4941  4971 D BufferPoolAccessor2.0: bufferpool2 0x7b763af53928 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/18 (fetch/transfer)
-12-25 21:03:42.259  4941  4971 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-25 21:03:42.259   438   908 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 0
-12-25 21:03:42.298  4941  5162 D CCodecBufferChannel: [c2.android.raw.decoder#823] MediaCodec discarded an unknown buffer
-12-25 21:03:42.298  4941  5162 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-25 21:03:42.298  4941  5162 D CCodecBufferChannel: [c2.android.raw.decoder#823] MediaCodec discarded an unknown buffer
-12-25 21:03:42.299  4941  5162 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-25 21:03:42.299   438   482 V C2Store : in ~ComponentModule
-12-25 21:03:42.299   438   482 V C2Store : unloading dll
-12-25 21:03:42.300   438   997 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x71a5a0f79c28 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-25 21:03:42.303  4941  4964 I SEPIN   : decoded frames=132300 rms=0.11129517177541427 src_rate=44100 src_channels=2 samples=264600
-12-25 21:03:42.838  4941  4967 I om.alfareed.ap: Explicit concurrent copying GC freed 1694(107KB) AllocSpace objects, 25(10MB) LOS objects, 49% free, 12MB/24MB, paused 12us total 9.155ms
-12-25 21:03:43.091  1364  3778 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-25 21:03:43.091  1364  3778 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-25 21:03:43.096  1364  2427 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-25 21:03:43.097  1364  2427 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-25 21:03:43.097  1364  3778 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-25 21:03:43.259  4941  4971 D BufferPoolAccessor2.0: evictor expired: 9, evicted: 0
-12-25 21:03:43.260   438   908 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-25 21:03:44.133  4941  5153 I SeparationChannelTest: SEPSHORT frames=132300 message=الملف قصير جدًا. يجب ألا يقل عن 4 ثوانٍ.
-12-25 21:03:44.133  4941  4960 I TestRunner: finished: aThreeSecondFileIsRejectedWithAClearMessage(com.alfareed.app.SeparationChannelAndroidTest)
+12-25 21:38:56.224  4935  4960 I TestRunner: started: aThreeSecondFileIsRejectedWithAClearMessage(com.alfareed.app.SeparationChannelAndroidTest)
+12-25 21:38:56.255   497   535 I ActivityTaskManager: Displayed com.alfareed.app.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +852ms
+12-25 21:38:56.285   285   285 I Zygote  : Process 3540 exited due to signal 9 (Killed)
+12-25 21:38:56.318   497   538 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 3540 in 43ms
+12-25 21:38:56.341  5084  5090 W dex2oat32: Verification of void androidx.compose.material3.internal.TextFieldImplKt$CommonDecorationBox$3$decoratedPrefix$1.invoke(androidx.compose.runtime.Composer, int) took 102.067ms (3977.76 bytecodes/s) (6536B approximate peak alloc)
+12-25 21:38:56.626   714   734 I ndroid.systemu: NativeAlloc concurrent copying GC freed 1885(153KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 7647KB/14MB, paused 31us total 436.654ms
+12-25 21:38:56.691   354   354 E Layer   : [Surface(name=Task=10)/@0xed48a2d - animation-leash#0] No local sync point found
+12-25 21:38:56.691   354   354 E Layer   : [Surface(name=Task=10)/@0xed48a2d - animation-leash#0] No local sync point found
+12-25 21:38:56.691   354   354 E Layer   : [Surface(name=Task=1)/@0xe2043 - animation-leash#0] No local sync point found
+12-25 21:38:56.691   354   354 E Layer   : [Surface(name=Task=1)/@0xe2043 - animation-leash#0] No local sync point found
+12-25 21:38:56.697  2073  2185 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-25 21:38:56.730  5084  5090 W dex2oat32: Verification of void androidx.compose.ui.window.AndroidDialog_androidKt$Dialog$dialog$1$1$1.invoke(androidx.compose.runtime.Composer, int) took 227.360ms (369.46 bytecodes/s) (2256B approximate peak alloc)
+12-25 21:38:56.745  2073  2073 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-25 21:38:56.771  2073  2206 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-25 21:38:56.775  2073  2185 I TngMinusOneSync: Syncing TNG:-1
+12-25 21:38:56.836  5084  5084 W dex2oat32: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-25 21:38:56.859  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 49914(6638KB) AllocSpace objects, 0(0B) LOS objects, 99% free, 12KB/1548KB, paused 47us total 11.113ms
+12-25 21:38:56.862  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 279(46KB) AllocSpace objects, 0(0B) LOS objects, 99% free, 13KB/1549KB, paused 7us total 1.202ms
+12-25 21:38:56.879  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 1626(223KB) AllocSpace objects, 0(0B) LOS objects, 99% free, 14KB/1550KB, paused 8us total 1.225ms
+12-25 21:38:56.884  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 390(78KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 16KB/1552KB, paused 6us total 1.189ms
+12-25 21:38:56.888  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 302(46KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 18KB/1554KB, paused 6us total 1.071ms
+12-25 21:38:56.891  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 149(30KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 19KB/1555KB, paused 6us total 1.077ms
+12-25 21:38:56.894  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 159(30KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 20KB/1556KB, paused 6us total 1.292ms
+12-25 21:38:56.899  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 342(46KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 22KB/1558KB, paused 7us total 1.170ms
+12-25 21:38:56.917  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 936(145KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 24KB/1560KB, paused 9us total 2.923ms
+12-25 21:38:56.942  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 1091(198KB) AllocSpace objects, 0(0B) LOS objects, 98% free, 26KB/1562KB, paused 9us total 1.420ms
+12-25 21:38:56.980   497  5130 D HostConnection: HostConnection::get() New Host Connection established 0x740c8c5e0c10, tid 5130
+12-25 21:38:56.985   497  5130 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-25 21:38:56.987   497  5130 D EGL_emulation: eglCreateContext: 0x740c7c6bc2e0: maj 3 min 0 rcv 3
+12-25 21:38:56.988   497  5130 D EGL_emulation: eglMakeCurrent: 0x740c7c6bc2e0: ver 3 0 (tinfo 0x740c1c6eba00) (first time)
+12-25 21:38:57.004  4935  4951 I om.alfareed.ap: Explicit concurrent copying GC freed 19088(883KB) AllocSpace objects, 4(84KB) LOS objects, 49% free, 4790KB/9581KB, paused 12us total 36.465ms
+12-25 21:38:57.008  4935  4970 D BufferPoolAccessor2.0: bufferpool2 0x740cdc6030f8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:38:57.008  4935  4970 D BufferPoolAccessor2.0: bufferpool2 0x740cdc603598 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:38:57.008  4935  4970 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-25 21:38:57.015  4935  4949 W System  : A resource failed to call release.
+12-25 21:38:57.016   443   888 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-25 21:38:57.310  5084  5084 I dex2oat32: Explicit concurrent copying GC freed 13607(1846KB) AllocSpace objects, 0(0B) LOS objects, 97% free, 35KB/1571KB, paused 8us total 2.698ms
+12-25 21:38:57.319  5084  5084 I dex2oat32: dex2oat took 4.038s (1.659s cpu) (threads: 2) arena alloc=0B (0B) java alloc=35KB (36600B) native alloc=6878KB (7043392B) free=1734KB (1775760B) swap=16MB (16777216B)
+12-25 21:38:57.325   425   512 V installd: DexInv: --- END '/data/app/~~GX6biJWGm9YxrJxqAr-DoQ==/com.alfareed.app-Jv6IDPMnmTMrK7lQLJcD8g==/base.apk' (success) ---
+12-25 21:38:57.331   497  5067 I system_server: The ClassLoaderContext is a special shared library.
+12-25 21:38:57.349   497  5067 I chatty  : uid=1000(system) BackgroundDexOp identical 16 lines
+12-25 21:38:57.349   497  5067 I system_server: The ClassLoaderContext is a special shared library.
+12-25 21:38:57.350   497  5067 I BackgroundDexOptService: Pinning optimized code {com.alfareed.app.test, android, com.alfareed.app}
+12-25 21:38:57.350   497  5067 D IorapForwardingService: onPackagesUpdated: com.alfareed.app.test
+12-25 21:38:57.351   497  5067 D IorapForwardingService: onPackagesUpdated: android
+12-25 21:38:57.351   497  5067 D IorapForwardingService: onPackagesUpdated: com.alfareed.app
+12-25 21:38:57.510   417   417 I perfetto: probes_producer.cc:329  Producer stop (id=5)
+12-25 21:38:57.510   418   418 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-25 21:38:57.518   418   418 I perfetto: ng_service_impl.cc:1948 Tracing session 5 ended, total sessions:1
+12-25 21:38:58.682  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 21:38:58.682  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 21:38:59.115  4935  4951 I om.alfareed.ap: Explicit concurrent copying GC freed 510(70KB) AllocSpace objects, 30(2040KB) LOS objects, 49% free, 5691KB/11MB, paused 9us total 8.706ms
+12-25 21:38:59.206  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 21:38:59.206  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 21:38:59.756  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 21:38:59.756  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 21:39:00.001   714   714 D KeyguardClockSwitch: Updating clock: 939
+12-25 21:39:00.013   714   714 D KeyguardClockSwitch: Updating clock: 939
+12-25 21:39:00.246   285   285 I Zygote  : Process 4329 exited due to signal 9 (Killed)
+12-25 21:39:00.246   497   541 E libprocessgroup: AddTidToCgroup failed to write '5159'; fd=119: Invalid argument
+12-25 21:39:00.246   497   541 E libprocessgroup: Failed to add task into cgroup
+12-25 21:39:00.246   497   541 W libprocessgroup: ExecuteForTask failed for aggregate profile: Invalid argument
+12-25 21:39:00.278   497   538 I libprocessgroup: Successfully killed process cgroup uid 10114 pid 4329 in 41ms
+12-25 21:39:00.284   417   417 I perfetto: probes_producer.cc:329  Producer stop (id=6)
+12-25 21:39:00.285   417   417 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-25 21:39:00.285   418   418 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-25 21:39:00.288   418   418 I perfetto: ng_service_impl.cc:1948 Tracing session 6 ended, total sessions:0
+12-25 21:39:00.314   285   285 I Zygote  : Process 4271 exited due to signal 9 (Killed)
+12-25 21:39:00.323   497   538 I libprocessgroup: Successfully killed process cgroup uid 10114 pid 4271 in 44ms
+12-25 21:39:01.188  4935  4951 I om.alfareed.ap: Explicit concurrent copying GC freed 112(48KB) AllocSpace objects, 49(3284KB) LOS objects, 49% free, 5342KB/10MB, paused 9us total 10.598ms
+12-25 21:39:01.305   497   593 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-25 21:39:01.315   497   535 E system_server: No package ID 7f found for ID 0x7f080205.
+12-25 21:39:01.315   497   535 E system_server: No package ID 7f found for ID 0x7f130252.
+12-25 21:39:01.323  1045  1045 D CarrierSvcBindHelper: No carrier app for: 0
+12-25 21:39:01.326  1171  4858 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-25 21:39:01.333  1171  5167 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-25 21:39:01.373   725  4775 I PermissionControllerServiceImpl: Updating user sensitive for uid 10136
+12-25 21:39:01.397  1559  2397 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-25 21:39:01.434  1559  2278 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 21:39:01.497  1559  2278 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 21:39:01.499  1559  2397 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-25 21:39:01.502  1559  2255 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 21:39:01.507  1559  2255 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 21:39:01.535   497   645 W LastMileLogger: Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+12-25 21:39:01.535   497   645 W LastMileLogger: Failed to read event trace: /sys/kernel/debug/tracing/instances/wifi/trace
+12-25 21:39:01.626  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 21:39:01.626  1416  1482 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 21:39:02.098  4935  4966 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
+12-25 21:39:02.106  4935  4966 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/529244
+12-25 21:39:02.114   430  1090 D MediaBufferGroup: creating MemoryDealer
+12-25 21:39:02.116  4935  5184 D CCodec  : allocate(c2.android.raw.decoder)
+12-25 21:39:02.116   443   999 V C2Store : in init
+12-25 21:39:02.116   443   999 V C2Store : loading dll
+12-25 21:39:02.118  4935  5184 I CCodec  : Created component [c2.android.raw.decoder]
+12-25 21:39:02.119  4935  5184 D CCodecConfig: read media type: audio/raw
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 21:39:02.120  4935  5184 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 21:39:02.121  4935  5184 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-25 21:39:02.121  4935  5184 D CCodecConfig: c2 config diff is Dict {
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-25 21:39:02.121  4935  5184 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-25 21:39:02.121  4935  5184 D CCodecConfig: }
+12-25 21:39:02.122  4935  5184 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-25 21:39:02.122  4935  5184 D CCodecConfig: no c2 equivalents for channel-mask
+12-25 21:39:02.122  4935  5184 D CCodecConfig: no c2 equivalents for track-id
+12-25 21:39:02.122  4935  5184 D CCodecConfig: no c2 equivalents for durationUs
+12-25 21:39:02.122  4935  5184 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-25 21:39:02.122  4935  5184 D CCodecConfig: no c2 equivalents for flags
+12-25 21:39:02.122  4935  5184 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 21:39:02.122  4935  5184 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t channel-count = 2
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t max-input-size = 65536
+12-25 21:39:02.122  4935  5184 D CCodec  :   string mime = "audio/raw"
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t pcm-encoding = 2
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t sample-rate = 44100
+12-25 21:39:02.122  4935  5184 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t channel-count = 2
+12-25 21:39:02.122  4935  5184 D CCodec  :   string mime = "audio/raw"
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t pcm-encoding = 2
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t sample-rate = 44100
+12-25 21:39:02.122  4935  5184 D CCodec  :   int32_t channel-mask = 0
+12-25 21:39:02.122  4935  5184 D CCodec  : }
+12-25 21:39:02.123  4935  5184 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 21:39:02.124  4935  5184 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 21:39:02.124  4935  5184 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.124  4935  5184 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.124   443   999 D BufferPoolAccessor2.0: bufferpool2 0x7a41ad444bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 78/86 (recycle/alloc) - 8/86 (fetch/transfer)
+12-25 21:39:02.124   443   999 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a41ad444bc8 cached: 0/0M, 0/0% in use; allocs: 86, 91% recycled; transfers: 86, 91% unfetched
+12-25 21:39:02.124   443   999 D BufferPoolAccessor2.0: bufferpool2 0x7a41ad44a3a8 : 0(0 size) total buffers - 0(0 size) used buffers - 84/86 (recycle/alloc) - 2/86 (fetch/transfer)
+12-25 21:39:02.124   443   999 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a41ad44a3a8 cached: 0/0M, 0/0% in use; allocs: 86, 98% recycled; transfers: 86, 98% unfetched
+12-25 21:39:02.125  4935  5184 D CCodecBufferChannel: [c2.android.raw.decoder#271] Created input block pool with allocatorID 16 => poolID 26 - OK (0)
+12-25 21:39:02.125   443   483 D BufferPoolAccessor2.0: bufferpool2 0x7a41ad449cb8 : 0(0 size) total buffers - 0(0 size) used buffers - 77/79 (recycle/alloc) - 2/79 (fetch/transfer)
+12-25 21:39:02.125   443   483 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a41ad449cb8 cached: 0/0M, 0/0% in use; allocs: 79, 97% recycled; transfers: 79, 97% unfetched
+12-25 21:39:02.125   443   974 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.125   443   974 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc601e78 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc601e78 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc5ff978 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 5/22 (fetch/transfer)
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc5ff978 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 77% unfetched
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc6009a8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-25 21:39:02.125  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc6009a8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc6012e8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/88 (fetch/transfer)
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc6012e8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 88, 93% unfetched
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc603ed8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc603ed8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc603a38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/156 (fetch/transfer)
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc603a38 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 156, 97% unfetched
+12-25 21:39:02.126  4935  5184 I CCodecBufferChannel: [c2.android.raw.decoder#271] Created output block pool with allocatorID 16 => poolID 35 - OK
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc605ce8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:39:02.126  4935  5184 D CCodecBufferChannel: [c2.android.raw.decoder#271] Configured output block pool ids 35 => OK
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc605ce8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc603598 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc603598 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: bufferpool2 0x740cdc6030f8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/22 (fetch/transfer)
+12-25 21:39:02.126  4935  4971 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x740cdc6030f8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 22, 82% unfetched
+12-25 21:39:02.142   443  5185 D SimpleC2Component: Using output block pool with poolID 35 => got 35 - 0
+12-25 21:39:02.147  4935  5184 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.147   443   999 E FMQ     : grantorIdx must be less than 3
+12-25 21:39:02.220  4935  5184 D CCodecBufferChannel: [c2.android.raw.decoder#271] MediaCodec discarded an unknown buffer
+12-25 21:39:02.220  4935  5184 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-25 21:39:02.220  4935  5184 D CCodecBufferChannel: [c2.android.raw.decoder#271] MediaCodec discarded an unknown buffer
+12-25 21:39:02.221  4935  5184 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 21:39:02.221   443   999 V C2Store : in ~ComponentModule
+12-25 21:39:02.221   443   999 V C2Store : unloading dll
+12-25 21:39:02.223   443   999 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a41ad446c28 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-25 21:39:02.226  4935  4966 I SEPIN   : decoded frames=132300 rms=0.11129517177541427 src_rate=44100 src_channels=2 samples=264600
+12-25 21:39:02.500  1559  2255 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-25 21:39:02.505  1559  2255 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-25 21:39:02.513  1559  2255 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-25 21:39:02.513  1559  2255 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-25 21:39:02.624  1559  2267 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
+12-25 21:39:02.624  1559  2267 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
+12-25 21:39:02.631  1559  2255 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
+12-25 21:39:02.631  1559  2255 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
+12-25 21:39:02.634  1559  2267 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
+12-25 21:39:03.266  4935  4951 I om.alfareed.ap: Explicit concurrent copying GC freed 1649(106KB) AllocSpace objects, 22(4700KB) LOS objects, 49% free, 12MB/24MB, paused 10us total 10.309ms
+12-25 21:39:04.474  4935  5134 I SeparationChannelTest: SEPSHORT frames=132300 message=الملف قصير جدًا. يجب ألا يقل عن 4 ثوانٍ.
+12-25 21:39:04.474  4935  4960 I TestRunner: finished: aThreeSecondFileIsRejectedWithAClearMessage(com.alfareed.app.SeparationChannelAndroidTest)
