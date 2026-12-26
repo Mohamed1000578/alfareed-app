@@ -1,20 +1,20 @@
-# 2026-12-26T14:51:41.381756015Z:
+# 2026-12-26T15:38:49.270876057Z:
 test_suite_meta_data {
-  scheduled_test_case_count: 26
+  scheduled_test_case_count: 31
 }
-test_status: PASSED
+test_status: FAILED
 test_result {
   test_case {
     test_class: "BotDeviceAndroidTest"
     test_package: "com.alfareed.app"
     test_method: "theDeviceBlockCarriesMakerModelAndType"
     start_time {
-      seconds: 1798295583
-      nanos: 984000000
+      seconds: 1798298419
+      nanos: 862000000
     }
     end_time {
-      seconds: 1798295584
-      nanos: 14000000
+      seconds: 1798298419
+      nanos: 897000000
     }
   }
   test_status: PASSED
@@ -57,16 +57,281 @@ test_result {
 }
 test_result {
   test_case {
+    test_class: "BotDohAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "aRequestReachesTheServerOverTheResolvedAddress"
+    start_time {
+      seconds: 1798298419
+      nanos: 910000000
+    }
+    end_time {
+      seconds: 1798298419
+      nanos: 914000000
+    }
+  }
+  test_status: FAILED
+  error {
+    error_message: "java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)\nat libcore.io.IoBridge.connect(IoBridge.java:142)\nat java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)\nat java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)\nat java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)\nat java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)\nat java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)\nat java.net.Socket.connect(Socket.java:621)\nat com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)\nat com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)\nat com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)\n... 8 trimmed\nCaused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)\nat libcore.io.Linux.connect(Native Method)\nat libcore.io.ForwardingOs.connect(ForwardingOs.java:94)\nat libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)\nat libcore.io.ForwardingOs.connect(ForwardingOs.java:94)\nat libcore.io.IoBridge.connectErrno(IoBridge.java:173)\nat libcore.io.IoBridge.connect(IoBridge.java:134)\n... 18 more\n"
+    error_type: "android.system.ErrnoException"
+    stack_trace: "java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)\nat libcore.io.IoBridge.connect(IoBridge.java:142)\nat java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)\nat java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)\nat java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)\nat java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)\nat java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)\nat java.net.Socket.connect(Socket.java:621)\nat com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)\nat com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)\nat com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)\n... 8 trimmed\nCaused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)\nat libcore.io.Linux.connect(Native Method)\nat libcore.io.ForwardingOs.connect(ForwardingOs.java:94)\nat libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)\nat libcore.io.ForwardingOs.connect(ForwardingOs.java:94)\nat libcore.io.IoBridge.connectErrno(IoBridge.java:173)\nat libcore.io.IoBridge.connect(IoBridge.java:134)\n... 18 more\n"
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotDohAndroidTest-aRequestReachesTheServerOverTheResolvedAddress.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BotDohAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "theBotHostResolvesWithoutTheSystemResolver"
+    start_time {
+      seconds: 1798298419
+      nanos: 918000000
+    }
+    end_time {
+      seconds: 1798298419
+      nanos: 919000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotDohAndroidTest-theBotHostResolvesWithoutTheSystemResolver.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BotHttpAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "otherRecordTypesAreIgnored"
+    start_time {
+      seconds: 1798298419
+      nanos: 921000000
+    }
+    end_time {
+      seconds: 1798298419
+      nanos: 922000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotHttpAndroidTest-otherRecordTypesAreIgnored.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BotHttpAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "aReplyWithoutAnswersGivesNothing"
+    start_time {
+      seconds: 1798298419
+      nanos: 925000000
+    }
+    end_time {
+      seconds: 1798298419
+      nanos: 926000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotHttpAndroidTest-aReplyWithoutAnswersGivesNothing.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "BotHttpAndroidTest"
+    test_package: "com.alfareed.app"
+    test_method: "aCloudflareAnswerGivesItsAddresses"
+    start_time {
+      seconds: 1798298419
+      nanos: 928000000
+    }
+    end_time {
+      seconds: 1798298419
+      nanos: 929000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotHttpAndroidTest-aCloudflareAnswerGivesItsAddresses.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
     test_class: "ConvertAndroidTest"
     test_package: "com.alfareed.app"
     test_method: "wavToAiffWritesAReadableHeader"
     start_time {
-      seconds: 1798295584
-      nanos: 29000000
+      seconds: 1798298419
+      nanos: 930000000
     }
     end_time {
-      seconds: 1798295584
-      nanos: 130000000
+      seconds: 1798298420
+      nanos: 82000000
     }
   }
   test_status: PASSED
@@ -113,12 +378,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToM4aIsPlayable"
     start_time {
-      seconds: 1798295584
-      nanos: 133000000
+      seconds: 1798298420
+      nanos: 84000000
     }
     end_time {
-      seconds: 1798295585
-      nanos: 465000000
+      seconds: 1798298421
+      nanos: 389000000
     }
   }
   test_status: PASSED
@@ -165,12 +430,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToMp3IsPlayable"
     start_time {
-      seconds: 1798295585
-      nanos: 467000000
+      seconds: 1798298421
+      nanos: 393000000
     }
     end_time {
-      seconds: 1798295585
-      nanos: 869000000
+      seconds: 1798298421
+      nanos: 745000000
     }
   }
   test_status: PASSED
@@ -217,12 +482,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToFlacWritesAReadableHeader"
     start_time {
-      seconds: 1798295585
-      nanos: 875000000
+      seconds: 1798298421
+      nanos: 746000000
     }
     end_time {
-      seconds: 1798295585
-      nanos: 951000000
+      seconds: 1798298421
+      nanos: 823000000
     }
   }
   test_status: PASSED
@@ -269,12 +534,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "wavToWavKeepsTheAudio"
     start_time {
-      seconds: 1798295585
-      nanos: 953000000
+      seconds: 1798298421
+      nanos: 824000000
     }
     end_time {
-      seconds: 1798295586
-      nanos: 107000000
+      seconds: 1798298422
+      nanos: 1000000
     }
   }
   test_status: PASSED
@@ -321,12 +586,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "modelDecryptsAndTheSessionRuns"
     start_time {
-      seconds: 1798295586
-      nanos: 109000000
+      seconds: 1798298422
+      nanos: 3000000
     }
     end_time {
-      seconds: 1798295586
-      nanos: 235000000
+      seconds: 1798298422
+      nanos: 179000000
     }
   }
   test_status: PASSED
@@ -373,12 +638,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "denoiseWritesSaneAudio"
     start_time {
-      seconds: 1798295586
-      nanos: 237000000
+      seconds: 1798298422
+      nanos: 181000000
     }
     end_time {
-      seconds: 1798295586
-      nanos: 915000000
+      seconds: 1798298422
+      nanos: 833000000
     }
   }
   test_status: PASSED
@@ -425,12 +690,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theLogCopyReachesTheClipboard"
     start_time {
-      seconds: 1798295586
-      nanos: 917000000
+      seconds: 1798298422
+      nanos: 835000000
     }
     end_time {
-      seconds: 1798295586
-      nanos: 918000000
+      seconds: 1798298422
+      nanos: 836000000
     }
   }
   test_status: PASSED
@@ -477,12 +742,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theLogIsWrittenInTheReferenceFormat"
     start_time {
-      seconds: 1798295586
-      nanos: 919000000
+      seconds: 1798298422
+      nanos: 839000000
     }
     end_time {
-      seconds: 1798295586
-      nanos: 920000000
+      seconds: 1798298422
+      nanos: 839000000
     }
   }
   test_status: PASSED
@@ -529,12 +794,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "everyScreenInTheOptionsMenuOpens"
     start_time {
-      seconds: 1798295586
-      nanos: 921000000
+      seconds: 1798298422
+      nanos: 840000000
     }
     end_time {
-      seconds: 1798295589
-      nanos: 217000000
+      seconds: 1798298425
+      nanos: 111000000
     }
   }
   test_status: PASSED
@@ -581,12 +846,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theFrequencyToolMatchesTheProgramsStem"
     start_time {
-      seconds: 1798295589
-      nanos: 223000000
+      seconds: 1798298425
+      nanos: 125000000
     }
     end_time {
-      seconds: 1798295605
-      nanos: 842000000
+      seconds: 1798298441
+      nanos: 920000000
     }
   }
   test_status: PASSED
@@ -633,12 +898,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "aThreeSecondFileIsRejectedWithAClearMessage"
     start_time {
-      seconds: 1798295605
-      nanos: 844000000
+      seconds: 1798298441
+      nanos: 922000000
     }
     end_time {
-      seconds: 1798295610
-      nanos: 535000000
+      seconds: 1798298446
+      nanos: 767000000
     }
   }
   test_status: PASSED
@@ -685,12 +950,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "aFourSecondClipSeparatesWithTwoChannels"
     start_time {
-      seconds: 1798295610
-      nanos: 536000000
+      seconds: 1798298446
+      nanos: 768000000
     }
     end_time {
-      seconds: 1798295636
-      nanos: 316000000
+      seconds: 1798298472
+      nanos: 942000000
     }
   }
   test_status: PASSED
@@ -737,12 +1002,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "aTwoMinuteFileSeparatesWithABoundedHeap"
     start_time {
-      seconds: 1798295636
-      nanos: 318000000
+      seconds: 1798298472
+      nanos: 968000000
     }
     end_time {
-      seconds: 1798296321
-      nanos: 313000000
+      seconds: 1798299152
+      nanos: 199000000
     }
   }
   test_status: PASSED
@@ -789,12 +1054,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theSeparationPeakAcrossProviders"
     start_time {
-      seconds: 1798296321
-      nanos: 315000000
+      seconds: 1798299152
+      nanos: 201000000
     }
     end_time {
-      seconds: 1798296344
-      nanos: 100000000
+      seconds: 1798299175
+      nanos: 444000000
     }
   }
   test_status: PASSED
@@ -841,12 +1106,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theAndroidVocalsMatchTheWindowsVocals"
     start_time {
-      seconds: 1798296344
-      nanos: 105000000
+      seconds: 1798299175
+      nanos: 446000000
     }
     end_time {
-      seconds: 1798296435
-      nanos: 392000000
+      seconds: 1798299264
+      nanos: 4000000
     }
   }
   test_status: PASSED
@@ -893,12 +1158,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theEndOfTheFileSurvives"
     start_time {
-      seconds: 1798296435
-      nanos: 394000000
+      seconds: 1798299264
+      nanos: 8000000
     }
     end_time {
-      seconds: 1798296607
-      nanos: 305000000
+      seconds: 1798299435
+      nanos: 691000000
     }
   }
   test_status: PASSED
@@ -945,12 +1210,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theDeviceResamplesWithLibsamplerate"
     start_time {
-      seconds: 1798296607
-      nanos: 306000000
+      seconds: 1798299435
+      nanos: 693000000
     }
     end_time {
-      seconds: 1798296607
-      nanos: 307000000
+      seconds: 1798299435
+      nanos: 693000000
     }
   }
   test_status: PASSED
@@ -997,12 +1262,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "chunkedMatchesOneShot"
     start_time {
-      seconds: 1798296607
-      nanos: 308000000
+      seconds: 1798299435
+      nanos: 697000000
     }
     end_time {
-      seconds: 1798296607
-      nanos: 334000000
+      seconds: 1798299435
+      nanos: 723000000
     }
   }
   test_status: PASSED
@@ -1049,12 +1314,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theSixStemsAddBackUpToTheMixture"
     start_time {
-      seconds: 1798296607
-      nanos: 361000000
+      seconds: 1798299435
+      nanos: 725000000
     }
     end_time {
-      seconds: 1798296613
-      nanos: 605000000
+      seconds: 1798299442
+      nanos: 450000000
     }
   }
   test_status: PASSED
@@ -1101,12 +1366,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theMemoryStaysFlatOverFourSegments"
     start_time {
-      seconds: 1798296613
-      nanos: 607000000
+      seconds: 1798299442
+      nanos: 452000000
     }
     end_time {
-      seconds: 1798296650
-      nanos: 420000000
+      seconds: 1798299480
+      nanos: 478000000
     }
   }
   test_status: PASSED
@@ -1153,12 +1418,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theTenSecondClipReconstructsAndKeepsStems"
     start_time {
-      seconds: 1798296650
-      nanos: 421000000
+      seconds: 1798299480
+      nanos: 479000000
     }
     end_time {
-      seconds: 1798296665
-      nanos: 389000000
+      seconds: 1798299494
+      nanos: 928000000
     }
   }
   test_status: PASSED
@@ -1205,12 +1470,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theStemsMatchTheTorchReference"
     start_time {
-      seconds: 1798296665
-      nanos: 391000000
+      seconds: 1798299494
+      nanos: 930000000
     }
     end_time {
-      seconds: 1798296679
-      nanos: 113000000
+      seconds: 1798299508
+      nanos: 254000000
     }
   }
   test_status: PASSED
@@ -1257,12 +1522,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "breathToolWritesTwoSaneStems"
     start_time {
-      seconds: 1798296679
-      nanos: 114000000
+      seconds: 1798299508
+      nanos: 255000000
     }
     end_time {
-      seconds: 1798296682
-      nanos: 901000000
+      seconds: 1798299511
+      nanos: 916000000
     }
   }
   test_status: PASSED
@@ -1309,12 +1574,12 @@ test_result {
     test_package: "com.alfareed.app"
     test_method: "theEchoToolMatchesTheWindowsStem"
     start_time {
-      seconds: 1798296682
-      nanos: 903000000
+      seconds: 1798299511
+      nanos: 918000000
     }
     end_time {
-      seconds: 1798296700
-      nanos: 556000000
+      seconds: 1798299528
+      nanos: 544000000
     }
   }
   test_status: PASSED

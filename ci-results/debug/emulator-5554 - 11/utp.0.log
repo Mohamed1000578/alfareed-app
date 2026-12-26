@@ -27,6 +27,52 @@ INFO: Stop logcat streaming.
 INFO: Uninstalling com.alfareed.app for device emulator-5554.
 INFO: Uninstalling com.alfareed.app.test for device emulator-5554.
 INFO: Execute com.alfareed.app.BotDeviceAndroidTest.theDeviceBlockCarriesMakerModelAndType: PASSED
+SEVERE: Execute com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress: FAILED
+android.system.ErrnoException: java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)
+at libcore.io.IoBridge.connect(IoBridge.java:142)
+at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+at java.net.Socket.connect(Socket.java:621)
+at com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)
+at com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)
+at com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)
+... 8 trimmed
+Caused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)
+at libcore.io.Linux.connect(Native Method)
+at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
+at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)
+at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
+at libcore.io.IoBridge.connectErrno(IoBridge.java:173)
+at libcore.io.IoBridge.connect(IoBridge.java:134)
+... 18 more
+
+java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)
+at libcore.io.IoBridge.connect(IoBridge.java:142)
+at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+at java.net.Socket.connect(Socket.java:621)
+at com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)
+at com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)
+at com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)
+... 8 trimmed
+Caused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)
+at libcore.io.Linux.connect(Native Method)
+at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
+at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)
+at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
+at libcore.io.IoBridge.connectErrno(IoBridge.java:173)
+at libcore.io.IoBridge.connect(IoBridge.java:134)
+... 18 more
+INFO: Execute com.alfareed.app.BotDohAndroidTest.theBotHostResolvesWithoutTheSystemResolver: PASSED
+INFO: Execute com.alfareed.app.BotHttpAndroidTest.otherRecordTypesAreIgnored: PASSED
+INFO: Execute com.alfareed.app.BotHttpAndroidTest.aReplyWithoutAnswersGivesNothing: PASSED
+INFO: Execute com.alfareed.app.BotHttpAndroidTest.aCloudflareAnswerGivesItsAddresses: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToAiffWritesAReadableHeader: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToM4aIsPlayable: PASSED
 INFO: Execute com.alfareed.app.ConvertAndroidTest.wavToMp3IsPlayable: PASSED

@@ -1,405 +1,408 @@
-12-26 14:33:30.598  4908  4927 I TestRunner: started: aFourSecondClipSeparatesWithTwoChannels(com.alfareed.app.SeparationChannelAndroidTest)
-12-26 14:33:30.657  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 129(35KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5367KB/10MB, paused 9us total 7.406ms
-12-26 14:33:30.920  4908  4938 D BufferPoolAccessor2.0: evictor expired: 9, evicted: 0
-12-26 14:33:30.920   454   902 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 14:33:31.128  4908  5153 I SeparationChannelTest: SEPCH input frames=176400 in_rms=0.10818623412228821 source=sep_ref/mix.wav
-12-26 14:33:31.619  4908  4932 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
-12-26 14:33:31.624  4908  4932 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
-12-26 14:33:31.627   443  4944 D MediaBufferGroup: creating MemoryDealer
-12-26 14:33:31.627  4908  5158 D CCodec  : allocate(c2.android.raw.decoder)
-12-26 14:33:31.627   454   500 V C2Store : in init
-12-26 14:33:31.627   454   500 V C2Store : loading dll
-12-26 14:33:31.628  4908  5158 I CCodec  : Created component [c2.android.raw.decoder]
-12-26 14:33:31.628  4908  5158 D CCodecConfig: read media type: audio/raw
-12-26 14:33:31.629  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-26 14:33:31.629  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-26 14:33:31.629  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-26 14:33:31.630  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-26 14:33:31.630  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-26 14:33:31.630  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-26 14:33:31.630  4908  5158 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-26 14:33:31.631  4908  5158 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-26 14:33:31.631  4908  5158 D CCodecConfig: c2 config diff is Dict {
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-26 14:33:31.631  4908  5158 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-26 14:33:31.631  4908  5158 D CCodecConfig: }
-12-26 14:33:31.631  4908  5158 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-26 14:33:31.631  4908  5158 D CCodecConfig: no c2 equivalents for channel-mask
-12-26 14:33:31.631  4908  5158 D CCodecConfig: no c2 equivalents for track-id
-12-26 14:33:31.631  4908  5158 D CCodecConfig: no c2 equivalents for durationUs
-12-26 14:33:31.631  4908  5158 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-26 14:33:31.631  4908  5158 D CCodecConfig: no c2 equivalents for flags
-12-26 14:33:31.631  4908  5158 W Codec2Client: query -- param skipped: index = 1107298332.
-12-26 14:33:31.631  4908  5158 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t channel-count = 2
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t max-input-size = 65536
-12-26 14:33:31.631  4908  5158 D CCodec  :   string mime = "audio/raw"
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t pcm-encoding = 2
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t sample-rate = 44100
-12-26 14:33:31.631  4908  5158 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t channel-count = 2
-12-26 14:33:31.631  4908  5158 D CCodec  :   string mime = "audio/raw"
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t pcm-encoding = 2
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t sample-rate = 44100
-12-26 14:33:31.631  4908  5158 D CCodec  :   int32_t channel-mask = 0
-12-26 14:33:31.631  4908  5158 D CCodec  : }
-12-26 14:33:31.632  4908  5158 W Codec2Client: query -- param skipped: index = 1342179345.
-12-26 14:33:31.632  4908  5158 W Codec2Client: query -- param skipped: index = 2415921170.
-12-26 14:33:31.632  4908  5158 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.632  4908  5158 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.632  4908  5158 D CCodecBufferChannel: [c2.android.raw.decoder#450] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
-12-26 14:33:31.632   454   454 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.632   454   454 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.632  4908  4939 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a37b7716df8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 18, 78% unfetched
-12-26 14:33:31.632  4908  5158 I CCodecBufferChannel: [c2.android.raw.decoder#450] Created output block pool with allocatorID 16 => poolID 37 - OK
-12-26 14:33:31.632  4908  5158 D CCodecBufferChannel: [c2.android.raw.decoder#450] Configured output block pool ids 37 => OK
-12-26 14:33:31.644   454  5159 D SimpleC2Component: Using output block pool with poolID 37 => got 37 - 0
-12-26 14:33:31.647  4908  5158 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.647   454   454 E FMQ     : grantorIdx must be less than 3
-12-26 14:33:31.732  4908  5158 D CCodecBufferChannel: [c2.android.raw.decoder#450] MediaCodec discarded an unknown buffer
-12-26 14:33:31.732  4908  5158 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-26 14:33:31.732  4908  5158 D CCodecBufferChannel: [c2.android.raw.decoder#450] MediaCodec discarded an unknown buffer
-12-26 14:33:31.732  4908  5158 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-26 14:33:31.732   454   454 V C2Store : in ~ComponentModule
-12-26 14:33:31.732   454   454 V C2Store : unloading dll
-12-26 14:33:31.734   454  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7f4ec7dd49d8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-26 14:33:31.739  4908  4932 I SEPIN   : decoded frames=176400 rms=0.10816204513842484 src_rate=44100 src_channels=2 samples=352800
-12-26 14:33:32.710  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 1746(109KB) AllocSpace objects, 28(3648KB) LOS objects, 49% free, 9898KB/19MB, paused 35us total 7.087ms
-12-26 14:33:33.034  4908  4932 I SEPREF  : plan frames=176400 chunk=176400 overlap=8820 chunks=1 padded=false
-12-26 14:33:34.814  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 55(48KB) AllocSpace objects, 0(0B) LOS objects, 45% free, 28MB/52MB, paused 9us total 12.209ms
-12-26 14:33:34.920  4908  4938 D BufferPoolAccessor2.0: bufferpool2 0x7a37b6dc45f8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
-12-26 14:33:34.920  4908  4938 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-26 14:33:34.921   454   902 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 14:33:36.921   454   902 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 14:33:36.921  4908  4938 D BufferPoolAccessor2.0: bufferpool2 0x7a37b77285c8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-26 14:33:36.921  4908  4938 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
-12-26 14:33:36.980  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4357(159KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 27.523ms
-12-26 14:33:39.107  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4368(159KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 13.814ms
-12-26 14:33:41.229  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4378(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 8.484ms
-12-26 14:33:41.345   286   286 I Zygote  : Process 1529 exited due to signal 9 (Killed)
-12-26 14:33:41.388   504   547 I libprocessgroup: Successfully killed process cgroup uid 10121 pid 1529 in 44ms
-12-26 14:33:43.355  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 7.132ms
-12-26 14:33:45.476  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 9.384ms
-12-26 14:33:47.596  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 8.474ms
-12-26 14:33:49.581  2773  3535 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 14:33:49.728  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 10us total 11.941ms
-12-26 14:33:50.053  2106  2106 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
-12-26 14:33:50.058   286   286 D Zygote  : Forked child process 5202
-12-26 14:33:50.068  5202  5202 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
-12-26 14:33:50.072  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task ACTIVITY_LEVEL_TASK.
-12-26 14:33:50.076  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS.
-12-26 14:33:50.077  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task BACKGROUNDRETRY_CACHE_SWEEP.
-12-26 14:33:50.086  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
-12-26 14:33:50.092  2106  5214 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
-12-26 14:33:50.101  2390  2410 I adbd    : jdwp connection from 5202
-12-26 14:33:50.129  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_CONTACTS_CHANGE_REFRESH.
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS failed. Crashing.
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.er.ae.c(SourceFile:370)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.aq.p.a.h.a(SourceFile:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:64)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:39)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.g.run(Unknown Source:1)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.k.run(Unknown Source:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.bx.a(SourceFile:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ca.run(SourceFile:1)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aa.run(Unknown Source:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aj.a(SourceFile:3)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ag.run(Unknown Source:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:50.135  2106  5213 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-26 14:33:50.137  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task FETCH_ADVERTISING_INFO.
-12-26 14:33:50.140  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_PERIODIC_REFRESH.
-12-26 14:33:50.141  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: PERIODIC background task ACTIVITY_LEVEL_TASK failed. Crashing.
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.t.a(Unknown Source:48)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.s.a(Unknown Source:7)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.ak.a(SourceFile:12)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.bf.d.a(SourceFile:4)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.dm.b(SourceFile:7)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.cg.run(SourceFile:11)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.common.v.a.do.run(SourceFile:8)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-26 14:33:50.164  2106  5211 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:50.183  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CHARGING_TASK.
-12-26 14:33:50.209  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_WIPEOUT.
-12-26 14:33:50.246  2106  5261 I MDH     : [Storage] Creating database v2
-12-26 14:33:50.246  2106  5261 I MDH     : Creating MDH subscription table.
-12-26 14:33:50.246  2106  5261 I MDH     : Creating MDH wipeout table.
-12-26 14:33:50.253  2106  5261 V MDH     : Opening MDH wipeout table.
-12-26 14:33:50.255  5202  5202 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-26 14:33:50.258  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_GSERVICES_CONFIG.
-12-26 14:33:50.259  2106  2637 I GservicesUpdateTask: Updating Gservices keys
-12-26 14:33:50.259  5202  5202 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-26 14:33:50.267  5202  5202 I .apps.wallpape: The ClassLoaderContext is a special shared library.
-12-26 14:33:50.280  5202  5202 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-26 14:33:50.284  5202  5202 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-26 14:33:50.285  2106  2106 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
-12-26 14:33:50.298  2106  5240 E MDD     : MDDManager Failed to init shared file metadata.
-12-26 14:33:50.319  2106  5216 I LogsBasedTopContactLook: We received a null logged in account name.
-12-26 14:33:50.332  5202  5269 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
-12-26 14:33:50.419  2106  2330 I PolicyConfigSyncManager: Refresh account policy.
-12-26 14:33:50.464  2106  2350 I PolicyConfigSyncManager: Refresh account policy.
-12-26 14:33:51.149  2106  2328 I EngineIdGenerator: Refusing EXCLUSIVE task 43, it is already pending. Try again in 7433 seconds.
-12-26 14:33:51.158  2106  2328 I NetworkRecognitionRnr: Using pair HTTP connection
-12-26 14:33:51.159  2106  3197 I PairHttpConnection: [Upload] Connected
-12-26 14:33:51.162  2106  2330 W LocationOracle: No location history returned by ContextManager
-12-26 14:33:51.169  1067  1067 D CarrierSvcBindHelper: No carrier app for: 0
-12-26 14:33:51.170   976  2224 W QsbUiManager: Doodle is not valid.
-12-26 14:33:51.170   976  2224 W QsbUiManager: Doodle bitmap is not valid.
-12-26 14:33:51.208   504   614 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
-12-26 14:33:51.218  1180  5276 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
-12-26 14:33:51.221  1180  5276 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
-12-26 14:33:51.237   752   793 I PermissionControllerServiceImpl: Updating user sensitive for uid 10123
-12-26 14:33:51.254  2106  2344 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1596)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteConnection.applyBlockGuardPolicy(SQLiteConnection.java:1197)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteConnection.executeForCursorWindow(SQLiteConnection.java:998)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteSession.executeForCursorWindow(SQLiteSession.java:838)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteQuery.fillWindow(SQLiteQuery.java:62)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:153)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.CursorToBulkCursorAdaptor.getBulkCursorDescriptor(CursorToBulkCursorAdaptor.java:161)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:116)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1123)
-12-26 14:33:51.254  2106  2344 D StrictMode: # via Binder call with stack:
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2358)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:472)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1183)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1115)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1071)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.h.b.a(SourceFile:1)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.a(SourceFile:6)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.d(SourceFile:2)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.bj.a(SourceFile:6)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:215)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:199)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.c(SourceFile:192)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.e.a(SourceFile:23)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.b.b.a(Unknown Source:1)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.android.libraries.gsa.l.a.m.call(Unknown Source:2)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-26 14:33:51.254  2106  2344 D StrictMode: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.254  1180  2588 W GCoreFlp: No location to return for getLastLocation()
-12-26 14:33:51.256  2106  2350 W LocationOracle: No location returned by GMS core getLastLocation()
-12-26 14:33:51.268  2106  2344 W LocationOracle: getBestLocation(): no location is available
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.282  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: Could not get EndOfData, throwing '65545'
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-26 14:33:51.325  2106  3197 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:4)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.325  2106  3197 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-26 14:33:51.325  2106  3197 I NetworkRecognitionRnr: Using pair HTTP connection
-12-26 14:33:51.326  2106  3205 I PairHttpConnection: [Upload] Connected
-12-26 14:33:51.327  2106  2349 W LocationOracle: No location history returned by ContextManager
-12-26 14:33:51.329  1180  2588 W GCoreFlp: No location to return for getLastLocation()
-12-26 14:33:51.343  2106  2333 W LocationOracle: No location returned by GMS core getLastLocation()
-12-26 14:33:51.352   976  2307 D ProtoStore: deleting smartspace_current
-12-26 14:33:51.352   976  2307 D ProtoStore: no cached data
-12-26 14:33:51.352   976  2307 D ProtoStore: no cached data
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.357  2106  2478 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: Could not get EndOfData, throwing '65545'
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
-12-26 14:33:51.360  2106  3205 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.b(SourceFile:1)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:7)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
-12-26 14:33:51.361  2106  3205 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
-12-26 14:33:51.374  1374  2425 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
-12-26 14:33:51.389  1374  2521 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-26 14:33:51.401  1374  2310 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
-12-26 14:33:51.402  1374  2521 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-26 14:33:51.406  1374  2521 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
-12-26 14:33:51.414  1374  2521 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
-12-26 14:33:51.492   408   408 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 14:33:51.740  1374  2085 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-26 14:33:51.740  1374  2085 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-26 14:33:51.756  1374  2521 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-26 14:33:51.756  1374  2521 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-26 14:33:51.756  1374  2085 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-26 14:33:51.854  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 11.805ms
-12-26 14:33:51.887   976   991 W System  : A resource failed to call release.
-12-26 14:33:51.887   976   991 I chatty  : uid=10153(com.google.android.apps.nexuslauncher) FinalizerDaemon identical 1 line
-12-26 14:33:51.887   976   991 W System  : A resource failed to call release.
-12-26 14:33:52.404  1374  2521 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
-12-26 14:33:52.489  1374  2521 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
-12-26 14:33:52.491  1374  2521 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
-12-26 14:33:52.492  1374  2521 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
-12-26 14:33:53.146  1180  2326 E GCM     : Missing checkin config file
-12-26 14:33:53.146  1180  2326 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-26 14:33:54.012  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4374(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 20.247ms
-12-26 14:33:56.124  4908  4934 I om.alfareed.ap: Explicit concurrent copying GC freed 4371(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 10.985ms
-12-26 14:33:56.275  4908  4932 I SEPRUN  : frames=176400 given=176400 in_rms=0.10816204513842484 in_peak=0.468780517578125 out_rms=5.39677868115179E-4
-12-26 14:33:56.280  4908  4932 I SEPMEM  : chunk=0/0 native_mb=324 total_mb=52 used_mb=32 max_mb=576
-12-26 14:33:56.385  4908  5153 I SeparationChannelTest: SEPCH out_frames=176400 rms_left=5.364043955160014E-4 rms_right=5.350356517943833E-4 ratio=0.9974482988337532 mean_abs_diff=7.423175976119614E-6 identical=false
-12-26 14:33:56.385  4908  4927 I TestRunner: finished: aFourSecondClipSeparatesWithTwoChannels(com.alfareed.app.SeparationChannelAndroidTest)
+12-26 15:20:46.783  4990  5010 I TestRunner: started: aFourSecondClipSeparatesWithTwoChannels(com.alfareed.app.SeparationChannelAndroidTest)
+12-26 15:20:46.882  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 6298(306KB) AllocSpace objects, 25(7776KB) LOS objects, 49% free, 5406KB/10MB, paused 7us total 9.423ms
+12-26 15:20:46.932  4990  5030 D BufferPoolAccessor2.0: evictor expired: 9, evicted: 0
+12-26 15:20:47.323  4990  5247 I SeparationChannelTest: SEPCH input frames=176400 in_rms=0.10818623412228821 source=sep_ref/mix.wav
+12-26 15:20:47.807  4990  5023 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
+12-26 15:20:47.811  4990  5023 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/705644
+12-26 15:20:47.815   429  5035 D MediaBufferGroup: creating MemoryDealer
+12-26 15:20:47.816  4990  5252 D CCodec  : allocate(c2.android.raw.decoder)
+12-26 15:20:47.816   439  5229 V C2Store : in init
+12-26 15:20:47.816   439  5229 V C2Store : loading dll
+12-26 15:20:47.817  4990  5252 I CCodec  : Created component [c2.android.raw.decoder]
+12-26 15:20:47.817  4990  5252 D CCodecConfig: read media type: audio/raw
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-26 15:20:47.817  4990  5252 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-26 15:20:47.818  4990  5252 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-26 15:20:47.818  4990  5252 D CCodecConfig: c2 config diff is Dict {
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-26 15:20:47.818  4990  5252 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-26 15:20:47.818  4990  5252 D CCodecConfig: }
+12-26 15:20:47.818  4990  5252 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-26 15:20:47.818  4990  5252 D CCodecConfig: no c2 equivalents for channel-mask
+12-26 15:20:47.818  4990  5252 D CCodecConfig: no c2 equivalents for track-id
+12-26 15:20:47.818  4990  5252 D CCodecConfig: no c2 equivalents for durationUs
+12-26 15:20:47.818  4990  5252 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-26 15:20:47.818  4990  5252 D CCodecConfig: no c2 equivalents for flags
+12-26 15:20:47.818  4990  5252 W Codec2Client: query -- param skipped: index = 1107298332.
+12-26 15:20:47.818  4990  5252 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t channel-count = 2
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t max-input-size = 65536
+12-26 15:20:47.818  4990  5252 D CCodec  :   string mime = "audio/raw"
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t pcm-encoding = 2
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t sample-rate = 44100
+12-26 15:20:47.818  4990  5252 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t channel-count = 2
+12-26 15:20:47.818  4990  5252 D CCodec  :   string mime = "audio/raw"
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t pcm-encoding = 2
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t sample-rate = 44100
+12-26 15:20:47.818  4990  5252 D CCodec  :   int32_t channel-mask = 0
+12-26 15:20:47.818  4990  5252 D CCodec  : }
+12-26 15:20:47.819  4990  5252 W Codec2Client: query -- param skipped: index = 1342179345.
+12-26 15:20:47.819  4990  5252 W Codec2Client: query -- param skipped: index = 2415921170.
+12-26 15:20:47.819  4990  5252 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.819  4990  5252 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.819  4990  5252 D CCodecBufferChannel: [c2.android.raw.decoder#364] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
+12-26 15:20:47.819   439  5229 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.819   439  5229 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.819  4990  5031 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7cfebfbed638 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 18, 78% unfetched
+12-26 15:20:47.819  4990  5252 I CCodecBufferChannel: [c2.android.raw.decoder#364] Created output block pool with allocatorID 16 => poolID 37 - OK
+12-26 15:20:47.819  4990  5252 D CCodecBufferChannel: [c2.android.raw.decoder#364] Configured output block pool ids 37 => OK
+12-26 15:20:47.834   439  5253 D SimpleC2Component: Using output block pool with poolID 37 => got 37 - 0
+12-26 15:20:47.838  4990  5252 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.838   439  5229 E FMQ     : grantorIdx must be less than 3
+12-26 15:20:47.930  4990  5252 D CCodecBufferChannel: [c2.android.raw.decoder#364] MediaCodec discarded an unknown buffer
+12-26 15:20:47.930  4990  5252 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
+12-26 15:20:47.930  4990  5252 D CCodecBufferChannel: [c2.android.raw.decoder#364] MediaCodec discarded an unknown buffer
+12-26 15:20:47.930  4990  5252 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-26 15:20:47.930   439  5229 V C2Store : in ~ComponentModule
+12-26 15:20:47.930   439  5229 V C2Store : unloading dll
+12-26 15:20:47.931   439   439 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79876337b378 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-26 15:20:47.937  4990  5023 I SEPIN   : decoded frames=176400 rms=0.10816204513842484 src_rate=44100 src_channels=2 samples=352800
+12-26 15:20:48.946  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 1765(110KB) AllocSpace objects, 28(3648KB) LOS objects, 49% free, 9935KB/19MB, paused 8us total 8.434ms
+12-26 15:20:49.795  4990  5023 I SEPREF  : plan frames=176400 chunk=176400 overlap=8820 chunks=1 padded=false
+12-26 15:20:50.932  4990  5030 D BufferPoolAccessor2.0: bufferpool2 0x7cfebfb1cd48 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-26 15:20:50.932  4990  5030 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-26 15:20:50.933   439   951 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-26 15:20:51.035  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 55(48KB) AllocSpace objects, 0(0B) LOS objects, 45% free, 28MB/52MB, paused 9us total 11.995ms
+12-26 15:20:52.932  4990  5030 D BufferPoolAccessor2.0: bufferpool2 0x7cfebfafd778 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-26 15:20:52.932  4990  5030 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-26 15:20:52.933   439   951 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-26 15:20:53.162  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4361(159KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 21.786ms
+12-26 15:20:55.011   285   285 I Zygote  : Process 4530 exited due to signal 9 (Killed)
+12-26 15:20:55.026   492   533 I libprocessgroup: Successfully killed process cgroup uid 10147 pid 4530 in 42ms
+12-26 15:20:55.031   696   696 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-26 15:20:55.031  1019  1019 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-26 15:20:55.032   696   696 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@7a80b64 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-26 15:20:55.032  1019  1019 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-26 15:20:55.032  1019  1019 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-26 15:20:55.032  1019  1019 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-26 15:20:55.035   696   696 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-26 15:20:55.035   696   696 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@95d81cd mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-26 15:20:55.294  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4374(159KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 14.196ms
+12-26 15:20:57.418  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4371(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 11us total 9.017ms
+12-26 15:20:59.574  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4371(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 12us total 19.328ms
+12-26 15:21:00.004   696   696 D KeyguardClockSwitch: Updating clock: 321
+12-26 15:21:01.714  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4371(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 11us total 13.277ms
+12-26 15:21:03.468  1961  1961 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-26 15:21:03.480  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task ACTIVITY_LEVEL_TASK.
+12-26 15:21:03.483  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS.
+12-26 15:21:03.485  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task BACKGROUNDRETRY_CACHE_SWEEP.
+12-26 15:21:03.529  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
+12-26 15:21:03.535  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_CONTACTS_CHANGE_REFRESH.
+12-26 15:21:03.562  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_PERIODIC_REFRESH.
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS failed. Crashing.
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.er.ae.c(SourceFile:370)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.aq.p.a.h.a(SourceFile:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:64)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:39)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.search.core.service.f.a.g.run(Unknown Source:1)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.k.run(Unknown Source:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.bx.a(SourceFile:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ca.run(SourceFile:1)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aa.run(Unknown Source:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.aj.a(SourceFile:3)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ag.run(Unknown Source:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:03.574  1961  5289 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-26 15:21:03.574  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task FETCH_ADVERTISING_INFO.
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: PERIODIC background task ACTIVITY_LEVEL_TASK failed. Crashing.
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.t.a(Unknown Source:48)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.s.a(Unknown Source:7)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.h.a(SourceFile:8)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.u.ak.a(SourceFile:12)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.staticplugins.bf.d.a(SourceFile:4)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.dm.b(SourceFile:7)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.cg.run(SourceFile:11)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.common.v.a.do.run(SourceFile:8)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-26 15:21:03.584  1961  5284 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:03.600  1961  5294 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
+12-26 15:21:03.607  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CHARGING_TASK.
+12-26 15:21:03.611  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
+12-26 15:21:03.686  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_WIPEOUT.
+12-26 15:21:03.687  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_GSERVICES_CONFIG.
+12-26 15:21:03.716  1961  5295 I GservicesUpdateTask: Updating Gservices keys
+12-26 15:21:03.738  1961  1961 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
+12-26 15:21:03.792  1961  5284 E MDD     : MDDManager Failed to init shared file metadata.
+12-26 15:21:03.822  1961  5291 I LogsBasedTopContactLook: We received a null logged in account name.
+12-26 15:21:03.848  1961  5310 I MDH     : [Storage] Creating database v2
+12-26 15:21:03.848  1961  5310 I MDH     : Creating MDH wipeout table.
+12-26 15:21:03.849  1961  5310 I MDH     : Creating MDH subscription table.
+12-26 15:21:03.851  1961  5310 V MDH     : Opening MDH wipeout table.
+12-26 15:21:03.864  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4367(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 10us total 16.220ms
+12-26 15:21:04.009  1961  2217 I PolicyConfigSyncManager: Refresh account policy.
+12-26 15:21:04.043  1961  2216 I PolicyConfigSyncManager: Refresh account policy.
+12-26 15:21:04.658  1961  2219 I EngineIdGenerator: Refusing EXCLUSIVE task 43, it is already pending. Try again in 7437 seconds.
+12-26 15:21:04.671  1019  1019 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 15:21:04.672  1961  2219 I NetworkRecognitionRnr: Using pair HTTP connection
+12-26 15:21:04.674  1961  2716 I PairHttpConnection: [Upload] Connected
+12-26 15:21:04.675  1961  2215 W LocationOracle: No location history returned by ContextManager
+12-26 15:21:04.679   492   536 E libprocessgroup: AddTidToCgroup failed to write '5317'; fd=120: Invalid argument
+12-26 15:21:04.679   492   536 E libprocessgroup: Failed to add task into cgroup
+12-26 15:21:04.679   492   536 W libprocessgroup: ExecuteForTask failed for aggregate profile: Invalid argument
+12-26 15:21:04.691   894  2120 W QsbUiManager: Doodle is not valid.
+12-26 15:21:04.691   894  2120 W QsbUiManager: Doodle bitmap is not valid.
+12-26 15:21:04.697  1961  2218 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1596)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteConnection.applyBlockGuardPolicy(SQLiteConnection.java:1197)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteConnection.executeForCursorWindow(SQLiteConnection.java:998)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteSession.executeForCursorWindow(SQLiteSession.java:838)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteQuery.fillWindow(SQLiteQuery.java:62)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:153)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.CursorToBulkCursorAdaptor.getBulkCursorDescriptor(CursorToBulkCursorAdaptor.java:161)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:116)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-26 15:21:04.697  1961  2218 D StrictMode: # via Binder call with stack:
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2358)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:472)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1183)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1115)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1071)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.h.b.a(SourceFile:1)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.a(SourceFile:6)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.d(SourceFile:2)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.bj.a(SourceFile:6)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:215)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:199)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.c(SourceFile:192)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.e.a(SourceFile:23)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.b.b.a(Unknown Source:1)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.android.libraries.gsa.l.a.m.call(Unknown Source:2)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-26 15:21:04.697  1961  2218 D StrictMode: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.700  1961  2218 W LocationOracle: getBestLocation(): no location is available
+12-26 15:21:04.739  1143  5322 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-26 15:21:04.750  1143  5322 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-26 15:21:04.748  1380  1399 W gle.android.gm: Couldn't lock the profile file /data/misc/profiles/cur/0/com.google.android.gms/primary.prof: Failed to lock file '/data/misc/profiles/cur/0/com.google.android.gms/primary.prof': Try again
+12-26 15:21:04.750  1380  1399 W gle.android.gm: Could not forcefully load profile /data/misc/profiles/cur/0/com.google.android.gms/primary.prof
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.752  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-26 15:21:04.867  1143  2670 W GCoreFlp: No location to return for getLastLocation()
+12-26 15:21:04.876  1961  2215 W LocationOracle: No location returned by GMS core getLastLocation()
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: Could not get EndOfData, throwing '65545'
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-26 15:21:04.915  1961  2716 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:4)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.915  1961  2716 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-26 15:21:04.915  1961  2716 I NetworkRecognitionRnr: Using pair HTTP connection
+12-26 15:21:04.915  1961  2780 I PairHttpConnection: [Upload] Connected
+12-26 15:21:04.917  1961  2215 W LocationOracle: No location history returned by ContextManager
+12-26 15:21:04.922   492   589 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS |
+12-26 15:21:04.929   738  2497 I PermissionControllerServiceImpl: Updating user sensitive for uid 10123
+12-26 15:21:04.930  1143  2670 W GCoreFlp: No location to return for getLastLocation()
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.940  1961  2785 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-26 15:21:04.940  1961  2216 W LocationOracle: No location returned by GMS core getLastLocation()
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: Could not get EndOfData, throwing '65545'
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-26 15:21:04.941  1961  2780 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.b(SourceFile:1)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:7)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-26 15:21:04.941  1961  2780 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-26 15:21:04.971   894  2283 D ProtoStore: deleting smartspace_current
+12-26 15:21:04.972   894  2283 D ProtoStore: no cached data
+12-26 15:21:04.972   894  2283 D ProtoStore: no cached data
+12-26 15:21:05.024  1380  2251 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-26 15:21:05.046  1380  5336 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-26 15:21:05.076  1380  5336 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-26 15:21:05.109  1380  2251 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-26 15:21:05.112  1380  2665 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-26 15:21:05.126  1380  2665 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-26 15:21:05.147  1961  1977 I earchbox:searc: Background concurrent copying GC freed 379679(17MB) AllocSpace objects, 49(2372KB) LOS objects, 49% free, 9314KB/18MB, paused 19us total 249.427ms
+12-26 15:21:06.000  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4367(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 18.234ms
+12-26 15:21:06.095  1380  2665 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-26 15:21:06.183  1380  2665 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-26 15:21:06.195  1380  2665 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-26 15:21:06.248  1380  2665 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-26 15:21:08.114  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4370(159KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 8us total 6.969ms
+12-26 15:21:10.232  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4364(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 7.043ms
+12-26 15:21:10.238  4990  5006 W om.alfareed.ap: Suspending all threads took: 5.707ms
+12-26 15:21:10.697   285   285 D Zygote  : Forked child process 5349
+12-26 15:21:10.703  5349  5349 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 15:21:10.729  2982  2993 I adbd    : jdwp connection from 5349
+12-26 15:21:10.742  5349  5349 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-26 15:21:10.745  5349  5349 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-26 15:21:10.752  5349  5349 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-26 15:21:10.760  5349  5349 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 15:21:10.763  5349  5349 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 15:21:10.812  5349  5375 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-26 15:21:12.337  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4364(160KB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 28MB/52MB, paused 9us total 7.733ms
+12-26 15:21:12.858  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10816204513842484 in_peak=0.468780517578125 out_rms=5.39677868115179E-4
+12-26 15:21:12.863  4990  5023 I SEPMEM  : chunk=0/0 native_mb=324 total_mb=52 used_mb=32 max_mb=576
+12-26 15:21:12.957  4990  5247 I SeparationChannelTest: SEPCH out_frames=176400 rms_left=5.364043955160014E-4 rms_right=5.350356517943833E-4 ratio=0.9974482988337532 mean_abs_diff=7.423175976119614E-6 identical=false
+12-26 15:21:12.958  4990  5010 I TestRunner: finished: aFourSecondClipSeparatesWithTwoChannels(com.alfareed.app.SeparationChannelAndroidTest)
