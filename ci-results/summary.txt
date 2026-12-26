@@ -167,6 +167,17 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
+  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="30.351" />
+  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="115.911" />
+  <testcase name="theEndOfTheFileSurvives" classname="com.alfareed.app.SeparationTailAndroidTest" time="216.861" />
+  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.0" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.027" />
+  <testcase name="theSixStemsAddBackUpToTheMixture" classname="com.alfareed.app.TracksAndroidTest" time="7.982" />
+  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="47.971" />
+  <testcase name="theTenSecondClipReconstructsAndKeepsStems" classname="com.alfareed.app.TracksAndroidTest" time="18.872" />
+  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="17.438" />
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="5.167" />
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="20.936" />
 </testsuite>
 == JVM unit tests ==
 project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.patch.ApkPatchTest.xml
@@ -263,9 +274,9 @@ project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.Version
   <properties/>
   <testcase name="theSameBuildIsNotAnUpdate" classname="com.alfareed.app.VersionTest" time="0.001"/>
   <testcase name="aReleaseIsNewerThanItsPreRelease" classname="com.alfareed.app.VersionTest" time="0.0"/>
-  <testcase name="betaIsNewerThanAlpha" classname="com.alfareed.app.VersionTest" time="0.0"/>
+  <testcase name="betaIsNewerThanAlpha" classname="com.alfareed.app.VersionTest" time="0.001"/>
   <testcase name="alphaNineIsOlderThanAlphaEleven" classname="com.alfareed.app.VersionTest" time="0.0"/>
-  <testcase name="numbersCompareAsNumbersNotAsText" classname="com.alfareed.app.VersionTest" time="0.001"/>
+  <testcase name="numbersCompareAsNumbersNotAsText" classname="com.alfareed.app.VersionTest" time="0.0"/>
   <testcase name="aMissingPartCountsAsZero" classname="com.alfareed.app.VersionTest" time="0.0"/>
   <testcase name="alphaTenIsNewerThanAlphaNine" classname="com.alfareed.app.VersionTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
@@ -447,7 +458,7 @@ project/app/build/test-results/testReleaseUnitTest/TEST-com.alfareed.app.ChunkPl
   <testcase name="weightsFadeAtInternalBordersOnly" classname="com.alfareed.app.ChunkPlannerTest" time="0.0"/>
   <testcase name="identityModelReconstructsAtTheRealChunkAndOverlap" classname="com.alfareed.app.ChunkPlannerTest" time="0.075"/>
   <testcase name="theWindowsShapePlansOneChunkPerTwentySeconds" classname="com.alfareed.app.ChunkPlannerTest" time="0.0"/>
-  <testcase name="everyChunkIsAFullWindowOfRealAudio" classname="com.alfareed.app.ChunkPlannerTest" time="0.012"/>
+  <testcase name="everyChunkIsAFullWindowOfRealAudio" classname="com.alfareed.app.ChunkPlannerTest" time="0.011"/>
   <testcase name="theOverlapIsFivePercentOfTheChunk" classname="com.alfareed.app.ChunkPlannerTest" time="0.0"/>
   <testcase name="chunksCoverTheWholeSignal" classname="com.alfareed.app.ChunkPlannerTest" time="0.001"/>
   <testcase name="identityModelReconstructsTheSignalExactly" classname="com.alfareed.app.ChunkPlannerTest" time="0.014"/>
@@ -828,7 +839,7 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.TracksMod
   <testcase name="theGraphAcceptsTheSegmentItDeclares" classname="com.alfareed.app.TracksModelTest" time="0.0">
     <skipped/>
   </testcase>
-  <testcase name="aClipLongerThanOneSegmentIsAggregated" classname="com.alfareed.app.TracksModelTest" time="0.0">
+  <testcase name="aClipLongerThanOneSegmentIsAggregated" classname="com.alfareed.app.TracksModelTest" time="0.001">
     <skipped/>
   </testcase>
   <system-out><![CDATA[]]></system-out>
@@ -993,7 +1004,7 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.RangeHead
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="com.alfareed.app.RangeHeaderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T02:03:21" hostname="runnervmee2he" time="0.001">
   <properties/>
-  <testcase name="readsTheWholeSize" classname="com.alfareed.app.RangeHeaderTest" time="0.001"/>
+  <testcase name="readsTheWholeSize" classname="com.alfareed.app.RangeHeaderTest" time="0.0"/>
   <testcase name="starIsUnknown" classname="com.alfareed.app.RangeHeaderTest" time="0.0"/>
   <testcase name="missingHeaderIsUnknown" classname="com.alfareed.app.RangeHeaderTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
@@ -1113,7 +1124,7 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.StftTest.
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="com.alfareed.app.StftTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T02:03:21" hostname="runnervmee2he" time="0.027">
   <properties/>
-  <testcase name="stftBinsAndFramesAreAsExpected" classname="com.alfareed.app.StftTest" time="0.004"/>
+  <testcase name="stftBinsAndFramesAreAsExpected" classname="com.alfareed.app.StftTest" time="0.005"/>
   <testcase name="fftOfImpulseIsFlat" classname="com.alfareed.app.StftTest" time="0.0"/>
   <testcase name="roundTripRebuildsTheSignal" classname="com.alfareed.app.StftTest" time="0.023"/>
   <system-out><![CDATA[]]></system-out>
@@ -1159,7 +1170,7 @@ project/app/build/test-results/testDebugUnitTest/TEST-com.alfareed.app.patch.Rea
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="com.alfareed.app.patch.RealPatchTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-26T02:05:03" hostname="runnervmee2he" time="0.0">
   <properties/>
-  <testcase name="rebuildsAPublishedApk" classname="com.alfareed.app.patch.RealPatchTest" time="0.0">
+  <testcase name="rebuildsAPublishedApk" classname="com.alfareed.app.patch.RealPatchTest" time="0.001">
     <skipped/>
   </testcase>
   <system-out><![CDATA[]]></system-out>
@@ -1419,6 +1430,7 @@ C/C++: 4 warnings generated.
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:compileReleaseKotlin
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
@@ -1434,12 +1446,12 @@ w: file:///home/runner/work/alfareed-app/alfareed-app/project/app/src/main/java/
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:generateReleaseLintVitalReportModel
+> Task :app:compressReleaseAssets
 > Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
-> Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:compileReleaseArtProfile
@@ -1497,27 +1509,46 @@ clean 0/18 patterns in dex, resources.arsc, asset paths, or the long patterns in
 samples=939 max_pss_kb=2677502 max_rss_kb=2677502
 
 == TRACKS ==
-  <system-out><![CDATA[TRACKSWAV bytes=4056 frames=500
-TRACKS segment=4096 worst=0.0
-TRACKS segment=10000 worst=0.0
-TRACKS segment=30000 worst=0.0
-  <system-out><![CDATA[TRACKSWAV bytes=4056 frames=500
-TRACKS segment=4096 worst=0.0
-TRACKS segment=10000 worst=0.0
-TRACKS segment=30000 worst=0.0
-== TRACKS ==
-  <system-out><![CDATA[TRACKSWAV bytes=4056 frames=500
-TRACKS segment=4096 worst=0.0
-TRACKS segment=10000 worst=0.0
-TRACKS segment=30000 worst=0.0
-  <system-out><![CDATA[TRACKSWAV bytes=4056 frames=500
-TRACKS segment=4096 worst=0.0
-TRACKS segment=10000 worst=0.0
-TRACKS segment=30000 worst=0.0
-  <system-out><![CDATA[TRACKSWAV bytes=4056 frames=500
-TRACKS segment=4096 worst=0.0
-TRACKS segment=10000 worst=0.0
-TRACKS segment=30000 worst=0.0
+12-26 02:19:45.602  5109  8148 I TracksAndroidTest: TRACKSENV ort=1.18.0 providers=CPU,NNAPI,XNNPACK intra_op=2 arena=false memory_pattern=false
+12-26 02:19:51.372  5109  8148 I TracksAndroidTest: TRACKSREF stem=0 name=drums snr=88.80738740211685 dB peak=0.9756916761398315 ms=5756
+12-26 02:19:51.375  5109  8148 I TracksAndroidTest: TRACKSREF stem=1 name=bass snr=82.11577454725352 dB peak=0.17735788226127625 ms=5756
+12-26 02:19:51.378  5109  8148 I TracksAndroidTest: TRACKSREF stem=2 name=other snr=62.526046194923694 dB peak=0.002829100703820586 ms=5756
+12-26 02:19:51.381  5109  8148 I TracksAndroidTest: TRACKSREF stem=3 name=vocals snr=88.98270920858099 dB peak=0.8885200023651123 ms=5756
+12-26 02:19:51.384  5109  8148 I TracksAndroidTest: TRACKSREF stem=4 name=guitar snr=85.02056557159705 dB peak=0.6331090927124023 ms=5756
+12-26 02:19:51.387  5109  8148 I TracksAndroidTest: TRACKSREF stem=5 name=piano snr=65.12880032236511 dB peak=0.003310306929051876 ms=5756
+12-26 02:19:52.433  5109  8148 I TracksAndroidTest: TRACKSENV ort=1.18.0 providers=CPU,NNAPI,XNNPACK intra_op=1 arena=false memory_pattern=false
+12-26 02:20:01.489  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=0 name=drums snr=88.80738740211685 dB ms=9052
+12-26 02:20:01.492  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=1 name=bass snr=82.11577454725352 dB ms=9052
+12-26 02:20:01.494  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=2 name=other snr=62.526046194923694 dB ms=9052
+12-26 02:20:01.497  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=3 name=vocals snr=88.98270920858099 dB ms=9052
+12-26 02:20:01.499  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=4 name=guitar snr=85.02056557159705 dB ms=9052
+12-26 02:20:01.502  5109  8148 I TracksAndroidTest: TRACKSREF1 stem=5 name=piano snr=65.12880032236511 dB ms=9052
+12-26 02:20:01.502  5109  8148 I TracksAndroidTest: TRACKSREF1 worst=62.526046194923694 dB loudest_stem=3 ms=9052
+12-26 02:18:30.358  5109  7997 I TracksAndroidTest: TRACKSDEV model ready 110637443 bytes
+12-26 02:18:31.347  5109  7997 I TracksAndroidTest: TRACKSDEV segment=352800 stems=6
+12-26 02:18:31.389  5109  7997 I TracksAndroidTest: TRACKSDEV input=reference
+12-26 02:18:31.390  5109  7997 I TracksAndroidTest: TRACKSMEM after_session rss_mb=489
+12-26 02:18:37.166  5109  7997 I TracksAndroidTest: TRACKSMEM after_one_segment rss_mb=520
+12-26 02:18:37.195  5109  7997 I TracksAndroidTest: TRACKSDEV one-segment snr=24.743933518481253 dB ms=5775
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=0 name=drums peak=0.9756916761398315 share=26.99% snr=18.419554770631642 dB
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=1 name=bass peak=0.17735788226127625 share=4.41% snr=10.555025577811765 dB
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=2 name=other peak=0.002829100703820586 share=0.00% snr=-46.906239381681196 dB
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=3 name=vocals peak=0.8885200023651123 share=46.18% snr=20.751935449961767 dB
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=4 name=guitar peak=0.6331090927124023 share=22.42% snr=17.613432326818437 dB
+12-26 02:18:37.221  5109  7997 I seg     : TRACKSDEV seg stem=5 name=piano peak=0.003310306929051876 share=0.00% snr=-40.9374067270103 dB
+12-26 02:18:38.524  5109  8015 I TracksAndroidTest: TRACKSENV ort=1.18.0 providers=CPU,NNAPI,XNNPACK intra_op=2 arena=false memory_pattern=false
+12-26 02:18:44.347  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=1 rss_mb=512
+12-26 02:18:50.142  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=2 rss_mb=512
+12-26 02:18:56.033  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=3 rss_mb=512
+12-26 02:19:01.894  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=4 rss_mb=512
+12-26 02:19:07.694  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=5 rss_mb=512
+12-26 02:19:13.514  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=6 rss_mb=512
+12-26 02:19:19.339  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=7 rss_mb=512
+12-26 02:19:25.185  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=8 rss_mb=528
+12-26 02:19:25.187  5109  8015 I TracksAndroidTest: TRACKSMEM flat sampled_peak_mb=2694
+12-26 02:19:25.190  5109  8015 I TracksAndroidTest: TRACKSMEM flat segments=8 growth_mb=16 peak_mb=528
+12-26 02:19:26.493  5109  8110 I TracksAndroidTest: TRACKSENV ort=1.18.0 providers=CPU,NNAPI,XNNPACK intra_op=2 arena=false memory_pattern=false
+12-26 02:19:26.494  5109  8110 I TracksAndroidTest: TRACKSMEM before_run rss_mb=472
 
 == CONVERT ==
 12-26 02:09:26.389  5057  5156 I ConvertAndroidTest: CONVERT target=WAV mime=audio/raw rate=44100 ch=2 durationMs=2000 decodedSeconds=2.0 rms=0.3952333963683571 bytes=352844 ms=77
@@ -1534,6 +1565,9 @@ TRACKS segment=30000 worst=0.0
   <system-out><![CDATA[UPCONVERTER=libsoxr-hq
 
 == MOSS ==
+12-26 01:57:08.238  5109  5286 I MossAndroidTest: MOSSDEV model ready 229486445 bytes
+12-26 01:57:17.484  5109  5286 I MossAndroidTest: MOSSDEV exact maxErr=5.671754479408264E-7 corr=0.9999999999999137
+12-26 01:57:27.276  5109  5286 I MossAndroidTest: MOSSDEV tool maxErr=0.011458033230155706 corr=0.9999914777663875 ms=9771
   <system-out><![CDATA[MOSSPIPE worst=5.466863512992859E-7 at=0 corr=1.0000000000734066
   <system-out><![CDATA[MOSSSINK worst=0.0 runs=13
   <system-out><![CDATA[MOSSMEL worst=6.914139E-6
@@ -1551,9 +1585,6 @@ MOSSSEP worst=5.466863512992859E-7 corr=0.9999999999999063
 MOSSWAV samples=144000
 MOSSMOSS frames=371 worst=3.2615662E-4 at=55859 mel=3.2615662E-4 delta=6.484985E-5 ddelta=2.6017427E-5
   <system-out><![CDATA[MOSSSPEC frames=371
-MOSSSPEC worst=0.5 scale=6144597.0 rel=8.1372301552079E-8
-MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 refFirst=-521.0012 last=-480.99725 refLast=-480.99274
-  <system-out><![CDATA[MOSSUMITY worst=2.9802322387695312E-8
 
 == SEPMEM ==
 12-26 02:11:23.663  5057  5114 I SEPMEM  : chunk=0/31 native_mb=318 total_mb=46 used_mb=27 max_mb=576
@@ -1667,6 +1698,35 @@ MOSSSYNTH worst=0.0068359375 at=143961 corr=0.9999999999999087 first=-521.0008 r
 12-26 01:01:35.385  4831  4864 I SEPRUN  : frames=176400 given=176400 in_rms=0.19603953366513524 in_peak=0.36993408203125 out_rms=1.3181648900459133E-6
 
 == TRACKSMEM ==
+12-26 02:18:31.390  5109  7997 I TracksAndroidTest: TRACKSMEM after_session rss_mb=489
+12-26 02:18:37.166  5109  7997 I TracksAndroidTest: TRACKSMEM after_one_segment rss_mb=520
+12-26 02:18:44.347  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=1 rss_mb=512
+12-26 02:18:50.142  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=2 rss_mb=512
+12-26 02:18:56.033  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=3 rss_mb=512
+12-26 02:19:01.894  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=4 rss_mb=512
+12-26 02:19:07.694  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=5 rss_mb=512
+12-26 02:19:13.514  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=6 rss_mb=512
+12-26 02:19:19.339  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=7 rss_mb=512
+12-26 02:19:25.185  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=8 rss_mb=528
+12-26 02:19:25.187  5109  8015 I TracksAndroidTest: TRACKSMEM flat sampled_peak_mb=2694
+12-26 02:19:25.190  5109  8015 I TracksAndroidTest: TRACKSMEM flat segments=8 growth_mb=16 peak_mb=528
+12-26 02:19:26.494  5109  8110 I TracksAndroidTest: TRACKSMEM before_run rss_mb=472
+12-26 02:19:32.399  5109  8110 I TracksAndroidTest: TRACKSMEM after_segment=1 rss_mb=513
+12-26 02:19:38.244  5109  8110 I TracksAndroidTest: TRACKSMEM after_segment=2 rss_mb=521
+12-26 02:19:44.030  5109  8110 I TracksAndroidTest: TRACKSMEM after_segment=3 rss_mb=541
+12-26 02:18:31.390  5109  7997 I TracksAndroidTest: TRACKSMEM after_session rss_mb=489
+12-26 02:18:37.166  5109  7997 I TracksAndroidTest: TRACKSMEM after_one_segment rss_mb=520
+12-26 02:18:44.347  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=1 rss_mb=512
+12-26 02:18:50.142  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=2 rss_mb=512
+12-26 02:18:56.033  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=3 rss_mb=512
+12-26 02:19:01.894  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=4 rss_mb=512
+12-26 02:19:07.694  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=5 rss_mb=512
+12-26 02:19:13.514  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=6 rss_mb=512
+12-26 02:19:19.339  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=7 rss_mb=512
+12-26 02:19:25.185  5109  8015 I TracksAndroidTest: TRACKSMEM flat segment=8 rss_mb=528
+12-26 02:19:25.187  5109  8015 I TracksAndroidTest: TRACKSMEM flat sampled_peak_mb=2694
+12-26 02:19:25.190  5109  8015 I TracksAndroidTest: TRACKSMEM flat segments=8 growth_mb=16 peak_mb=528
+12-26 02:19:26.494  5109  8110 I TracksAndroidTest: TRACKSMEM before_run rss_mb=472
 == TRACKSMEM ==
 
 == logcat ==

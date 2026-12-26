@@ -344,7 +344,7 @@ m
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¸
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÔ
 c
 TracksAndroidTestcom.alfareed.app theSixStemsAddBackUpToTheMixture2»Ó¼ÙÀßÊ®:»Ó¼Ù€ä‡¯á
 Þjava.io.FileNotFoundException: a7.alfm
@@ -385,7 +385,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¼
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoØ
 e
 TracksAndroidTestcom.alfareed.app"theMemoryStaysFlatOverFourSegments2»Ó¼Ù€öû°:»Ó¼Ù€ÿõ±á
 Þjava.io.FileNotFoundException: a7.alfm
@@ -426,7 +426,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÊ
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoæ
 l
 TracksAndroidTestcom.alfareed.app)theTenSecondClipReconstructsAndKeepsStems2»Ó¼ÙÀž¡µ:»Ó¼ÙÀž¡µá
 Þjava.io.FileNotFoundException: a7.alfm
@@ -467,7 +467,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo´
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÐ
 a
 TracksAndroidTestcom.alfareed.apptheStemsMatchTheTorchReference2»Ó¼ÙÀ§›¶:¼Ó¼Ù€²¿šá
 Þjava.io.FileNotFoundException: a7.alfm
