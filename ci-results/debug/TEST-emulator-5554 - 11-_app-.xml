@@ -1,28 +1,28 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.alfareed.app.BotDeviceAndroidTest" tests="26" failures="9" errors="0" skipped="0" time="796.364" timestamp="2026-12-26T01:12:49" hostname="localhost">
+<testsuite name="com.alfareed.app.BotDeviceAndroidTest" tests="26" failures="10" errors="0" skipped="0" time="2023.2" timestamp="2026-12-26T02:43:09" hostname="localhost">
   <properties>
     <property name="device" value="emulator-5554 - 11" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="theDeviceBlockCarriesMakerModelAndType" classname="com.alfareed.app.BotDeviceAndroidTest" time="0.01" />
-  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.084" />
-  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.255" />
-  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.133" />
-  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.051" />
-  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.103" />
-  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.178" />
-  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="0.881" />
-  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.0" />
+  <testcase name="theDeviceBlockCarriesMakerModelAndType" classname="com.alfareed.app.BotDeviceAndroidTest" time="0.019" />
+  <testcase name="wavToAiffWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.068" />
+  <testcase name="wavToM4aIsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.357" />
+  <testcase name="wavToMp3IsPlayable" classname="com.alfareed.app.ConvertAndroidTest" time="0.21" />
+  <testcase name="wavToFlacWritesAReadableHeader" classname="com.alfareed.app.ConvertAndroidTest" time="0.058" />
+  <testcase name="wavToWavKeepsTheAudio" classname="com.alfareed.app.ConvertAndroidTest" time="0.157" />
+  <testcase name="modelDecryptsAndTheSessionRuns" classname="com.alfareed.app.DenoiseAndroidTest" time="0.249" />
+  <testcase name="denoiseWritesSaneAudio" classname="com.alfareed.app.DenoiseAndroidTest" time="1.008" />
+  <testcase name="theLogCopyReachesTheClipboard" classname="com.alfareed.app.LogAndroidTest" time="0.003" />
   <testcase name="theLogIsWrittenInTheReferenceFormat" classname="com.alfareed.app.LogAndroidTest" time="0.001" />
-  <testcase name="everyScreenInTheOptionsMenuOpens" classname="com.alfareed.app.MenuScreensAndroidTest" time="2.985">
-    <failure>java.lang.AssertionError: the settings screen must show يشتغل في الخلفية
+  <testcase name="everyScreenInTheOptionsMenuOpens" classname="com.alfareed.app.MenuScreensAndroidTest" time="3.656">
+    <failure>java.lang.AssertionError: the settings screen must show الإعلان عن التحديث الجديد لما يتوفر
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
 at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:83)
 </failure>
   </testcase>
-  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="0.008">
+  <testcase name="theFrequencyToolMatchesTheProgramsStem" classname="com.alfareed.app.MossAndroidTest" time="0.004">
     <failure>java.io.FileNotFoundException: a6.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -38,9 +38,18 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
-  <testcase name="aThreeSecondFileIsRejectedWithAClearMessage" classname="com.alfareed.app.SeparationChannelAndroidTest" time="7.78" />
-  <testcase name="aFourSecondClipSeparatesWithTwoChannels" classname="com.alfareed.app.SeparationChannelAndroidTest" time="39.006" />
-  <testcase name="aNinetySecondFileSeparatesWithABoundedHeap" classname="com.alfareed.app.SeparationLongFileAndroidTest" time="299.996">
+  <testcase name="aThreeSecondFileIsRejectedWithAClearMessage" classname="com.alfareed.app.SeparationChannelAndroidTest" time="9.951" />
+  <testcase name="aFourSecondClipSeparatesWithTwoChannels" classname="com.alfareed.app.SeparationChannelAndroidTest" time="52.766" />
+  <testcase name="aTwoMinuteFileSeparatesWithABoundedHeap" classname="com.alfareed.app.SeparationLongFileAndroidTest" time="1421.071">
+    <failure>java.lang.AssertionError: the end of the long file must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:147)
+</failure>
+  </testcase>
+  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="47.43" />
+  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="184.439" />
+  <testcase name="theEndOfTheFileSurvives" classname="com.alfareed.app.SeparationTailAndroidTest" time="300.002">
     <failure>org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
 at sun.misc.Unsafe.park(Native Method)
 at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
@@ -49,14 +58,11 @@ at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
 at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
 at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
 at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:116)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:115)
 </failure>
   </testcase>
-  <testcase name="theSeparationPeakAcrossProviders" classname="com.alfareed.app.SeparationMemoryAndroidTest" time="37.309" />
-  <testcase name="theAndroidVocalsMatchTheWindowsVocals" classname="com.alfareed.app.SeparationReferenceAndroidTest" time="138.289" />
-  <testcase name="theEndOfTheFileSurvives" classname="com.alfareed.app.SeparationTailAndroidTest" time="268.128" />
-  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.001" />
-  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.053" />
+  <testcase name="theDeviceResamplesWithLibsamplerate" classname="com.alfareed.app.SincResamplerAndroidTest" time="0.031" />
+  <testcase name="chunkedMatchesOneShot" classname="com.alfareed.app.SincStreamAndroidTest" time="0.076" />
   <testcase name="theSixStemsAddBackUpToTheMixture" classname="com.alfareed.app.TracksAndroidTest" time="0.001">
     <failure>java.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
@@ -73,7 +79,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
-  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="0.001">
+  <testcase name="theMemoryStaysFlatOverFourSegments" classname="com.alfareed.app.TracksAndroidTest" time="0.004">
     <failure>java.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -105,7 +111,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
-  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="0.229">
+  <testcase name="theStemsMatchTheTorchReference" classname="com.alfareed.app.TracksAndroidTest" time="0.41">
     <failure>java.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -121,7 +127,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
-  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="0.003">
+  <testcase name="breathToolWritesTwoSaneStems" classname="com.alfareed.app.UvrAndroidTest" time="0.005">
     <failure>java.io.FileNotFoundException: a4.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -137,7 +143,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 </failure>
   </testcase>
-  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="0.0">
+  <testcase name="theEchoToolMatchesTheWindowsStem" classname="com.alfareed.app.UvrEchoAndroidTest" time="0.002">
     <failure>java.io.FileNotFoundException: a5.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)

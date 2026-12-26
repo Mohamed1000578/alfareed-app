@@ -37,12 +37,12 @@ INFO: Execute com.alfareed.app.DenoiseAndroidTest.denoiseWritesSaneAudio: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogCopyReachesTheClipboard: PASSED
 INFO: Execute com.alfareed.app.LogAndroidTest.theLogIsWrittenInTheReferenceFormat: PASSED
 SEVERE: Execute com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens: FAILED
-java.lang.AssertionError: java.lang.AssertionError: the settings screen must show يشتغل في الخلفية
+java.lang.AssertionError: java.lang.AssertionError: the settings screen must show الإعلان عن التحديث الجديد لما يتوفر
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
 at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:83)
 
-java.lang.AssertionError: the settings screen must show يشتغل في الخلفية
+java.lang.AssertionError: the settings screen must show الإعلان عن التحديث الجديد لما يتوفر
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
 at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:83)
@@ -76,7 +76,19 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineSc
 at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:702)
 INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aThreeSecondFileIsRejectedWithAClearMessage: PASSED
 INFO: Execute com.alfareed.app.SeparationChannelAndroidTest.aFourSecondClipSeparatesWithTwoChannels: PASSED
-SEVERE: Execute com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap: FAILED
+SEVERE: Execute com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap: FAILED
+java.lang.AssertionError: java.lang.AssertionError: the end of the long file must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:147)
+
+java.lang.AssertionError: the end of the long file must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:147)
+INFO: Execute com.alfareed.app.SeparationMemoryAndroidTest.theSeparationPeakAcrossProviders: PASSED
+INFO: Execute com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals: PASSED
+SEVERE: Execute com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives: FAILED
 org.junit.runners.model.TestTimedOutException: org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
 at sun.misc.Unsafe.park(Native Method)
 at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
@@ -85,7 +97,7 @@ at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
 at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
 at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
 at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:116)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:115)
 
 org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
 at sun.misc.Unsafe.park(Native Method)
@@ -95,10 +107,7 @@ at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
 at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
 at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
 at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:116)
-INFO: Execute com.alfareed.app.SeparationMemoryAndroidTest.theSeparationPeakAcrossProviders: PASSED
-INFO: Execute com.alfareed.app.SeparationReferenceAndroidTest.theAndroidVocalsMatchTheWindowsVocals: PASSED
-INFO: Execute com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives: PASSED
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:115)
 INFO: Execute com.alfareed.app.SincResamplerAndroidTest.theDeviceResamplesWithLibsamplerate: PASSED
 INFO: Execute com.alfareed.app.SincStreamAndroidTest.chunkedMatchesOneShot: PASSED
 SEVERE: Execute com.alfareed.app.TracksAndroidTest.theSixStemsAddBackUpToTheMixture: FAILED

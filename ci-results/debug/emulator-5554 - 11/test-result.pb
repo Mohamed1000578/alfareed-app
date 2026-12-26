@@ -1,7 +1,7 @@
 
 ä
 j
-BotDeviceAndroidTestcom.alfareed.app&theDeviceBlockCarriesMakerModelAndType2õ¢¼ÙÀıl:õ¢¼Ù€÷y"í
+BotDeviceAndroidTestcom.alfareed.app&theDeviceBlockCarriesMakerModelAndType2ÖÃ¼Ù€ˆÕD:ÖÃ¼ÙÀšàa"í
 
 logcatandroid×
 Ô/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.BotDeviceAndroidTest-theDeviceBlockCarriesMakerModelAndType.txt"©
@@ -13,9 +13,9 @@ j
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
-b
-ConvertAndroidTestcom.alfareed.appwavToAiffWritesAReadableHeader2õ¢¼Ù€ÚÍƒ:õ¢¼ÙÀ••À"ã
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÑ
+a
+ConvertAndroidTestcom.alfareed.appwavToAiffWritesAReadableHeader2ÖÃ¼ÙÀ³ûq:ÖÃ¼Ù€ Ë˜"ã
 
 logcatandroidÍ
 Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToAiffWritesAReadableHeader.txt"©
@@ -29,7 +29,7 @@ b
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoº
 V
-ConvertAndroidTestcom.alfareed.appwavToM4aIsPlayable2õ¢¼ÙÀ°ƒÃ:õ¢¼Ù€£Õ»"×
+ConvertAndroidTestcom.alfareed.appwavToM4aIsPlayable2ÖÃ¼Ù€Ä³œ:ÖÃ¼Ù€ôŸÄ"×
 
 logcatandroidÁ
 ¾/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToM4aIsPlayable.txt"©
@@ -43,7 +43,7 @@ V
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoº
 V
-ConvertAndroidTestcom.alfareed.appwavToMp3IsPlayable2õ¢¼Ù€Ç½¿:õ¢¼Ù€şÇû"×
+ConvertAndroidTestcom.alfareed.appwavToMp3IsPlayable2ÖÃ¼ÙÀŠÑÆ:ÖÃ¼ÙÀ ô§"×
 
 logcatandroidÁ
 ¾/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToMp3IsPlayable.txt"©
@@ -57,7 +57,7 @@ V
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
 b
-ConvertAndroidTestcom.alfareed.appwavToFlacWritesAReadableHeader2õ¢¼ÙÀ‹ÿü:õ¢¼Ù€ñ§•"ã
+ConvertAndroidTestcom.alfareed.appwavToFlacWritesAReadableHeader2ÖÃ¼Ù€ÀŸ«:ÖÃ¼Ù€ª…Ä"ã
 
 logcatandroidÍ
 Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToFlacWritesAReadableHeader.txt"©
@@ -69,9 +69,9 @@ b
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÀ
-Y
-ConvertAndroidTestcom.alfareed.appwavToWavKeepsTheAudio2õ¢¼ÙÀ‡Ù—:õ¢¼Ù€ÎíÇ"Ú
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¿
+X
+ConvertAndroidTestcom.alfareed.appwavToWavKeepsTheAudio2ÖÃ¼Ù€ÎíÇ:×Ã¼ÙÀêü3"Ú
 
 logcatandroidÄ
 Á/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.ConvertAndroidTest-wavToWavKeepsTheAudio.txt"©
@@ -85,7 +85,7 @@ Y
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÑ
 a
-DenoiseAndroidTestcom.alfareed.appmodelDecryptsAndTheSessionRuns2õ¢¼ÙÀÒªÈ:ö¢¼Ù€Ûò?"ã
+DenoiseAndroidTestcom.alfareed.appmodelDecryptsAndTheSessionRuns2×Ã¼Ù€ø³5:×Ã¼ÙÀá‹­"ã
 
 logcatandroidÍ
 Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.DenoiseAndroidTest-modelDecryptsAndTheSessionRuns.txt"©
@@ -97,9 +97,9 @@ a
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÀ
-X
-DenoiseAndroidTestcom.alfareed.appdenoiseWritesSaneAudio2ö¢¼ÙÀß¯@:÷¢¼Ù€¿Ö"Û
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÂ
+Z
+DenoiseAndroidTestcom.alfareed.appdenoiseWritesSaneAudio2×Ã¼Ù€ïÂ®:ØÃ¼ÙÀ…ô°"Û
 
 logcatandroidÅ
 Â/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.DenoiseAndroidTest-denoiseWritesSaneAudio.txt"©
@@ -111,9 +111,9 @@ X
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÆ
-[
-LogAndroidTestcom.alfareed.apptheLogCopyReachesTheClipboard2÷¢¼ÙÀÌ:÷¢¼Ù€ÑÊ"Ş
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÈ
+]
+LogAndroidTestcom.alfareed.apptheLogCopyReachesTheClipboard2ØÃ¼ÙÀî±:ØÃ¼ÙÀî±"Ş
 
 logcatandroidÈ
 Å/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.LogAndroidTest-theLogCopyReachesTheClipboard.txt"©
@@ -125,10 +125,9 @@ X
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
-a
-LogAndroidTestcom.alfareed.app#theLogIsWrittenInTheReferenceFormat2÷¢¼Ù€ÚÄ	:÷¢¼ÙÀçû
-"ä
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÔ
+c
+LogAndroidTestcom.alfareed.app#theLogIsWrittenInTheReferenceFormat2ØÃ¼ÙÀ—è²:ØÃ¼Ù€œ¥³"ä
 
 logcatandroidÎ
 Ë/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.LogAndroidTest-theLogIsWrittenInTheReferenceFormat.txt"©
@@ -140,14 +139,14 @@ a
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo²
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoø
 g
-MenuScreensAndroidTestcom.alfareed.app everyScreenInTheOptionsMenuOpens2÷¢¼ÙÀğõ:ù¢¼Ù€‚÷ÚÒ
-™java.lang.AssertionError: the settings screen must show ÙŠØ´ØªØºÙ„ ÙÙŠ Ø§Ù„Ø®Ù„ÙÙŠØ©
+MenuScreensAndroidTestcom.alfareed.app everyScreenInTheOptionsMenuOpens2ØÃ¼Ù€¥Ÿ´:ÜÃ¼ÙÀğõ˜
+¼java.lang.AssertionError: the settings screen must show Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† Ø¹Ù† Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¬Ø¯ÙŠØ¯ Ù„Ù…Ø§ ÙŠØªÙˆÙØ±
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
 at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:83)
-java.lang.AssertionError™java.lang.AssertionError: the settings screen must show ÙŠØ´ØªØºÙ„ ÙÙŠ Ø§Ù„Ø®Ù„ÙÙŠØ©
+java.lang.AssertionError¼java.lang.AssertionError: the settings screen must show Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† Ø¹Ù† Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¬Ø¯ÙŠØ¯ Ù„Ù…Ø§ ÙŠØªÙˆÙØ±
 at org.junit.Assert.fail(Assert.java:89)
 at org.junit.Assert.assertTrue(Assert.java:42)
 at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(MenuScreensAndroidTest.kt:83)
@@ -165,7 +164,7 @@ at com.alfareed.app.MenuScreensAndroidTest.everyScreenInTheOptionsMenuOpens(Menu
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¾
 e
-MossAndroidTestcom.alfareed.app&theFrequencyToolMatchesTheProgramsStem2ú¢¼Ù€¤è:ú¢¼ÙÀ¨¥á
+MossAndroidTestcom.alfareed.app&theFrequencyToolMatchesTheProgramsStem2ÜÃ¼Ù€¢•:ÜÃ¼ÙÀ¯Ìá
 Şjava.io.FileNotFoundException: a6.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -204,9 +203,9 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÿ
-x
-SeparationChannelAndroidTestcom.alfareed.app+aThreeSecondFileIsRejectedWithAClearMessage2ú¢¼Ù€ÑÊ:£¼Ù€õÍú"ú
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoş
+w
+SeparationChannelAndroidTestcom.alfareed.app+aThreeSecondFileIsRejectedWithAClearMessage2ÜÃ¼ÙÀ¿í!:æÃ¼Ù€üÙ"ú
 
 logcatandroidä
 á/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationChannelAndroidTest-aThreeSecondFileIsRejectedWithAClearMessage.txt"©
@@ -218,9 +217,9 @@ x
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoø
-u
-SeparationChannelAndroidTestcom.alfareed.app'aFourSecondClipSeparatesWithTwoChannels2£¼Ù€‡Âü:¨£¼ÙÀ¦íÿ"ö
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo÷
+t
+SeparationChannelAndroidTestcom.alfareed.app'aFourSecondClipSeparatesWithTwoChannels2æÃ¼Ù€…Ô:šÄ¼ÙÀ€²‰"ö
 
 logcatandroidà
 İ/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationChannelAndroidTest-aFourSecondClipSeparatesWithTwoChannels.txt"©
@@ -232,31 +231,21 @@ u
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoš
-y
-SeparationLongFileAndroidTestcom.alfareed.app*aNinetySecondFileSeparatesWithABoundedHeap2¨£¼Ù€«ª€:Ô¥¼Ù€™¶ş—
-±org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
-at sun.misc.Unsafe.park(Native Method)
-at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
-at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
-at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:116)
--org.junit.runners.model.TestTimedOutException±org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
-at sun.misc.Unsafe.park(Native Method)
-at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
-at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
-at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
-at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
-at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
-at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:116)
-"ú
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoã
+v
+SeparationLongFileAndroidTestcom.alfareed.app'aTwoMinuteFileSeparatesWithABoundedHeap2šÄ¼Ù€…ï‰:§Ï¼Ù€ÀŸ«æ
+£java.lang.AssertionError: the end of the long file must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:147)
+java.lang.AssertionError£java.lang.AssertionError: the end of the long file must not be silent: 0.0
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.alfareed.app.SeparationLongFileAndroidTest.aTwoMinuteFileSeparatesWithABoundedHeap(SeparationLongFileAndroidTest.kt:147)
+"÷
 
-logcatandroidä
-á/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationLongFileAndroidTest-aNinetySecondFileSeparatesWithABoundedHeap.txt"©
+logcatandroidá
+Ş/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationLongFileAndroidTest-aTwoMinuteFileSeparatesWithABoundedHeap.txt"©
 
 device-infoandroid
 ‹/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"ª
@@ -265,9 +254,9 @@ at com.alfareed.app.SeparationLongFileAndroidTest.aNinetySecondFileSeparatesWith
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoç
-l
-SeparationMemoryAndroidTestcom.alfareed.app theSeparationPeakAcrossProviders2Ô¥¼Ù€¢°ÿ:ú¥¼Ù€ï¹4"î
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoè
+m
+SeparationMemoryAndroidTestcom.alfareed.app theSeparationPeakAcrossProviders2§Ï¼ÙÀÄÜ«:×Ï¼Ù€©Å™"î
 
 logcatandroidØ
 Õ/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationMemoryAndroidTest-theSeparationPeakAcrossProviders.txt"©
@@ -279,9 +268,9 @@ l
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo÷
-t
-SeparationReferenceAndroidTestcom.alfareed.app%theAndroidVocalsMatchTheWindowsVocals2ú¥¼Ù€®6:„§¼ÙÀ••À"ö
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoø
+u
+SeparationReferenceAndroidTestcom.alfareed.app%theAndroidVocalsMatchTheWindowsVocals2×Ï¼Ù€Ä³œ:Ñ¼ÙÀééë"ö
 
 logcatandroidà
 İ/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationReferenceAndroidTest-theAndroidVocalsMatchTheWindowsVocals.txt"©
@@ -293,9 +282,29 @@ t
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"ª
 
 device-info.cpuinfoandroid‡
-„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÒ
+„/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¶
 b
-SeparationTailAndroidTestcom.alfareed.apptheEndOfTheFileSurvives2„§¼Ù€šÒÀ:©¼Ù€ÑÜü"ã
+SeparationTailAndroidTestcom.alfareed.apptheEndOfTheFileSurvives2Ñ¼ÙÀòãì:»Ó¼ÙÀûİíá
+
+–org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:115)
+-org.junit.runners.model.TestTimedOutException–org.junit.runners.model.TestTimedOutException: test timed out after 300000 milliseconds
+at sun.misc.Unsafe.park(Native Method)
+at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:230)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:98)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:48)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at com.alfareed.app.SeparationTailAndroidTest.theEndOfTheFileSurvives(SeparationTailAndroidTest.kt:115)
+"ã
 
 logcatandroidÍ
 Ê/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SeparationTailAndroidTest-theEndOfTheFileSurvives.txt"©
@@ -309,7 +318,7 @@ b
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoè
 m
-SincResamplerAndroidTestcom.alfareed.app#theDeviceResamplesWithLibsamplerate2©¼ÙÀÕ™ı:©¼Ù€ÚÖı"î
+SincResamplerAndroidTestcom.alfareed.app#theDeviceResamplesWithLibsamplerate2»Ó¼ÙÀ„Øî:»Ó¼ÙÀùŠû"î
 
 logcatandroidØ
 Õ/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SincResamplerAndroidTest-theDeviceResamplesWithLibsamplerate.txt"©
@@ -323,7 +332,7 @@ m
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÆ
 \
-SincStreamAndroidTestcom.alfareed.appchunkedMatchesOneShot2©¼ÙÀçÿ:©¼Ù€Í¶—"İ
+SincStreamAndroidTestcom.alfareed.appchunkedMatchesOneShot2»Ó¼Ù€¼ı:»Ó¼Ù€æÚ¡"İ
 
 logcatandroidÇ
 Ä/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.alfareed.app.SincStreamAndroidTest-chunkedMatchesOneShot.txt"©
@@ -337,7 +346,7 @@ m
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¸
 c
-TracksAndroidTestcom.alfareed.app theSixStemsAddBackUpToTheMixture2©¼Ù€Ö°˜:©¼Ù€Ö°˜á
+TracksAndroidTestcom.alfareed.app theSixStemsAddBackUpToTheMixture2»Ó¼ÙÀßÊ®:»Ó¼Ù€ä‡¯á
 Şjava.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -378,7 +387,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo¼
 e
-TracksAndroidTestcom.alfareed.app"theMemoryStaysFlatOverFourSegments2©¼Ù€ßª™:©¼ÙÀãç™á
+TracksAndroidTestcom.alfareed.app"theMemoryStaysFlatOverFourSegments2»Ó¼Ù€öû°:»Ó¼Ù€ÿõ±á
 Şjava.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -419,7 +428,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoÊ
 l
-TracksAndroidTestcom.alfareed.app)theTenSecondClipReconstructsAndKeepsStems2©¼ÙÀìáš:©¼Ù€ñ›á
+TracksAndroidTestcom.alfareed.app)theTenSecondClipReconstructsAndKeepsStems2»Ó¼ÙÀ¡µ:»Ó¼ÙÀ¡µá
 Şjava.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -460,7 +469,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo´
 a
-TracksAndroidTestcom.alfareed.apptheStemsMatchTheTorchReference2©¼Ù€ú˜œ:©¼ÙÀ÷·ˆá
+TracksAndroidTestcom.alfareed.apptheStemsMatchTheTorchReference2»Ó¼ÙÀ§›¶:¼Ó¼Ù€²¿šá
 Şjava.io.FileNotFoundException: a7.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -501,7 +510,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoª
 \
-UvrAndroidTestcom.alfareed.appbreathToolWritesTwoSaneStems2©¼ÙÀ€²‰:©¼ÙÀ€²‰á
+UvrAndroidTestcom.alfareed.appbreathToolWritesTwoSaneStems2¼Ó¼ÙÀÈğœ:¼Ó¼Ù€Í­á
 Şjava.io.FileNotFoundException: a4.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
@@ -542,7 +551,7 @@ at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineSchedule
 device-info.cpuinfoandroid‡
 „/home/runner/work/alfareed-app/alfareed-app/project/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfoº
 d
-UvrEchoAndroidTestcom.alfareed.app theEchoToolMatchesTheWindowsStem2©¼ÙÀ‰¬Š:©¼Ù€éŠá
+UvrEchoAndroidTestcom.alfareed.app theEchoToolMatchesTheWindowsStem2¼Ó¼Ù€ß¡Ÿ:¼Ó¼ÙÀìØ á
 Şjava.io.FileNotFoundException: a5.alfm
 at android.content.res.AssetManager.nativeOpenAsset(Native Method)
 at android.content.res.AssetManager.open(AssetManager.java:874)
