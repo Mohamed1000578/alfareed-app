@@ -1,627 +1,616 @@
-12-26 15:21:12.962  4990  5010 I TestRunner: started: aTwoMinuteFileSeparatesWithABoundedHeap(com.alfareed.app.SeparationLongFileAndroidTest)
-12-26 15:21:13.468  4990  5023 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/21168044
-12-26 15:21:13.476  4990  5023 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/21168044
-12-26 15:21:13.480   429   429 D MediaBufferGroup: creating MemoryDealer
-12-26 15:21:13.482  4990  5382 D CCodec  : allocate(c2.android.raw.decoder)
-12-26 15:21:13.486   439   439 V C2Store : in init
-12-26 15:21:13.486   439   439 V C2Store : loading dll
-12-26 15:21:13.492  4990  5382 I CCodec  : Created component [c2.android.raw.decoder]
-12-26 15:21:13.492  4990  5382 D CCodecConfig: read media type: audio/raw
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
-12-26 15:21:13.493  4990  5382 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
-12-26 15:21:13.495  4990  5382 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
-12-26 15:21:13.495  4990  5382 D CCodecConfig: c2 config diff is Dict {
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 input.delay.value = 0
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   string input.media-type.value = "audio/raw"
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   string output.media-type.value = "audio/raw"
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
-12-26 15:21:13.495  4990  5382 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
-12-26 15:21:13.495  4990  5382 D CCodecConfig: }
-12-26 15:21:13.495  4990  5382 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
-12-26 15:21:13.495  4990  5382 D CCodecConfig: no c2 equivalents for channel-mask
-12-26 15:21:13.495  4990  5382 D CCodecConfig: no c2 equivalents for track-id
-12-26 15:21:13.495  4990  5382 D CCodecConfig: no c2 equivalents for durationUs
-12-26 15:21:13.495  4990  5382 D CCodecConfig: no c2 equivalents for bits-per-sample
-12-26 15:21:13.495  4990  5382 D CCodecConfig: no c2 equivalents for flags
-12-26 15:21:13.496  4990  5382 W Codec2Client: query -- param skipped: index = 1107298332.
-12-26 15:21:13.496  4990  5382 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t channel-count = 2
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t max-input-size = 65536
-12-26 15:21:13.496  4990  5382 D CCodec  :   string mime = "audio/raw"
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t pcm-encoding = 2
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t sample-rate = 44100
-12-26 15:21:13.496  4990  5382 D CCodec  : } and output: AMessage(what = 0x00000000) = {
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t channel-count = 2
-12-26 15:21:13.496  4990  5382 D CCodec  :   string mime = "audio/raw"
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t pcm-encoding = 2
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t sample-rate = 44100
-12-26 15:21:13.496  4990  5382 D CCodec  :   int32_t channel-mask = 0
-12-26 15:21:13.496  4990  5382 D CCodec  : }
-12-26 15:21:13.496  4990  5382 W Codec2Client: query -- param skipped: index = 1342179345.
-12-26 15:21:13.496  4990  5382 W Codec2Client: query -- param skipped: index = 2415921170.
-12-26 15:21:13.497  4990  5382 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:13.497  4990  5382 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:13.497  4990  5382 D CCodecBufferChannel: [c2.android.raw.decoder#903] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
-12-26 15:21:13.497   439  1209 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:13.497   439  1209 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:13.498  4990  5031 D BufferPoolAccessor2.0: bufferpool2 0x7cfebfb1cd48 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
-12-26 15:21:13.498  4990  5031 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7cfebfb1cd48 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
-12-26 15:21:13.498  4990  5031 D BufferPoolAccessor2.0: bufferpool2 0x7cfebfafd778 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
-12-26 15:21:13.498  4990  5031 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7cfebfafd778 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
-12-26 15:21:13.498  4990  5382 I CCodecBufferChannel: [c2.android.raw.decoder#903] Created output block pool with allocatorID 16 => poolID 38 - OK
-12-26 15:21:13.498  4990  5382 D CCodecBufferChannel: [c2.android.raw.decoder#903] Configured output block pool ids 38 => OK
-12-26 15:21:13.511   439  5383 D SimpleC2Component: Using output block pool with poolID 38 => got 38 - 0
-12-26 15:21:13.515  4990  5382 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:13.516   439  1209 E FMQ     : grantorIdx must be less than 3
-12-26 15:21:14.478  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 1389(86KB) AllocSpace objects, 106(31MB) LOS objects, 49% free, 5136KB/10MB, paused 8us total 28.640ms
-12-26 15:21:16.045  4990  5382 D CCodecBufferChannel: [c2.android.raw.decoder#903] MediaCodec discarded an unknown buffer
-12-26 15:21:16.046  4990  5382 I chatty  : uid=10167(com.alfareed.app) MediaCodec_loop identical 1 line
-12-26 15:21:16.046  4990  5382 D CCodecBufferChannel: [c2.android.raw.decoder#903] MediaCodec discarded an unknown buffer
-12-26 15:21:16.047   439  1209 V C2Store : in ~ComponentModule
-12-26 15:21:16.047   439  1209 V C2Store : unloading dll
-12-26 15:21:16.050  4990  5382 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
-12-26 15:21:16.050   439  5384 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x798763376288 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
-12-26 15:21:16.176  4990  5023 I SEPIN   : decoded frames=5292000 rms=0.113737520238179 src_rate=44100 src_channels=2 samples=10584000
-12-26 15:21:16.486  1380  2933 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-26 15:21:16.486  1380  2933 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-26 15:21:16.493  1380  2665 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-26 15:21:16.494  1380  2665 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-26 15:21:16.495  1380  2933 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-26 15:21:16.544  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 1387(98KB) AllocSpace objects, 51(3656KB) LOS objects, 49% free, 4445KB/8891KB, paused 9us total 8.823ms
-12-26 15:21:17.923  4990  5023 I SEPREF  : plan frames=5292000 chunk=176400 overlap=8820 chunks=32 padded=false
-12-26 15:21:18.159  3254  4369 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:21:18.501  4990  5030 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
-12-26 15:21:18.638  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 50(48KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 23MB/46MB, paused 8us total 7.651ms
-12-26 15:21:18.658  4990  5006 W om.alfareed.ap: Suspending all threads took: 7.399ms
-12-26 15:21:20.758  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4365(159KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 14us total 8.098ms
-12-26 15:21:20.778  4990  5006 W om.alfareed.ap: Suspending all threads took: 6.949ms
-12-26 15:21:21.501  4990  5030 D BufferPoolAccessor2.0: bufferpool2 0x7cfebfdb0538 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/1292 (fetch/transfer)
-12-26 15:21:21.501  4990  5030 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
-12-26 15:21:21.503   439   951 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
-12-26 15:21:22.882  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4378(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 9us total 7.665ms
-12-26 15:21:24.871   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:21:24.990  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 8us total 6.896ms
-12-26 15:21:27.101  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 9us total 7.677ms
-12-26 15:21:29.216  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 8us total 11.819ms
-12-26 15:21:29.618   285   285 I Zygote  : Process 4673 exited due to signal 9 (Killed)
-12-26 15:21:29.662   492   533 I libprocessgroup: Successfully killed process cgroup uid 10164 pid 4673 in 47ms
-12-26 15:21:31.345  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 7us total 7.356ms
-12-26 15:21:33.459  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 9us total 11.722ms
-12-26 15:21:35.562  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 9us total 7.336ms
-12-26 15:21:36.175  1143  2884 E GCM     : Missing checkin config file
-12-26 15:21:36.176  1143  2884 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-26 15:21:37.685  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 9us total 9.787ms
-12-26 15:21:38.712  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10818623412228821 in_peak=0.46881103515625 out_rms=0.0010991524692507458
-12-26 15:21:38.715  4990  5023 I SEPMEM  : chunk=0/31 native_mb=324 total_mb=46 used_mb=27 max_mb=576
-12-26 15:21:39.805  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4521(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.228ms
-12-26 15:21:39.956   285   285 I Zygote  : Process 3631 exited due to signal 9 (Killed)
-12-26 15:21:40.000   492   533 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 3631 in 45ms
-12-26 15:21:41.932  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.040ms
-12-26 15:21:41.938  4990  5006 W om.alfareed.ap: Suspending all threads took: 6.169ms
-12-26 15:21:44.068  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 8.765ms
-12-26 15:21:46.215  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 16.239ms
-12-26 15:21:48.349  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 9.233ms
-12-26 15:21:50.501  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 14.594ms
-12-26 15:21:51.422  1961  2216 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-26 15:21:52.629  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 26.619ms
-12-26 15:21:53.396  3254  3254 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.CountryCodeDetectorAction-CountryCodeDetectorAction:42242003
-12-26 15:21:53.396  3254  3254 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b5a5225 u0a145 CEM  bg:+2m12s660ms idle change:idle procs:1 seq(0,0,0)}
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at gjl.c(PG:119)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at gji.run(Unknown Source:1)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at afou.run(PG:3)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-26 15:21:53.396  3254  3254 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.SelfParticipantsRefreshAction-SelfParticipantsRefreshAction:42242004
-12-26 15:21:53.407  3254  3254 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b5a5225 u0a145 CEM  bg:+2m12s679ms idle change:idle procs:1 seq(0,0,0)}
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at gjl.c(PG:119)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at gji.run(Unknown Source:1)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at afou.run(PG:3)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-26 15:21:53.407  3254  3254 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-26 15:21:53.614  3254  5471 I BugleDataModel: ParticipantRefresh: ContactContentObserver created
-12-26 15:21:53.618  3254  5471 I BugleDataModel: ParticipantRefresh: Start participant refresh. refreshMode: SELF_ONLY
-12-26 15:21:54.164  3254  5471 I BugleDataModel: SelfParticipantsData: update phone number for Self, from MSISDN{null} to MSISDN{+d}
-12-26 15:21:54.460  3254  5471 I BugleDataModel: ParticipantRefresh: Number of participants refreshed: 1
-12-26 15:21:54.622  1961  2217 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-26 15:21:54.781  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 12.187ms
-12-26 15:21:56.003  3254  4369 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:21:56.898  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.622ms
-12-26 15:21:59.028  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.054ms
-12-26 15:22:00.003   696   696 D KeyguardClockSwitch: Updating clock: 322
-12-26 15:22:00.209  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11179008444111267 in_peak=0.47174072265625 out_rms=0.0031970480935211818
-12-26 15:22:01.129  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.021ms
-12-26 15:22:02.246  1961  2215 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-26 15:22:03.265  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.363ms
-12-26 15:22:04.523  3254  4356 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10145; state: DISABLED
-12-26 15:22:05.382  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.884ms
-12-26 15:22:06.563  3254  3254 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.GenericWorkerQueueAction-GenericWorkerQueueAction:42242021
-12-26 15:22:06.563  3254  3254 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b5a5225 u0a145 CEM  bg:+2m25s835ms idle change:idle procs:1 seq(0,0,0)}
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at gjl.c(PG:119)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at gji.run(Unknown Source:1)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at afou.run(PG:3)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-26 15:22:06.563  3254  3254 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-26 15:22:06.590  3254  5471 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
-12-26 15:22:07.496  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.222ms
-12-26 15:22:08.090  1143  2313 E GCM     : Missing checkin config file
-12-26 15:22:08.091  1143  2313 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
-12-26 15:22:09.615  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.936ms
-12-26 15:22:11.721  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.727ms
-12-26 15:22:13.846  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 35us total 15.798ms
-12-26 15:22:15.970  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.503ms
-12-26 15:22:18.107  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.620ms
-12-26 15:22:20.214  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.106ms
-12-26 15:22:21.222  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11663442057064304 in_peak=0.56365966796875 out_rms=9.553832245904715E-5
-12-26 15:22:22.333  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.983ms
-12-26 15:22:24.463  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 9.136ms
-12-26 15:22:26.573  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.353ms
-12-26 15:22:28.044   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:22:28.723  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 16.242ms
-12-26 15:22:30.858  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.307ms
-12-26 15:22:32.985  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 9.451ms
-12-26 15:22:35.112  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.039ms
-12-26 15:22:37.251  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 13.747ms
-12-26 15:22:39.368  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 10.888ms
-12-26 15:22:41.511  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.496ms
-12-26 15:22:42.741  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11325348049723516 in_peak=0.5108642578125 out_rms=0.001312163514928052
-12-26 15:22:43.634  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 8.405ms
-12-26 15:22:44.420  1380  1396 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-26 15:22:44.420  1380  1396 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-26 15:22:44.431  1380  2665 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-26 15:22:44.431  1380  2665 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-26 15:22:44.431  1380  1396 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-26 15:22:45.754  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 6.807ms
-12-26 15:22:47.866  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.549ms
-12-26 15:22:49.970  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.064ms
-12-26 15:22:52.094  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.676ms
-12-26 15:22:54.235  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 17.282ms
-12-26 15:22:56.380  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 15us total 12.164ms
-12-26 15:22:58.514  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.424ms
-12-26 15:23:00.002   696   696 D KeyguardClockSwitch: Updating clock: 323
-12-26 15:23:00.653  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 43us total 7.795ms
-12-26 15:23:02.778  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.095ms
-12-26 15:23:04.035  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.1087524463283104 in_peak=0.47174072265625 out_rms=0.0028592190111501434
-12-26 15:23:04.668  1961  2212 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
-12-26 15:23:04.894  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.097ms
-12-26 15:23:07.009  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.528ms
-12-26 15:23:09.127  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.887ms
-12-26 15:23:11.224  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.496ms
-12-26 15:23:13.346  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.502ms
-12-26 15:23:15.511  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.147ms
-12-26 15:23:16.318  3254  5633 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:23:17.672  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.954ms
-12-26 15:23:19.828  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.890ms
-12-26 15:23:21.967  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.307ms
-12-26 15:23:24.084  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.242ms
-12-26 15:23:25.274  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11984011804209131 in_peak=0.56365966796875 out_rms=1.3118289379594896E-6
-12-26 15:23:26.183  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.110ms
-12-26 15:23:28.304  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 7.075ms
-12-26 15:23:30.438  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 6.743ms
-12-26 15:23:31.208   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:23:32.558  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.855ms
-12-26 15:23:34.698  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.585ms
-12-26 15:23:36.825  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.952ms
-12-26 15:23:38.943  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.956ms
-12-26 15:23:41.065  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.519ms
-12-26 15:23:43.195  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.647ms
-12-26 15:23:45.318  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 9.272ms
-12-26 15:23:46.400  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11589587537340287 in_peak=0.5108642578125 out_rms=0.0014981809962372225
-12-26 15:23:47.446  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 32us total 8.560ms
-12-26 15:23:49.567  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.271ms
-12-26 15:23:51.711  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 9.678ms
-12-26 15:23:53.840  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.721ms
-12-26 15:23:55.960  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.550ms
-12-26 15:23:58.079  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.800ms
-12-26 15:24:00.002   696   696 D KeyguardClockSwitch: Updating clock: 324
-12-26 15:24:00.206  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 7.834ms
-12-26 15:24:02.341  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.781ms
-12-26 15:24:04.518  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 10.424ms
-12-26 15:24:06.674  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 9.599ms
-12-26 15:24:08.255  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10364576310176257 in_peak=0.47174072265625 out_rms=0.0010316840845889942
-12-26 15:24:08.812  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 13us total 25.191ms
-12-26 15:24:10.957  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.234ms
-12-26 15:24:13.105  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.825ms
-12-26 15:24:15.240  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.965ms
-12-26 15:24:17.352  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.823ms
-12-26 15:24:19.492  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.254ms
-12-26 15:24:21.620  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.555ms
-12-26 15:24:23.764  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 16.181ms
-12-26 15:24:25.906  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.866ms
-12-26 15:24:25.926  4990  5006 W om.alfareed.ap: Suspending all threads took: 6.614ms
-12-26 15:24:28.043  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 15.764ms
-12-26 15:24:30.146  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 15.391ms
-12-26 15:24:30.223  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11734376181850799 in_peak=0.56365966796875 out_rms=1.347088954532647E-6
-12-26 15:24:32.284  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.660ms
-12-26 15:24:34.410  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.048ms
-12-26 15:24:35.942   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:24:36.552  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.760ms
-12-26 15:24:38.684  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 17.665ms
-12-26 15:24:40.807  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.918ms
-12-26 15:24:42.918  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.169ms
-12-26 15:24:45.041  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 10.994ms
-12-26 15:24:47.173  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.342ms
-12-26 15:24:49.293  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.508ms
-12-26 15:24:51.384  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12639026178358215 in_peak=0.516082763671875 out_rms=0.0013913989286811622
-12-26 15:24:51.409  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4498(176KB) AllocSpace objects, 8(6908KB) LOS objects, 48% free, 25MB/49MB, paused 9us total 14.835ms
-12-26 15:24:53.530  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4404(175KB) AllocSpace objects, 3(2056KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.124ms
-12-26 15:24:54.239  3123  3415 I CarrierServices: [90] drv.a: (PEv2-SM): DisabledState: event Timeout
-12-26 15:24:54.831  3254  5825 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:24:55.649  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.975ms
-12-26 15:24:57.766  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.391ms
-12-26 15:24:59.924  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.979ms
-12-26 15:25:00.002   696   696 D KeyguardClockSwitch: Updating clock: 325
-12-26 15:25:02.051  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 17.776ms
-12-26 15:25:04.170  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.220ms
-12-26 15:25:06.284  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.053ms
-12-26 15:25:08.395  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 7.734ms
-12-26 15:25:10.497  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.100ms
-12-26 15:25:12.601  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4386(175KB) AllocSpace objects, 1(20KB) LOS objects, 48% free, 25MB/49MB, paused 17us total 6.837ms
-12-26 15:25:12.602  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10073320325493013 in_peak=0.47174072265625 out_rms=8.236396444376664E-7
-12-26 15:25:14.744  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4503(176KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 20.054ms
-12-26 15:25:16.897  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.375ms
-12-26 15:25:19.030  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 11.940ms
-12-26 15:25:21.152  4990  5006 I om.alfareed.ap: Waiting for a blocking GC Explicit
-12-26 15:25:21.178  4990  5006 I om.alfareed.ap: WaitForGcToComplete blocked Explicit on HeapTrim for 25.577ms
-12-26 15:25:21.192  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 17(10016B) AllocSpace objects, 0(0B) LOS objects, 49% free, 24MB/48MB, paused 7us total 14.333ms
-12-26 15:25:23.292  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 8.083ms
-12-26 15:25:25.410  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.525ms
-12-26 15:25:27.547  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 10.543ms
-12-26 15:25:29.673  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.837ms
-12-26 15:25:31.794  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.540ms
-12-26 15:25:33.567  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10750292654889948 in_peak=0.40863037109375 out_rms=1.035978307338312E-6
-12-26 15:25:33.881  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.088ms
-12-26 15:25:36.007  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.810ms
-12-26 15:25:38.131  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 15us total 13.877ms
-12-26 15:25:39.802   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:25:40.249  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 9.985ms
-12-26 15:25:40.286  1380  2881 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-26 15:25:40.286  1380  2881 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-26 15:25:40.302  1380  2665 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-26 15:25:40.303  1380  2665 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-26 15:25:40.303  1380  2881 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-26 15:25:42.373  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.114ms
-12-26 15:25:44.450  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.498ms
-12-26 15:25:46.558  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.017ms
-12-26 15:25:48.684  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.793ms
-12-26 15:25:50.813  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 9.474ms
-12-26 15:25:52.951  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.091ms
-12-26 15:25:54.713  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12819736230172693 in_peak=0.56365966796875 out_rms=0.005634733250547258
-12-26 15:25:55.044  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.729ms
-12-26 15:25:57.163  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.472ms
-12-26 15:25:59.271  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.116ms
-12-26 15:25:59.888   285   285 D Zygote  : Forked child process 5953
-12-26 15:25:59.964  5953  5953 W gearhead:share: Unexpected CPU variant for X86 using defaults: x86_64
-12-26 15:25:59.966  2982  2993 I adbd    : jdwp connection from 5953
-12-26 15:25:59.972  5953  5953 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
-12-26 15:25:59.972  5953  5953 I gearhead:share: The ClassLoaderContext is a special shared library.
-12-26 15:25:59.980  5953  5953 I gearhead:share: The ClassLoaderContext is a special shared library.
-12-26 15:25:59.981  5953  5953 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/AndroidAutoFullPrebuilt/lib/x86_64:/product/priv-app/AndroidAutoFullPrebuilt/AndroidAutoFullPrebuilt.apk!/lib/x86_64:/product/lib64:/system/product/lib64
-12-26 15:25:59.993  5953  5953 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-26 15:25:59.993  5953  5953 D NetworkSecurityConfig: No Network Security Config specified, using platform default
-12-26 15:25:59.998  5953  5953 I MultiDex: VM with version 2.1.0 has multidex support
-12-26 15:25:59.998  5953  5953 I MultiDex: install
-12-26 15:25:59.998  5953  5953 I MultiDex: VM has multidex support, MultiDex support library is disabled.
-12-26 15:26:00.000  5953  5953 W Primes  : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
-12-26 15:26:00.000  5953  5953 I CAR.GH  : onCreate
-12-26 15:26:00.003   696   696 D KeyguardClockSwitch: Updating clock: 326
-12-26 15:26:00.009  5953  5973 W gearhead:share: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
-12-26 15:26:00.016  5953  5973 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
-12-26 15:26:00.016  5953  5973 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
-12-26 15:26:00.023  5953  5953 I CAR.GH  : Process: SHARED_SERVICE
-12-26 15:26:00.025  5953  5953 V PrimesApiImpl: Primes instant initialization
-12-26 15:26:00.033  5953  5974 I PrimesApiImpl: background initialization
-12-26 15:26:00.061  5953  5953 I CAR.TOKEN: useTransitionalToken: true
-12-26 15:26:00.063  5953  5953 I GAv4    : Google Analytics 201.7.02 is starting up. To enable debug logging on a device run:
-12-26 15:26:00.063  5953  5953 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
-12-26 15:26:00.063  5953  5953 I GAv4    :   adb logcat -s GAv4
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: getToken() called while client was disconnected!
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: java.lang.RuntimeException: Current stack
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at btj.e(SourceFile:25)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at dpo.<init>(SourceFile:17)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at epd.a(Unknown Source:2)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at hrz.a(Unknown Source:11)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at hsw.a(SourceFile:23)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at hry.apply(Unknown Source:2)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at j$.util.Map$$CC.computeIfAbsent$$dflt$$(Unknown Source:957)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at mg.computeIfAbsent(Unknown Source:0)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at j$.util.Map$$Dispatch.computeIfAbsent(Unknown Source:6)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at hsa.a(SourceFile:9)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at hsa.c(SourceFile:11)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at cxf.a(SourceFile:43)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at eqg.a(SourceFile:32)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at com.google.android.projection.gearhead.GhApplication.onCreate(SourceFile:78)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1192)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6712)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.app.ActivityThread.access$1300(ActivityThread.java:237)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1913)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.os.Handler.dispatchMessage(Handler.java:106)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.os.Looper.loop(Looper.java:223)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at java.lang.reflect.Method.invoke(Native Method)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-26 15:26:00.073  5953  5953 W GH.CarClientManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-26 15:26:00.079  5953  5979 W GAv4    : AnalyticsReceiver is not registered or is disabled. Register the receiver for reliable dispatching on non-Google Play devices. See http://goo.gl/8Rd3yj for instructions.
-12-26 15:26:00.093  5953  5979 W GAv4    : CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
-12-26 15:26:00.094  5953  5979 W GAv4    : AnalyticsService not registered in the app manifest. Hits might not be delivered reliably. See http://goo.gl/8Rd3yj for instructions.
-12-26 15:26:00.109  5953  5953 I GH.CONFIG: groups:
-12-26 15:26:00.116  5953  5953 I GH.IconVerifyService: triggerSource = BOOT_COMPLETE, componentState = 2
-12-26 15:26:01.390  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 10.803ms
-12-26 15:26:03.522  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.440ms
-12-26 15:26:05.658  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 6.951ms
-12-26 15:26:07.783  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.675ms
-12-26 15:26:09.894  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.931ms
-12-26 15:26:11.999  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.964ms
-12-26 15:26:14.120  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.282ms
-12-26 15:26:15.565  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.09703903433130295 in_peak=0.47174072265625 out_rms=0.0022799540691462346
-12-26 15:26:16.200  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.408ms
-12-26 15:26:18.323  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 9.880ms
-12-26 15:26:20.447  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.657ms
-12-26 15:26:22.564  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.238ms
-12-26 15:26:24.682  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 6.813ms
-12-26 15:26:26.810  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.011ms
-12-26 15:26:28.939  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.649ms
-12-26 15:26:31.062  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.092ms
-12-26 15:26:33.194  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 6.847ms
-12-26 15:26:35.307  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.704ms
-12-26 15:26:36.160  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11680777613915018 in_peak=0.429107666015625 out_rms=1.1255734931017818E-6
-12-26 15:26:37.409  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.118ms
-12-26 15:26:39.532  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.426ms
-12-26 15:26:41.651  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.813ms
-12-26 15:26:43.475   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:26:43.803  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.389ms
-12-26 15:26:45.919  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.918ms
-12-26 15:26:47.327  3254  6075 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:26:48.030  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.859ms
-12-26 15:26:50.142  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.154ms
-12-26 15:26:52.236  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 6.959ms
-12-26 15:26:54.344  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 10.861ms
-12-26 15:26:56.452  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.274ms
-12-26 15:26:56.588  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12499090917821842 in_peak=0.56365966796875 out_rms=0.0011546312862985785
-12-26 15:26:58.556  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 14.132ms
-12-26 15:27:00.002   696   696 D KeyguardClockSwitch: Updating clock: 327
-12-26 15:27:00.665  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.538ms
-12-26 15:27:02.799  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.437ms
-12-26 15:27:04.915  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.443ms
-12-26 15:27:04.915  4990  5002 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on ProfileSaver for 6.646ms
-12-26 15:27:07.035  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.966ms
-12-26 15:27:09.139  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.077ms
-12-26 15:27:11.258  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 7.144ms
-12-26 15:27:13.373  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 6.636ms
-12-26 15:27:14.742   285   285 I Zygote  : Process 4701 exited due to signal 9 (Killed)
-12-26 15:27:14.774   492   533 I libprocessgroup: Successfully killed process cgroup uid 10142 pid 4701 in 46ms
-12-26 15:27:15.492  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.491ms
-12-26 15:27:16.995  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.09458254474896387 in_peak=0.46881103515625 out_rms=0.007159017099333771
-12-26 15:27:17.597  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.257ms
-12-26 15:27:19.712  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 9.412ms
-12-26 15:27:21.838  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.235ms
-12-26 15:27:23.963  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.119ms
-12-26 15:27:26.091  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.093ms
-12-26 15:27:28.219  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.168ms
-12-26 15:27:30.344  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 9.654ms
-12-26 15:27:32.468  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.762ms
-12-26 15:27:34.600  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 12.522ms
-12-26 15:27:34.610  4990  5006 W om.alfareed.ap: Suspending all threads took: 5.509ms
-12-26 15:27:36.712  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.769ms
-12-26 15:27:37.644  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11845915331855816 in_peak=0.47174072265625 out_rms=1.5713979121236335E-6
-12-26 15:27:38.840  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.608ms
-12-26 15:27:38.846  4990  5006 W om.alfareed.ap: Suspending all threads took: 6.311ms
-12-26 15:27:40.970  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 15.773ms
-12-26 15:27:43.100  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 9.412ms
-12-26 15:27:45.227  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 10.381ms
-12-26 15:27:46.758   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:27:47.369  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.253ms
-12-26 15:27:49.530  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 6.947ms
-12-26 15:27:51.665  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.521ms
-12-26 15:27:53.789  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.298ms
-12-26 15:27:55.908  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.618ms
-12-26 15:27:58.017  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.087ms
-12-26 15:27:58.367  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12173655770673776 in_peak=0.56365966796875 out_rms=3.283462781628285E-4
-12-26 15:28:00.002   696   696 D KeyguardClockSwitch: Updating clock: 328
-12-26 15:28:00.140  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.456ms
-12-26 15:28:02.256  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.998ms
-12-26 15:28:04.376  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 7.044ms
-12-26 15:28:06.492  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 12.926ms
-12-26 15:28:08.598  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.447ms
-12-26 15:28:10.723  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.204ms
-12-26 15:28:12.857  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 19.381ms
-12-26 15:28:14.989  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.991ms
-12-26 15:28:17.121  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.192ms
-12-26 15:28:18.944  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10551406856957328 in_peak=0.46881103515625 out_rms=0.001506697870225536
-12-26 15:28:19.249  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 14.011ms
-12-26 15:28:21.381  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.459ms
-12-26 15:28:23.512  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.768ms
-12-26 15:28:25.621  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.826ms
-12-26 15:28:25.642  4990  5006 W om.alfareed.ap: Suspending all threads took: 8.060ms
-12-26 15:28:27.764  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.275ms
-12-26 15:28:29.905  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.317ms
-12-26 15:28:32.036  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 9.479ms
-12-26 15:28:34.183  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 16.076ms
-12-26 15:28:36.306  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 6.967ms
-12-26 15:28:38.443  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.692ms
-12-26 15:28:39.751  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.1116867822290587 in_peak=0.47174072265625 out_rms=7.101839512789393E-4
-12-26 15:28:40.564  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.339ms
-12-26 15:28:42.696  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.311ms
-12-26 15:28:43.342  3254  6298 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:28:44.813  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.250ms
-12-26 15:28:46.925  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.104ms
-12-26 15:28:49.018  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.806ms
-12-26 15:28:50.826   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:28:51.138  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.593ms
-12-26 15:28:53.262  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.185ms
-12-26 15:28:55.383  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 10.968ms
-12-26 15:28:57.513  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.672ms
-12-26 15:28:59.619  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.168ms
-12-26 15:29:00.002   696   696 D KeyguardClockSwitch: Updating clock: 329
-12-26 15:29:00.112  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12220372299104305 in_peak=0.56365966796875 out_rms=6.96518641531629E-5
-12-26 15:29:01.749  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.947ms
-12-26 15:29:03.874  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 11.610ms
-12-26 15:29:05.969  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.662ms
-12-26 15:29:08.097  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 35us total 6.578ms
-12-26 15:29:10.197  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.838ms
-12-26 15:29:12.310  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.728ms
-12-26 15:29:14.435  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.225ms
-12-26 15:29:16.571  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 21.754ms
-12-26 15:29:18.698  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.845ms
-12-26 15:29:20.822  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.246ms
-12-26 15:29:21.057  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11382166947634154 in_peak=0.5108642578125 out_rms=0.0013859840706235004
-12-26 15:29:22.939  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4514(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.593ms
-12-26 15:29:25.066  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.574ms
-12-26 15:29:27.153  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.255ms
-12-26 15:29:29.271  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.771ms
-12-26 15:29:31.375  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.645ms
-12-26 15:29:33.480  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 6.728ms
-12-26 15:29:35.589  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.634ms
-12-26 15:29:37.722  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.826ms
-12-26 15:29:39.840  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.702ms
-12-26 15:29:41.250  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.1098089496590979 in_peak=0.47174072265625 out_rms=0.003301925301138691
-12-26 15:29:41.942  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 16.299ms
-12-26 15:29:44.058  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4388(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.552ms
-12-26 15:29:46.187  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.830ms
-12-26 15:29:48.298  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.803ms
-12-26 15:29:48.786  1380  3114 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
-12-26 15:29:48.786  1380  3114 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-26 15:29:48.803  1380  2665 W FontsHttpClientDL: Download https://fonts.gstatic.com/s/a/directory017.pb failed
-12-26 15:29:48.803  1380  2665 W FontsServer: No resolver, short-circuit {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} for com.google.android.inputmethod.latin to failure
-12-26 15:29:48.803  1380  3114 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null}
-12-26 15:29:48.807  1509  1509 E AndroidIME: EmojiCompatManager$1.onFailed():183 EmojiCompat failed its initialization
-12-26 15:29:50.405  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4376(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 7us total 6.410ms
-12-26 15:29:52.519  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.455ms
-12-26 15:29:54.574   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:29:54.624  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.312ms
-12-26 15:29:56.753  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.283ms
-12-26 15:29:58.870  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 7.778ms
-12-26 15:30:00.002   696   696 D KeyguardClockSwitch: Updating clock: 330
-12-26 15:30:00.980  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.661ms
-12-26 15:30:02.019  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11937233474541376 in_peak=0.56365966796875 out_rms=0.0016291461134762051
-12-26 15:30:03.088  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.382ms
-12-26 15:30:05.219  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.446ms
-12-26 15:30:07.325  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.092ms
-12-26 15:30:09.442  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 7.523ms
-12-26 15:30:11.555  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.885ms
-12-26 15:30:13.674  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.801ms
-12-26 15:30:15.776  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.155ms
-12-26 15:30:17.893  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.007ms
-12-26 15:30:20.015  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.170ms
-12-26 15:30:22.110  4990  5009 I om.alfareed.ap: Waiting for a blocking GC ProfileSaver
-12-26 15:30:22.121  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 13.042ms
-12-26 15:30:22.121  4990  5009 I om.alfareed.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 11.725ms
-12-26 15:30:23.022  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11366437911940155 in_peak=0.5108642578125 out_rms=4.5819503747195506E-4
-12-26 15:30:24.233  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.291ms
-12-26 15:30:26.325  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.673ms
-12-26 15:30:28.438  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.040ms
-12-26 15:30:30.565  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 9.223ms
-12-26 15:30:32.685  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.445ms
-12-26 15:30:32.685  4990  5002 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 6.358ms
-12-26 15:30:34.819  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.658ms
-12-26 15:30:36.952  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 14.934ms
-12-26 15:30:39.071  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 19.924ms
-12-26 15:30:41.202  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.514ms
-12-26 15:30:43.329  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.716ms
-12-26 15:30:43.925  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10522030583183084 in_peak=0.47174072265625 out_rms=0.0027919525316249276
-12-26 15:30:45.458  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.011ms
-12-26 15:30:47.554  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 6.774ms
-12-26 15:30:49.675  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.438ms
-12-26 15:30:51.790  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.047ms
-12-26 15:30:53.922  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.251ms
-12-26 15:30:56.054  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.087ms
-12-26 15:30:58.183  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.832ms
-12-26 15:30:58.686   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:31:00.016   696   696 D KeyguardClockSwitch: Updating clock: 331
-12-26 15:31:00.311  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.184ms
-12-26 15:31:01.471  3254  6563 W anbh    : [{0}] Failed to resolve name. status={1}
-12-26 15:31:02.429  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 13.938ms
-12-26 15:31:04.552  4990  5009 I om.alfareed.ap: Waiting for a blocking GC ProfileSaver
-12-26 15:31:04.564  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.777ms
-12-26 15:31:04.564  4990  5009 I om.alfareed.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 11.839ms
-12-26 15:31:05.065  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.11941568321721113 in_peak=0.56365966796875 out_rms=1.302135442611332E-6
-12-26 15:31:06.693  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.430ms
-12-26 15:31:06.700  4990  5006 W om.alfareed.ap: Suspending all threads took: 7.610ms
-12-26 15:31:08.827  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.788ms
-12-26 15:31:10.963  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.742ms
-12-26 15:31:13.099  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.006ms
-12-26 15:31:15.184  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 13.141ms
-12-26 15:31:17.313  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 10.506ms
-12-26 15:31:19.447  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.171ms
-12-26 15:31:21.591  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 8.571ms
-12-26 15:31:23.710  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 13us total 9.736ms
-12-26 15:31:25.826  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 6.664ms
-12-26 15:31:26.832  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.12132454084156442 in_peak=0.5108642578125 out_rms=0.0018867340764962513
-12-26 15:31:27.939  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.540ms
-12-26 15:31:30.058  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 11.719ms
-12-26 15:31:32.174  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 18.269ms
-12-26 15:31:34.304  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.308ms
-12-26 15:31:36.439  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.090ms
-12-26 15:31:38.571  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 15.341ms
-12-26 15:31:40.651  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.995ms
-12-26 15:31:42.778  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.615ms
-12-26 15:31:44.910  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.562ms
-12-26 15:31:47.043  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.031ms
-12-26 15:31:48.629  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10151371463352343 in_peak=0.47174072265625 out_rms=0.0029662600562332738
-12-26 15:31:49.157  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 18.123ms
-12-26 15:31:51.286  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 9.262ms
-12-26 15:31:53.395  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 13.568ms
-12-26 15:31:55.520  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.258ms
-12-26 15:31:57.661  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.106ms
-12-26 15:31:59.798  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.987ms
-12-26 15:32:00.002   696   696 D KeyguardClockSwitch: Updating clock: 332
-12-26 15:32:01.946  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 13.103ms
-12-26 15:32:03.178   401   401 E dhcpclient: Unable to send message: Failed to send message: Network is down
-12-26 15:32:04.082  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.171ms
-12-26 15:32:06.228  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 13.084ms
-12-26 15:32:08.381  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 12.564ms
-12-26 15:32:10.512  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 15.855ms
-12-26 15:32:10.776  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.10529926620765523 in_peak=0.376708984375 out_rms=1.0487248265077277E-6
-12-26 15:32:12.656  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8328KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.305ms
-12-26 15:32:14.799  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 8.356ms
-12-26 15:32:16.923  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.257ms
-12-26 15:32:16.923  4990  5002 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 8.485ms
-12-26 15:32:19.050  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.692ms
-12-26 15:32:19.066  4990  5006 W om.alfareed.ap: Suspending all threads took: 10.793ms
-12-26 15:32:21.176  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 7.959ms
-12-26 15:32:23.322  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 7.119ms
-12-26 15:32:25.447  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 13us total 11.955ms
-12-26 15:32:27.577  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 12.222ms
-12-26 15:32:29.700  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 8us total 6.807ms
-12-26 15:32:31.815  4990  5006 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 11.918ms
-12-26 15:32:32.013  4990  5023 I SEPRUN  : frames=176400 given=176400 in_rms=0.1209564878439631 in_peak=0.56365966796875 out_rms=1.2446050264376655E-6
-12-26 15:32:32.016  4990  5023 I SEPMEM  : chunk=31/31 native_mb=324 total_mb=48 used_mb=27 max_mb=576
-12-26 15:32:32.198  4990  5380 I SEPMEM  : SEPLONG seconds=120 outcome=ok ms=678733 peak_used_mb=52 max_heap_mb=576 tail_rms=0.002216803052038011
-12-26 15:32:32.198  4990  5010 I TestRunner: finished: aTwoMinuteFileSeparatesWithABoundedHeap(com.alfareed.app.SeparationLongFileAndroidTest)
+12-26 16:36:32.031  5075  5095 I TestRunner: started: aTwoMinuteFileSeparatesWithABoundedHeap(com.alfareed.app.SeparationLongFileAndroidTest)
+12-26 16:36:32.650  5075  5104 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/21168044
+12-26 16:36:32.657  5075  5104 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/21168044
+12-26 16:36:32.660   430   488 D MediaBufferGroup: creating MemoryDealer
+12-26 16:36:32.662  5075  5484 D CCodec  : allocate(c2.android.raw.decoder)
+12-26 16:36:32.665   461   461 V C2Store : in init
+12-26 16:36:32.665   461   461 V C2Store : loading dll
+12-26 16:36:32.670  5075  5484 I CCodec  : Created component [c2.android.raw.decoder]
+12-26 16:36:32.670  5075  5484 D CCodecConfig: read media type: audio/raw
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-26 16:36:32.672  5075  5484 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-26 16:36:32.673  5075  5484 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-26 16:36:32.673  5075  5484 D CCodecConfig: c2 config diff is Dict {
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-26 16:36:32.673  5075  5484 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-26 16:36:32.673  5075  5484 D CCodecConfig: }
+12-26 16:36:32.673  5075  5484 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-26 16:36:32.674  5075  5484 D CCodecConfig: no c2 equivalents for channel-mask
+12-26 16:36:32.674  5075  5484 D CCodecConfig: no c2 equivalents for track-id
+12-26 16:36:32.674  5075  5484 D CCodecConfig: no c2 equivalents for durationUs
+12-26 16:36:32.674  5075  5484 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-26 16:36:32.674  5075  5484 D CCodecConfig: no c2 equivalents for flags
+12-26 16:36:32.674  5075  5484 W Codec2Client: query -- param skipped: index = 1107298332.
+12-26 16:36:32.674  5075  5484 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t channel-count = 2
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t max-input-size = 65536
+12-26 16:36:32.674  5075  5484 D CCodec  :   string mime = "audio/raw"
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t pcm-encoding = 2
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t sample-rate = 44100
+12-26 16:36:32.674  5075  5484 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t channel-count = 2
+12-26 16:36:32.674  5075  5484 D CCodec  :   string mime = "audio/raw"
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t pcm-encoding = 2
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t sample-rate = 44100
+12-26 16:36:32.674  5075  5484 D CCodec  :   int32_t channel-mask = 0
+12-26 16:36:32.674  5075  5484 D CCodec  : }
+12-26 16:36:32.674  5075  5484 W Codec2Client: query -- param skipped: index = 1342179345.
+12-26 16:36:32.674  5075  5484 W Codec2Client: query -- param skipped: index = 2415921170.
+12-26 16:36:32.674  5075  5484 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:32.674  5075  5484 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:32.674  5075  5484 D CCodecBufferChannel: [c2.android.raw.decoder#380] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
+12-26 16:36:32.675   461  5486 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:32.675   461  5486 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:32.675  5075  5112 D BufferPoolAccessor2.0: bufferpool2 0x7df237063b58 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/34 (fetch/transfer)
+12-26 16:36:32.675  5075  5112 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7df237063b58 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 34, 88% unfetched
+12-26 16:36:32.675  5075  5112 D BufferPoolAccessor2.0: bufferpool2 0x7df2371762c8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/44 (fetch/transfer)
+12-26 16:36:32.675  5075  5112 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7df2371762c8 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 44, 91% unfetched
+12-26 16:36:32.676  5075  5484 I CCodecBufferChannel: [c2.android.raw.decoder#380] Created output block pool with allocatorID 16 => poolID 38 - OK
+12-26 16:36:32.676  5075  5484 D CCodecBufferChannel: [c2.android.raw.decoder#380] Configured output block pool ids 38 => OK
+12-26 16:36:32.688   461  5485 D SimpleC2Component: Using output block pool with poolID 38 => got 38 - 0
+12-26 16:36:32.691  5075  5484 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:32.691   461  5486 E FMQ     : grantorIdx must be less than 3
+12-26 16:36:33.859  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 1695(101KB) AllocSpace objects, 128(33MB) LOS objects, 49% free, 5806KB/11MB, paused 14us total 71.074ms
+12-26 16:36:35.387  5075  5484 D CCodecBufferChannel: [c2.android.raw.decoder#380] MediaCodec discarded an unknown buffer
+12-26 16:36:35.387  5075  5484 I chatty  : uid=10167(com.alfareed.app) identical 1 line
+12-26 16:36:35.387  5075  5484 D CCodecBufferChannel: [c2.android.raw.decoder#380] MediaCodec discarded an unknown buffer
+12-26 16:36:35.389  5075  5484 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-26 16:36:35.389   461  5486 V C2Store : in ~ComponentModule
+12-26 16:36:35.389   461  5486 V C2Store : unloading dll
+12-26 16:36:35.393   461  5486 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7e5b4e3657b8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-26 16:36:35.539  5075  5104 I SEPIN   : decoded frames=5292000 rms=0.113737520238179 src_rate=44100 src_channels=2 samples=10584000
+12-26 16:36:35.635   285   285 D Zygote  : Forked child process 5496
+12-26 16:36:35.644  5496  5496 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:36:35.651  2922  2935 I adbd    : jdwp connection from 5496
+12-26 16:36:35.665   496   541 E libprocessgroup: AddTidToCgroup failed to write '5515'; fd=67: Invalid argument
+12-26 16:36:35.665   496   541 E libprocessgroup: Failed to add task into cgroup
+12-26 16:36:35.665   496   541 W libprocessgroup: ExecuteForTask failed for aggregate profile: Invalid argument
+12-26 16:36:35.669  5496  5496 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-26 16:36:35.670  5496  5496 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-26 16:36:35.672  5496  5496 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-26 16:36:35.677  5496  5496 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 16:36:35.678  5496  5496 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 16:36:35.731  5496  5522 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-26 16:36:35.927  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 1596(113KB) AllocSpace objects, 67(4744KB) LOS objects, 49% free, 4435KB/8871KB, paused 21us total 8.285ms
+12-26 16:36:36.942  5075  5104 I SEPREF  : plan frames=5292000 chunk=176400 overlap=8820 chunks=32 padded=false
+12-26 16:36:38.018  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 50(48KB) AllocSpace objects, 0(0B) LOS objects, 50% free, 23MB/46MB, paused 23us total 7.344ms
+12-26 16:36:38.675  5075  5111 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-26 16:36:40.146  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4364(159KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 24us total 13.401ms
+12-26 16:36:40.675  5075  5111 D BufferPoolAccessor2.0: bufferpool2 0x7df237084a98 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 4/1292 (fetch/transfer)
+12-26 16:36:40.675  5075  5111 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-26 16:36:40.676   461   829 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-26 16:36:42.276  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4383(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 24us total 14.901ms
+12-26 16:36:42.318  3349  4415 W anbh    : [{0}] Failed to resolve name. status={1}
+12-26 16:36:44.406  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 23us total 14.883ms
+12-26 16:36:46.516  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 10us total 15.391ms
+12-26 16:36:48.627  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 21us total 7.054ms
+12-26 16:36:50.709   285   285 I Zygote  : Process 3638 exited due to signal 9 (Killed)
+12-26 16:36:50.709   285   285 I Zygote  : Process 4781 exited due to signal 9 (Killed)
+12-26 16:36:50.711   285   285 I Zygote  : Process 4641 exited due to signal 9 (Killed)
+12-26 16:36:50.721   697   697 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-26 16:36:50.722   697   697 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@8f20b6d mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-26 16:36:50.724   697   697 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-26 16:36:50.725   697   697 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@1d843a2 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-26 16:36:50.728  1039  1039 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-26 16:36:50.730  1039  1039 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-26 16:36:50.730  1039  1039 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-26 16:36:50.730  1039  1039 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-26 16:36:50.748   496   538 I libprocessgroup: Successfully killed process cgroup uid 10145 pid 3638 in 46ms
+12-26 16:36:50.748   496   538 I libprocessgroup: Successfully killed process cgroup uid 10165 pid 4781 in 0ms
+12-26 16:36:50.748   496   538 I libprocessgroup: Successfully killed process cgroup uid 10147 pid 4641 in 0ms
+12-26 16:36:50.774  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 25us total 18.417ms
+12-26 16:36:52.873   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:36:52.947  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4377(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 26us total 18.668ms
+12-26 16:36:55.073  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 24us total 13.024ms
+12-26 16:36:57.189  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 23MB/46MB, paused 98us total 8.458ms
+12-26 16:36:57.670  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10818623412228821 in_peak=0.46881103515625 out_rms=0.0010991524692507458
+12-26 16:36:57.672  5075  5104 I SEPMEM  : chunk=0/31 native_mb=324 total_mb=46 used_mb=27 max_mb=576
+12-26 16:36:59.295  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4520(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 9.806ms
+12-26 16:37:00.001   697   697 D KeyguardClockSwitch: Updating clock: 437
+12-26 16:37:01.431  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.983ms
+12-26 16:37:03.581  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4377(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 14.727ms
+12-26 16:37:05.711  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 11.278ms
+12-26 16:37:07.843  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.420ms
+12-26 16:37:09.961  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.255ms
+12-26 16:37:12.077  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 9.216ms
+12-26 16:37:14.188  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.423ms
+12-26 16:37:16.321  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 15.520ms
+12-26 16:37:18.320  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11179008444111267 in_peak=0.47174072265625 out_rms=0.0031970480935211818
+12-26 16:37:18.390  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4497(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 15us total 7.812ms
+12-26 16:37:18.514  1838  2297 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-26 16:37:19.597  3349  3349 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.CountryCodeDetectorAction-CountryCodeDetectorAction:43884003
+12-26 16:37:19.597  3349  3349 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b33e16 u0a146 CEM  bg:+2m13s495ms idle change:idle procs:1 seq(0,0,0)}
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at gjl.c(PG:119)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at afou.run(PG:3)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-26 16:37:19.597  3349  3349 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.SelfParticipantsRefreshAction-SelfParticipantsRefreshAction:43884004
+12-26 16:37:19.599  3349  3349 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b33e16 u0a146 CEM  bg:+2m13s499ms idle change:idle procs:1 seq(0,0,0)}
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at gjl.c(PG:119)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at afou.run(PG:3)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-26 16:37:19.599  3349  3349 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-26 16:37:19.647  3349  5613 I BugleDataModel: ParticipantRefresh: ContactContentObserver created
+12-26 16:37:19.647  3349  5613 I BugleDataModel: ParticipantRefresh: Start participant refresh. refreshMode: SELF_ONLY
+12-26 16:37:19.756  3349  5613 W Bugle   : Get mms config failed: invalid subId. subId=1, real subId=1, map={ }
+12-26 16:37:19.775  3349  5613 I BugleBackup: Registering preference change listener for "buglesub_1".
+12-26 16:37:20.208  1838  2273 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-26 16:37:20.218   285   285 I Zygote  : Process 4805 exited due to signal 9 (Killed)
+12-26 16:37:20.229  3349  5613 I BugleDataModel: SelfParticipantsData: update phone number for Self, from MSISDN{null} to MSISDN{+d}
+12-26 16:37:20.257   496   538 I libprocessgroup: Successfully killed process cgroup uid 10137 pid 4805 in 43ms
+12-26 16:37:20.392  3349  5613 I BugleDataModel: ParticipantRefresh: Number of participants refreshed: 1
+12-26 16:37:20.512  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4394(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 14.220ms
+12-26 16:37:22.651  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 13.331ms
+12-26 16:37:24.793  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.340ms
+12-26 16:37:26.925  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.321ms
+12-26 16:37:29.020  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.469ms
+12-26 16:37:30.436  3349  3437 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10146; state: DISABLED
+12-26 16:37:30.669  1838  2263 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-26 16:37:31.134  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 13.485ms
+12-26 16:37:32.476  3349  3349 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.GenericWorkerQueueAction-GenericWorkerQueueAction:43884021
+12-26 16:37:32.476  3349  3349 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{b33e16 u0a146 CEM  bg:+2m26s375ms idle change:idle procs:1 seq(0,0,0)}
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at gjl.c(PG:119)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at afou.run(PG:3)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-26 16:37:32.476  3349  3349 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-26 16:37:32.478  3349  5613 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-26 16:37:32.585  3349  4415 W anbh    : [{0}] Failed to resolve name. status={1}
+12-26 16:37:33.247  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 11.964ms
+12-26 16:37:35.380  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 9.070ms
+12-26 16:37:37.481  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.083ms
+12-26 16:37:38.720  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11663442057064304 in_peak=0.56365966796875 out_rms=9.553832245904715E-5
+12-26 16:37:39.593  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.907ms
+12-26 16:37:41.716  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.145ms
+12-26 16:37:43.821  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.411ms
+12-26 16:37:45.932  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.697ms
+12-26 16:37:48.009  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.478ms
+12-26 16:37:50.154  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 11.435ms
+12-26 16:37:52.290  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 12.425ms
+12-26 16:37:54.423  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 9.579ms
+12-26 16:37:56.549  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.632ms
+12-26 16:37:56.845   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:37:58.656  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.772ms
+12-26 16:37:58.915  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11325348049723516 in_peak=0.5108642578125 out_rms=0.001312163514928052
+12-26 16:38:00.002   697   697 D KeyguardClockSwitch: Updating clock: 438
+12-26 16:38:00.766  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 37us total 7.923ms
+12-26 16:38:02.881  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.038ms
+12-26 16:38:05.001  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 10.762ms
+12-26 16:38:07.092  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.534ms
+12-26 16:38:09.205  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.883ms
+12-26 16:38:11.346  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 23.363ms
+12-26 16:38:13.460  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.138ms
+12-26 16:38:15.570  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.894ms
+12-26 16:38:17.674  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 30us total 7.263ms
+12-26 16:38:19.082  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.1087524463283104 in_peak=0.47174072265625 out_rms=0.0028592190111501434
+12-26 16:38:19.776  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 12.787ms
+12-26 16:38:21.889  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.180ms
+12-26 16:38:24.008  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.046ms
+12-26 16:38:26.144  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.238ms
+12-26 16:38:27.334  1838  2298 W OpaSSRequestSender: Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+12-26 16:38:28.250  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 16.835ms
+12-26 16:38:28.801  3349  4415 W anbh    : [{0}] Failed to resolve name. status={1}
+12-26 16:38:30.366  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.107ms
+12-26 16:38:32.496  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.779ms
+12-26 16:38:34.616  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.529ms
+12-26 16:38:36.706  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 11.218ms
+12-26 16:38:38.816  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 8.346ms
+12-26 16:38:39.058  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11984011804209131 in_peak=0.56365966796875 out_rms=1.3118289379594896E-6
+12-26 16:38:40.933  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 11.795ms
+12-26 16:38:43.064  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 42us total 7.063ms
+12-26 16:38:45.187  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.813ms
+12-26 16:38:47.309  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 33us total 7.323ms
+12-26 16:38:49.441  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.287ms
+12-26 16:38:51.543  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.925ms
+12-26 16:38:53.673  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.718ms
+12-26 16:38:55.798  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 20us total 6.838ms
+12-26 16:38:57.898  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.433ms
+12-26 16:38:58.566  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11589587537340287 in_peak=0.5108642578125 out_rms=0.0014981809962372225
+12-26 16:39:00.002   697   697 D KeyguardClockSwitch: Updating clock: 439
+12-26 16:39:00.029  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 12us total 15.895ms
+12-26 16:39:01.053   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:39:02.152  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.863ms
+12-26 16:39:04.272  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.769ms
+12-26 16:39:06.367  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 37us total 7.300ms
+12-26 16:39:08.479  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 10.224ms
+12-26 16:39:10.598  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 9.349ms
+12-26 16:39:12.711  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.582ms
+12-26 16:39:14.818  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.096ms
+12-26 16:39:16.884  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.216ms
+12-26 16:39:17.887  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10364576310176257 in_peak=0.47174072265625 out_rms=0.0010316840845889942
+12-26 16:39:19.015  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 12.030ms
+12-26 16:39:21.133  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 11.622ms
+12-26 16:39:23.261  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.431ms
+12-26 16:39:25.388  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.782ms
+12-26 16:39:27.593  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 178us total 20.955ms
+12-26 16:39:29.701  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 10.740ms
+12-26 16:39:31.813  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 6.922ms
+12-26 16:39:33.911  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.301ms
+12-26 16:39:36.013  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.163ms
+12-26 16:39:37.338  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11734376181850799 in_peak=0.56365966796875 out_rms=1.347088954532647E-6
+12-26 16:39:38.123  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 11.588ms
+12-26 16:39:40.247  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.513ms
+12-26 16:39:42.360  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.651ms
+12-26 16:39:44.501  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 42us total 9.717ms
+12-26 16:39:46.623  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.332ms
+12-26 16:39:48.727  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.190ms
+12-26 16:39:50.862  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.285ms
+12-26 16:39:53.001  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 40us total 15.623ms
+12-26 16:39:55.119  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.941ms
+12-26 16:39:56.771  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12639026178358215 in_peak=0.516082763671875 out_rms=0.0013913989286811622
+12-26 16:39:57.221  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.803ms
+12-26 16:39:59.342  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.871ms
+12-26 16:40:00.001   697   697 D KeyguardClockSwitch: Updating clock: 440
+12-26 16:40:01.480  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.097ms
+12-26 16:40:03.626  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 20.350ms
+12-26 16:40:05.727  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.280ms
+12-26 16:40:05.849   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:40:07.830  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 10.864ms
+12-26 16:40:09.942  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.325ms
+12-26 16:40:12.048  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.468ms
+12-26 16:40:14.164  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.983ms
+12-26 16:40:16.273  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.775ms
+12-26 16:40:16.410  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10073320325493013 in_peak=0.47174072265625 out_rms=8.236396444376664E-7
+12-26 16:40:18.357  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 30us total 8.518ms
+12-26 16:40:20.298  3300  3461 I CarrierServices: [88] drv.a: (PEv2-SM): DisabledState: event Timeout
+12-26 16:40:20.454  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.994ms
+12-26 16:40:22.586  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.943ms
+12-26 16:40:22.773  3349  5971 W anbh    : [{0}] Failed to resolve name. status={1}
+12-26 16:40:24.708  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 8.344ms
+12-26 16:40:26.843  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.064ms
+12-26 16:40:28.934  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.548ms
+12-26 16:40:31.015  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.465ms
+12-26 16:40:33.120  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 8.866ms
+12-26 16:40:35.241  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.980ms
+12-26 16:40:36.053  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10750292654889948 in_peak=0.40863037109375 out_rms=1.035978307338312E-6
+12-26 16:40:37.353  5075  5322 I om.alfareed.ap: Starting a blocking GC NativeAlloc
+12-26 16:40:37.353  5075  5322 I om.alfareed.ap: Waiting for a blocking GC Explicit
+12-26 16:40:37.377  5075  5322 I om.alfareed.ap: WaitForGcToComplete blocked Explicit on HeapTrim for 23.391ms
+12-26 16:40:37.383  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 32(10KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 24MB/48MB, paused 18us total 6.527ms
+12-26 16:40:39.496  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.439ms
+12-26 16:40:41.614  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 36us total 9.900ms
+12-26 16:40:43.712  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.233ms
+12-26 16:40:45.809  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.311ms
+12-26 16:40:47.937  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 9.211ms
+12-26 16:40:50.071  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.109ms
+12-26 16:40:52.185  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.494ms
+12-26 16:40:54.309  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.428ms
+12-26 16:40:55.731  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12819736230172693 in_peak=0.56365966796875 out_rms=0.005634733250547258
+12-26 16:40:56.422  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.994ms
+12-26 16:40:58.538  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 10.921ms
+12-26 16:41:00.002   697   697 D KeyguardClockSwitch: Updating clock: 441
+12-26 16:41:00.655  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 28us total 7.006ms
+12-26 16:41:02.768  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.622ms
+12-26 16:41:04.889  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 10.872ms
+12-26 16:41:07.010  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 10.645ms
+12-26 16:41:09.127  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.508ms
+12-26 16:41:10.545   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:41:11.239  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.140ms
+12-26 16:41:13.352  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 34us total 10.189ms
+12-26 16:41:14.984  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.09703903433130295 in_peak=0.47174072265625 out_rms=0.0022799540691462346
+12-26 16:41:15.462  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.616ms
+12-26 16:41:15.473  5075  5322 W om.alfareed.ap: Suspending all threads took: 5.534ms
+12-26 16:41:15.481  5075  5322 W om.alfareed.ap: Suspending all threads took: 5.386ms
+12-26 16:41:17.597  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 7.392ms
+12-26 16:41:17.609  5075  5322 W om.alfareed.ap: Suspending all threads took: 7.093ms
+12-26 16:41:19.697  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 20us total 6.094ms
+12-26 16:41:21.826  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 10.954ms
+12-26 16:41:23.940  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.721ms
+12-26 16:41:25.204   285   285 D Zygote  : Forked child process 6090
+12-26 16:41:25.289  6090  6090 W gearhead:share: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 16:41:25.292  2922  2935 I adbd    : jdwp connection from 6090
+12-26 16:41:25.299  6090  6090 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-26 16:41:25.300  6090  6090 I gearhead:share: The ClassLoaderContext is a special shared library.
+12-26 16:41:25.303  6090  6090 I gearhead:share: The ClassLoaderContext is a special shared library.
+12-26 16:41:25.304  6090  6090 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/AndroidAutoFullPrebuilt/lib/x86_64:/product/priv-app/AndroidAutoFullPrebuilt/AndroidAutoFullPrebuilt.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-26 16:41:25.314  6090  6090 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 16:41:25.314  6090  6090 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-26 16:41:25.315  6090  6090 I MultiDex: VM with version 2.1.0 has multidex support
+12-26 16:41:25.315  6090  6090 I MultiDex: install
+12-26 16:41:25.315  6090  6090 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-26 16:41:25.316  6090  6090 W Primes  : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-26 16:41:25.316  6090  6090 I CAR.GH  : onCreate
+12-26 16:41:25.325  6090  6090 I CAR.GH  : Process: SHARED_SERVICE
+12-26 16:41:25.326  6090  6090 V PrimesApiImpl: Primes instant initialization
+12-26 16:41:25.328  6090  6110 W gearhead:share: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-26 16:41:25.328  6090  6110 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-26 16:41:25.328  6090  6110 W gearhead:share: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-26 16:41:25.333  6090  6111 I PrimesApiImpl: background initialization
+12-26 16:41:25.354  6090  6090 I CAR.TOKEN: useTransitionalToken: true
+12-26 16:41:25.357  6090  6090 I GAv4    : Google Analytics 201.7.02 is starting up. To enable debug logging on a device run:
+12-26 16:41:25.357  6090  6090 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-26 16:41:25.357  6090  6090 I GAv4    :   adb logcat -s GAv4
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: getToken() called while client was disconnected!
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: java.lang.RuntimeException: Current stack
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at btj.e(SourceFile:25)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at dpo.<init>(SourceFile:17)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at epd.a(Unknown Source:2)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at hrz.a(Unknown Source:11)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at hsw.a(SourceFile:23)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at hry.apply(Unknown Source:2)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at j$.util.Map$$CC.computeIfAbsent$$dflt$$(Unknown Source:957)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at mg.computeIfAbsent(Unknown Source:0)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at j$.util.Map$$Dispatch.computeIfAbsent(Unknown Source:6)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at hsa.a(SourceFile:9)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at hsa.c(SourceFile:11)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at cxf.a(SourceFile:43)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at eqg.a(SourceFile:32)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at com.google.android.projection.gearhead.GhApplication.onCreate(SourceFile:78)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1192)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6712)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.app.ActivityThread.access$1300(ActivityThread.java:237)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1913)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.os.Looper.loop(Looper.java:223)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-26 16:41:25.359  6090  6090 W GH.CarClientManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-26 16:41:25.365  6090  6116 W GAv4    : AnalyticsReceiver is not registered or is disabled. Register the receiver for reliable dispatching on non-Google Play devices. See http://goo.gl/8Rd3yj for instructions.
+12-26 16:41:25.370  6090  6090 I GH.CONFIG: groups:
+12-26 16:41:25.376  6090  6090 I GH.IconVerifyService: triggerSource = BOOT_COMPLETE, componentState = 2
+12-26 16:41:25.390  6090  6116 W GAv4    : CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+12-26 16:41:25.390  6090  6116 W GAv4    : AnalyticsService not registered in the app manifest. Hits might not be delivered reliably. See http://goo.gl/8Rd3yj for instructions.
+12-26 16:41:26.071  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.922ms
+12-26 16:41:28.203  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 12.640ms
+12-26 16:41:30.314  6090  6109 I gearhead:share: Waiting for a blocking GC ProfileSaver
+12-26 16:41:30.341  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 11.963ms
+12-26 16:41:32.478  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.222ms
+12-26 16:41:32.481  5075  5088 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 8.242ms
+12-26 16:41:34.482  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11680777613915018 in_peak=0.429107666015625 out_rms=1.1255734931017818E-6
+12-26 16:41:34.547  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 7.319ms
+12-26 16:41:36.632  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4394(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.130ms
+12-26 16:41:38.735  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.441ms
+12-26 16:41:40.861  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 11us total 22.365ms
+12-26 16:41:42.994  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 12.574ms
+12-26 16:41:45.118  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 8.954ms
+12-26 16:41:47.214  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.997ms
+12-26 16:41:49.325  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 10.883ms
+12-26 16:41:51.427  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.325ms
+12-26 16:41:53.508  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.065ms
+12-26 16:41:53.835  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12499090917821842 in_peak=0.56365966796875 out_rms=0.0011546312862985785
+12-26 16:41:55.604  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 8.350ms
+12-26 16:41:57.740  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.725ms
+12-26 16:41:59.866  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.843ms
+12-26 16:42:00.002   697   697 D KeyguardClockSwitch: Updating clock: 442
+12-26 16:42:01.975  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.920ms
+12-26 16:42:04.099  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 30us total 11.073ms
+12-26 16:42:06.186  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 20us total 6.649ms
+12-26 16:42:08.291  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.395ms
+12-26 16:42:10.397  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 8.626ms
+12-26 16:42:12.518  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 15.149ms
+12-26 16:42:13.216  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.09458254474896387 in_peak=0.46881103515625 out_rms=0.007159017099333771
+12-26 16:42:14.325   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:42:14.628  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.115ms
+12-26 16:42:16.749  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.998ms
+12-26 16:42:18.872  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 6.844ms
+12-26 16:42:18.881  5075  5322 W om.alfareed.ap: Suspending all threads took: 8.353ms
+12-26 16:42:20.973  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.472ms
+12-26 16:42:20.973  5075  5088 I om.alfareed.ap: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 6.826ms
+12-26 16:42:23.085  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.762ms
+12-26 16:42:25.194  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 9.524ms
+12-26 16:42:27.321  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.376ms
+12-26 16:42:29.449  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.397ms
+12-26 16:42:31.575  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 9.461ms
+12-26 16:42:32.886  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11845915331855816 in_peak=0.47174072265625 out_rms=1.5713979121236335E-6
+12-26 16:42:33.694  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.007ms
+12-26 16:42:35.813  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 14.641ms
+12-26 16:42:36.021  3349  6259 W anbh    : [{0}] Failed to resolve name. status={1}
+12-26 16:42:37.944  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 9.110ms
+12-26 16:42:40.076  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 33us total 18.939ms
+12-26 16:42:40.513   286   286 I Zygote  : Process 3349 exited due to signal 9 (Killed)
+12-26 16:42:40.516  1039  1039 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-26 16:42:40.516  1039  1039 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-26 16:42:40.516   697   697 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-26 16:42:40.517   697   697 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@575366f mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-26 16:42:40.545   496   538 I libprocessgroup: Successfully killed process cgroup uid 10146 pid 3349 in 42ms
+12-26 16:42:42.200  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 13.340ms
+12-26 16:42:44.336  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 29us total 14.330ms
+12-26 16:42:46.465  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 14.779ms
+12-26 16:42:48.603  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.912ms
+12-26 16:42:50.716  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 6.776ms
+12-26 16:42:52.838  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.060ms
+12-26 16:42:53.667  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12173655770673776 in_peak=0.56365966796875 out_rms=3.283462781628285E-4
+12-26 16:42:54.949  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.719ms
+12-26 16:42:57.071  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.408ms
+12-26 16:42:59.205  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 28us total 16.663ms
+12-26 16:43:00.002   697   697 D KeyguardClockSwitch: Updating clock: 443
+12-26 16:43:01.323  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 9.927ms
+12-26 16:43:03.451  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 13.250ms
+12-26 16:43:05.578  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 10.305ms
+12-26 16:43:07.698  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.103ms
+12-26 16:43:09.813  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.740ms
+12-26 16:43:11.943  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.876ms
+12-26 16:43:14.081  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 18.844ms
+12-26 16:43:14.159   496   506 I system_server: Background concurrent copying GC freed 145547(11MB) AllocSpace objects, 242(6288KB) LOS objects, 49% free, 14MB/28MB, paused 28us total 136.178ms
+12-26 16:43:14.159   496   507 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-26 16:43:14.159   496   507 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-26 16:43:14.643  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10551406856957328 in_peak=0.46881103515625 out_rms=0.001506697870225536
+12-26 16:43:16.196  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 355us total 28.619ms
+12-26 16:43:18.319  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 9.983ms
+12-26 16:43:19.357   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:43:20.415  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.045ms
+12-26 16:43:22.515  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 30us total 14.387ms
+12-26 16:43:24.636  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 10.186ms
+12-26 16:43:26.737  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 7.821ms
+12-26 16:43:26.749  5075  5322 W om.alfareed.ap: Suspending all threads took: 6.783ms
+12-26 16:43:28.856  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.621ms
+12-26 16:43:30.983  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 7.552ms
+12-26 16:43:30.989  5075  5322 W om.alfareed.ap: Suspending all threads took: 6.141ms
+12-26 16:43:33.115  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.058ms
+12-26 16:43:35.235  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 13.679ms
+12-26 16:43:35.469  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.1116867822290587 in_peak=0.47174072265625 out_rms=7.101839512789393E-4
+12-26 16:43:37.352  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 8.514ms
+12-26 16:43:39.493  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 15.786ms
+12-26 16:43:41.626  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 8.177ms
+12-26 16:43:43.716  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 11.193ms
+12-26 16:43:45.847  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.710ms
+12-26 16:43:47.958  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 33us total 9.021ms
+12-26 16:43:50.082  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 16.793ms
+12-26 16:43:52.188  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 8.674ms
+12-26 16:43:54.316  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 11.772ms
+12-26 16:43:56.283  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12220372299104305 in_peak=0.56365966796875 out_rms=6.96518641531629E-5
+12-26 16:43:56.382  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4505(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 13us total 7.407ms
+12-26 16:43:58.504  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4394(176KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.339ms
+12-26 16:44:00.001   697   697 D KeyguardClockSwitch: Updating clock: 444
+12-26 16:44:00.629  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 29us total 7.910ms
+12-26 16:44:02.755  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 6.456ms
+12-26 16:44:04.896  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.795ms
+12-26 16:44:07.013  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 23.064ms
+12-26 16:44:09.154  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 11.033ms
+12-26 16:44:11.282  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.272ms
+12-26 16:44:13.403  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.192ms
+12-26 16:44:15.535  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 18.017ms
+12-26 16:44:16.942  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11382166947634154 in_peak=0.5108642578125 out_rms=0.0013859840706235004
+12-26 16:44:17.640  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 17.510ms
+12-26 16:44:19.752  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 7.880ms
+12-26 16:44:21.875  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 11.493ms
+12-26 16:44:23.445   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:44:24.009  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 10us total 10.914ms
+12-26 16:44:26.143  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 9.229ms
+12-26 16:44:28.273  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 35us total 8.135ms
+12-26 16:44:30.378  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 6.711ms
+12-26 16:44:32.519  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 8.428ms
+12-26 16:44:34.671  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 10.953ms
+12-26 16:44:36.800  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 10.407ms
+12-26 16:44:38.093  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.1098089496590979 in_peak=0.47174072265625 out_rms=0.003301925301138691
+12-26 16:44:38.925  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 32us total 11.861ms
+12-26 16:44:41.049  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 11.830ms
+12-26 16:44:41.061  5075  5322 W om.alfareed.ap: Suspending all threads took: 6.699ms
+12-26 16:44:43.163  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.291ms
+12-26 16:44:45.236  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 32us total 7.699ms
+12-26 16:44:47.348  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 7.065ms
+12-26 16:44:49.475  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 226us total 10.164ms
+12-26 16:44:51.583  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.086ms
+12-26 16:44:53.710  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 41us total 7.798ms
+12-26 16:44:55.846  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.190ms
+12-26 16:44:57.970  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 12.096ms
+12-26 16:44:59.322  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11937233474541376 in_peak=0.56365966796875 out_rms=0.0016291461134762051
+12-26 16:45:00.002   697   697 D KeyguardClockSwitch: Updating clock: 445
+12-26 16:45:00.106  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 11.815ms
+12-26 16:45:02.249  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 11.683ms
+12-26 16:45:04.383  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 27us total 14.364ms
+12-26 16:45:06.502  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 14.146ms
+12-26 16:45:08.627  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 8.194ms
+12-26 16:45:10.755  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 16.010ms
+12-26 16:45:12.872  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 80us total 7.243ms
+12-26 16:45:14.994  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 6.851ms
+12-26 16:45:17.108  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.177ms
+12-26 16:45:19.209  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 11.923ms
+12-26 16:45:20.297  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11366437911940155 in_peak=0.5108642578125 out_rms=4.5819503747195506E-4
+12-26 16:45:21.344  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 44us total 8.498ms
+12-26 16:45:23.515  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 28us total 13.437ms
+12-26 16:45:25.651  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 12.690ms
+12-26 16:45:27.789  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.860ms
+12-26 16:45:27.817   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:45:29.912  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 10.399ms
+12-26 16:45:32.048  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 14.603ms
+12-26 16:45:34.175  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.514ms
+12-26 16:45:36.320  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 10.173ms
+12-26 16:45:38.436  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 28us total 7.435ms
+12-26 16:45:40.593  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 12.685ms
+12-26 16:45:41.405  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10522030583183084 in_peak=0.47174072265625 out_rms=0.0027919525316249276
+12-26 16:45:42.711  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 7.959ms
+12-26 16:45:44.826  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 41us total 8.141ms
+12-26 16:45:46.964  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.776ms
+12-26 16:45:46.975  5075  5322 W om.alfareed.ap: Suspending all threads took: 5.205ms
+12-26 16:45:49.142  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.551ms
+12-26 16:45:49.153  5075  5322 W om.alfareed.ap: Suspending all threads took: 5.510ms
+12-26 16:45:51.273  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 19.782ms
+12-26 16:45:53.406  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 14.949ms
+12-26 16:45:55.540  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 14.541ms
+12-26 16:45:57.652  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.140ms
+12-26 16:45:59.762  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.662ms
+12-26 16:46:00.002   697   697 D KeyguardClockSwitch: Updating clock: 446
+12-26 16:46:01.870  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 11.855ms
+12-26 16:46:01.881  5075  5322 W om.alfareed.ap: Suspending all threads took: 6.069ms
+12-26 16:46:02.464  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.11941568321721113 in_peak=0.56365966796875 out_rms=1.302135442611332E-6
+12-26 16:46:03.994  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 24us total 8.052ms
+12-26 16:46:06.128  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 37us total 10.289ms
+12-26 16:46:08.227  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 9us total 8.061ms
+12-26 16:46:10.343  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 11.719ms
+12-26 16:46:12.485  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 31us total 15.600ms
+12-26 16:46:14.609  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 8.005ms
+12-26 16:46:16.711  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 20us total 6.535ms
+12-26 16:46:18.824  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 8.989ms
+12-26 16:46:20.956  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.527ms
+12-26 16:46:22.600  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.12132454084156442 in_peak=0.5108642578125 out_rms=0.0018867340764962513
+12-26 16:46:23.050  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4513(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 12.242ms
+12-26 16:46:25.183  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 25us total 14.034ms
+12-26 16:46:27.298  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 43us total 15.422ms
+12-26 16:46:29.420  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.312ms
+12-26 16:46:31.553  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.434ms
+12-26 16:46:32.529   405   405 E dhcpclient: Unable to send message: Failed to send message: Network is down
+12-26 16:46:33.676  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 8.412ms
+12-26 16:46:35.801  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 32us total 21.703ms
+12-26 16:46:37.912  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 7.071ms
+12-26 16:46:40.040  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 10.331ms
+12-26 16:46:42.172  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 13.370ms
+12-26 16:46:42.932  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10151371463352343 in_peak=0.47174072265625 out_rms=0.0029662600562332738
+12-26 16:46:44.295  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4504(175KB) AllocSpace objects, 10(8944KB) LOS objects, 49% free, 24MB/48MB, paused 28us total 10.547ms
+12-26 16:46:46.416  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 10.332ms
+12-26 16:46:48.543  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 7.723ms
+12-26 16:46:50.659  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.988ms
+12-26 16:46:52.790  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 23us total 15.417ms
+12-26 16:46:54.896  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 8.270ms
+12-26 16:46:57.004  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.084ms
+12-26 16:46:59.131  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 11.129ms
+12-26 16:47:00.001   697   697 D KeyguardClockSwitch: Updating clock: 447
+12-26 16:47:01.255  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 11.273ms
+12-26 16:47:02.562  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.10529926620765523 in_peak=0.376708984375 out_rms=1.0487248265077277E-6
+12-26 16:47:03.379  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4512(175KB) AllocSpace objects, 10(8328KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.712ms
+12-26 16:47:05.474  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4387(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 6.911ms
+12-26 16:47:07.571  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 11.218ms
+12-26 16:47:09.691  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 32us total 6.764ms
+12-26 16:47:11.806  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 21us total 10.818ms
+12-26 16:47:13.904  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 33us total 7.192ms
+12-26 16:47:16.019  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 26us total 13.602ms
+12-26 16:47:18.143  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.111ms
+12-26 16:47:20.254  5075  5322 I om.alfareed.ap: Explicit concurrent copying GC freed 4375(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 24MB/48MB, paused 22us total 7.200ms
+12-26 16:47:22.074  5075  5104 I SEPRUN  : frames=176400 given=176400 in_rms=0.1209564878439631 in_peak=0.56365966796875 out_rms=1.2446050264376655E-6
+12-26 16:47:22.081  5075  5104 I SEPMEM  : chunk=31/31 native_mb=324 total_mb=48 used_mb=27 max_mb=576
+12-26 16:47:22.243  5075  5481 I SEPMEM  : SEPLONG seconds=120 outcome=ok ms=649595 peak_used_mb=51 max_heap_mb=576 tail_rms=0.002216803052038011
+12-26 16:47:22.244  5075  5095 I TestRunner: finished: aTwoMinuteFileSeparatesWithABoundedHeap(com.alfareed.app.SeparationLongFileAndroidTest)

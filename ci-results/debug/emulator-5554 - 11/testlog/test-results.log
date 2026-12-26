@@ -25,52 +25,9 @@ INSTRUMENTATION_STATUS: class=com.alfareed.app.BotDohAndroidTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=31
-INSTRUMENTATION_STATUS: stack=java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.IoBridge.connect(IoBridge.java:142)
-at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-at java.net.Socket.connect(Socket.java:621)
-at com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)
-at com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)
-at com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)
-... 8 trimmed
-Caused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.Linux.connect(Native Method)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.IoBridge.connectErrno(IoBridge.java:173)
-at libcore.io.IoBridge.connect(IoBridge.java:134)
-... 18 more
-
-INSTRUMENTATION_STATUS: stream=
-Error in aRequestReachesTheServerOverTheResolvedAddress(com.alfareed.app.BotDohAndroidTest):
-java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.IoBridge.connect(IoBridge.java:142)
-at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-at java.net.Socket.connect(Socket.java:621)
-at com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)
-at com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)
-at com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)
-... 8 trimmed
-Caused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.Linux.connect(Native Method)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.IoBridge.connectErrno(IoBridge.java:173)
-at libcore.io.IoBridge.connect(IoBridge.java:134)
-... 18 more
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aRequestReachesTheServerOverTheResolvedAddress
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.alfareed.app.BotDohAndroidTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -495,32 +452,9 @@ INSTRUMENTATION_STATUS: test=theEchoToolMatchesTheWindowsStem
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,108.691
-There was 1 failure:
-1) aRequestReachesTheServerOverTheResolvedAddress(com.alfareed.app.BotDohAndroidTest)
-java.net.ConnectException: failed to connect to /172.67.0.1 (port 443) from /:: (port 0) after 15000ms: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.IoBridge.connect(IoBridge.java:142)
-at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-at java.net.Socket.connect(Socket.java:621)
-at com.alfareed.app.bot.BotHttp.one(BotHttp.kt:148)
-at com.alfareed.app.bot.BotHttp.call(BotHttp.kt:126)
-at com.alfareed.app.BotDohAndroidTest.aRequestReachesTheServerOverTheResolvedAddress(BotDohAndroidTest.kt:37)
-... 8 trimmed
-Caused by: android.system.ErrnoException: connect failed: ENETUNREACH (Network is unreachable)
-at libcore.io.Linux.connect(Native Method)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.BlockGuardOs.connect(BlockGuardOs.java:138)
-at libcore.io.ForwardingOs.connect(ForwardingOs.java:94)
-at libcore.io.IoBridge.connectErrno(IoBridge.java:173)
-at libcore.io.IoBridge.connect(IoBridge.java:134)
-... 18 more
+Time: 1,061.457
 
-FAILURES!!!
-Tests run: 31,  Failures: 1
+OK (31 tests)
 
 
 INSTRUMENTATION_CODE: -1
